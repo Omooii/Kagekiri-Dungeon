@@ -2170,6 +2170,34 @@
     .hub-aura-card{background:rgba(15,23,42,.82);border:1.5px solid rgba(148,163,184,.28);border-radius:11px;padding:9px;display:flex;flex-direction:column;gap:6px}
     .hub-aura-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.35)}
     .hub-aura-swatch{height:16px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+/* ===== KAGEKIRI CHARACTER SELECT & DUEL MODE ===== */
+.ts-char-picker{width:min(92vw,370px);margin:8px auto 6px;background:rgba(15,23,42,.86);border:1.5px solid rgba(251,191,36,.48);border-radius:12px;padding:8px}
+.ts-char-title{font-size:10px;font-weight:900;color:#fde68a;letter-spacing:.8px;text-align:center;margin-bottom:6px;text-transform:uppercase}
+.ts-char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ts-char-btn{background:rgba(30,41,59,.88);border:1.5px solid rgba(148,163,184,.3);border-radius:9px;padding:6px 3px;color:#e2e8f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:800;transition:transform .12s,border-color .15s,box-shadow .15s}
+.ts-char-btn.active{border-color:#fbbf24;background:linear-gradient(180deg,rgba(120,53,15,.65),rgba(30,41,59,.95));color:#fef08a;box-shadow:0 0 12px rgba(251,191,36,.4);transform:translateY(-1px)}
+.ts-char-btn .c-ico{font-size:18px;line-height:1}
+.cd-modal-card{width:min(96vw,430px);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f172a 0%,#1a132c 60%,#0b101d 100%);border:1.5px solid rgba(56,189,248,.55);border-radius:16px;padding:12px;color:#f8fafc;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.8);overflow:hidden}
+.cd-head{display:flex;align-items:center;justify-content:space-between;padding-right:32px;margin-bottom:8px}
+.cd-title{font-size:15px;font-weight:900;color:#7dd3fc}
+.cd-body{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:68vh;padding-right:2px}
+.cd-card{background:rgba(30,41,59,.72);border:1.5px solid rgba(148,163,184,.28);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.cd-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.28);background:linear-gradient(135deg,rgba(120,53,15,.35),rgba(30,41,59,.88))}
+.cd-card-top{display:flex;align-items:center;gap:8px}
+.cd-avatar{width:46px;height:46px;border-radius:10px;background:rgba(15,23,42,.9);border:1.5px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0}
+.cd-avatar img{width:100%;height:100%;object-fit:contain}
+.cd-name{font-size:13px;font-weight:900;color:#fef08a}
+.cd-role{font-size:10px;color:#94a3b8;font-weight:700}
+.cd-bonus{font-size:9.5px;color:#6ee7b7;font-weight:800;margin-top:2px}
+.cd-skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.cd-skill-item{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:5px 6px;font-size:9.5px;line-height:1.25}
+.cd-skill-item b{display:block;font-size:10px;margin-bottom:1px}
+.cd-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.cd-btn{border:none;border-radius:8px;padding:6px 10px;font-size:10.5px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#0f172a}
+.cd-btn.duel{background:linear-gradient(135deg,#ef4444,#a855f7);color:#fff}
+.cd-btn.sec{background:rgba(51,65,85,.9);color:#e2e8f0;border:1px solid rgba(148,163,184,.3)}
+.cd-btn:disabled{opacity:.55;cursor:not-allowed}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2232,7 +2260,7 @@
     <div class="stage-banner" id="uiStageBanner">Obsidian Cavern 1-1</div>
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
-    <div class="hub-bar-top"><button class="hub-pill-btn" id="btnOpenHub" type="button">🏆 Pass &amp; Event<span class="hub-dot" id="hubNotifDot" style="display:none"></span></button></div>
+    <div class="hub-bar-top"><button class="hub-pill-btn" id="btnOpenHub" type="button">🏆 Pass &amp; Event<span class="hub-dot" id="hubNotifDot" style="display:none"></span></button><button class="hub-pill-btn" id="btnOpenCharDuel" type="button">🎭 Karakter / Duel</button></div>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
     <button id="btnTogglePanel" type="button">🎒 Gear</button>
     <div class="boss-hud-bar" id="bossHudBar">
@@ -2541,7 +2569,16 @@
         <span style="flex:1"><span class="ts-server-name">Server 3</span><br><span class="ts-server-meta">🔒 Terkunci</span></span>
       </button>
     </div>
-    <button class="ts-btn" id="btnEnterGame" disabled>⏳ TUNGGU LOADING 100%</button>
+        <div class="ts-char-picker" id="tsCharPicker">
+      <div class="ts-char-title">🎭 Pilih Karakter Saat Mulai (Skill Berbeda!)</div>
+      <div class="ts-char-grid">
+        <button class="ts-char-btn active" type="button" data-char="kagekiri"><span class="c-ico">⚔️</span><span>Kagekiri</span></button>
+        <button class="ts-char-btn" type="button" data-char="kitsune"><span class="c-ico">🦊</span><span>Kitsune</span></button>
+        <button class="ts-char-btn" type="button" data-char="phoenix"><span class="c-ico">🔥</span><span>Phoenix</span></button>
+        <button class="ts-char-btn" type="button" data-char="dragon"><span class="c-ico">🐉</span><span>Dragon</span></button>
+      </div>
+    </div>
+<button class="ts-btn" id="btnEnterGame" disabled>⏳ TUNGGU LOADING 100%</button>
     <button class="ts-btn" id="btnRetryLoad" type="button" style="display:none;background:#334155">🔄 COBA LAGI / RETRY</button>
     <div class="ts-copyright">Copyright By @AbiTatang</div>
   </div>
@@ -2600,7 +2637,16 @@
       <div id="guildBody"></div>
     </div>
   </div>
-    <div class="modal-backdrop" id="monetizeHubModal" style="z-index:75">
+      <div class="modal-backdrop" id="charDuelModal" style="z-index:76">
+    <div class="cd-modal-card">
+      <button class="modal-x" id="btnCloseCharDuel" type="button" aria-label="Tutup">✕</button>
+      <div class="cd-head"><div><div class="cd-title">🎭 Pilih Karakter &amp; Mode Duel</div>
+      <div style="font-size:9.5px;color:#94a3b8">4 karakter • 16 skill unik berbeda • duel 1v1 instan</div></div></div>
+      <div class="cd-body" id="charDuelBody"></div>
+    </div>
+  </div>
+
+<div class="modal-backdrop" id="monetizeHubModal" style="z-index:75">
     <div class="hub-modal-card">
       <button class="modal-x" id="btnCloseHub" type="button" aria-label="Tutup">✕</button>
       <div class="hub-head">
@@ -4047,6 +4093,7 @@
       else if(state.buildPath==='benteng'){def=Math.round(def*1.20); maxHp=Math.round(maxHp*1.20); block+=5;}
       else if(state.buildPath==='kilat'){aspd+=10; crit+=8; dodge+=5;}
     }
+    { const _cm=window._kagekiriCharMult; if(_cm){ atk=Math.round(atk*_cm.atk); def=Math.round(def*_cm.def); maxHp=Math.round(maxHp*_cm.hp); crit+=_cm.crit||0; aspd+=_cm.aspd||0; } }
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -4917,6 +4964,7 @@
     state.totalSkillsCast += 1;
     state.hero.spinAnim = 0.65;
     state.hero.spinColor = sk.color;
+    if (sk.healPct) { const _hpGain = Math.round(state.hero.maxHp * sk.healPct); state.hero.hp = Math.min(state.hero.maxHp, state.hero.hp + _hpGain); addFloat(state.hero.x || 86, canvasHeight * 0.44, `+${_hpGain} HP`, '#34d399', 15); }
     state.hitstop = 0.04;
     state.shake = sk.id === 'abyss_meteor' ? 11 : 7;
     state.skyFlash = { color: sk.color, alpha: 0.34, life: 0.32, maxLife: 0.32 };
@@ -11714,6 +11762,253 @@
     updateHubIndicators();
     window._kagekiriOpenHub = openHub;
   })();
+
+
+  // ===== CHARACTER ROSTER, UNIQUE SKILL KITS & 1v1 DUEL MODE =====
+  const PLAYABLE_CHARS = [
+    {
+      id: 'kagekiri',
+      name: 'Kagekiri',
+      role: 'Samurai • Kombo Api Cepat',
+      icon: '⚔️',
+      spriteKey: 'hero',
+      bonusText: '+10% ATK • +10% HP',
+      atkMult: 1.10, hpMult: 1.10, defMult: 1.00, critBonus: 4,
+      aura: null, // default weapon/aura
+      skillIds: ['impact_wave', 'triple_slash', 'heavy_slash', 'cyclone_slash'],
+    },
+    {
+      id: 'kitsune',
+      name: 'Kitsune',
+      role: 'Rubah Api Biru • Crit Kilat',
+      icon: '🦊',
+      spriteKey: 'myth_kitsune',
+      bonusText: '+22% Crit • +15% ASPD',
+      atkMult: 1.06, hpMult: 0.96, defMult: 0.98, critBonus: 22,
+      aura: { outer:'#0284c7', mid:'#38bdf8', inner:'#bae6fd', core:'#ffffff' },
+      skillIds: ['kit_foxfire', 'kit_mirage', 'kit_sever', 'kit_ninetail'],
+    },
+    {
+      id: 'phoenix',
+      name: 'Phoenix',
+      role: 'Api Surya • Burn & Heal',
+      icon: '🔥',
+      spriteKey: 'myth_phoenix',
+      bonusText: '+20% ATK • Heal Rebirth 25%',
+      atkMult: 1.20, hpMult: 1.02, defMult: 0.98, critBonus: 10,
+      aura: { outer:'#b91c1c', mid:'#ef4444', inner:'#fca5a5', core:'#fef08a' },
+      skillIds: ['phx_flare', 'phx_wings', 'phx_dive', 'phx_rebirth'],
+    },
+    {
+      id: 'dragon',
+      name: 'Sky Dragon',
+      role: 'Naga Langit • Badai AoE',
+      icon: '🐉',
+      spriteKey: 'myth_dragon',
+      bonusText: '+25% HP • +20% DEF',
+      atkMult: 1.08, hpMult: 1.25, defMult: 1.20, critBonus: 8,
+      aura: { outer:'#047857', mid:'#10b981', inner:'#6ee7b7', core:'#fef9c3' },
+      skillIds: ['drg_gale', 'drg_breath', 'drg_coil', 'drg_judgment'],
+    },
+  ];
+
+  const EXTRA_CHAR_SKILLS = [
+    // KITSUNE (Rubah Api Biru — cepat, crit, ilusi)
+    { id: 'kit_foxfire', short: 'Foxfire', key: '1', name: 'Foxfire Bolt', cls: 'Kitsune', slot: 'Kitsune', icon: '🦊', vfx: 'crescent', unlockLv: 1, cd: 2.4, mp: 12, mult: 18, hits: 2, color: '#38bdf8', desc: 'Api rubah biru menyambar cepat 2 hit menembus musuh.' },
+    { id: 'kit_mirage', short: 'Mirage', key: '2', name: 'Phantom Mirage', cls: 'Kitsune', slot: 'Kitsune', icon: '💨', vfx: 'vortex', unlockLv: 1, cd: 3.2, mp: 16, mult: 24, hits: 4, color: '#818cf8', desc: 'Bayangan sembilan ekor mengoyak seluruh gelombang 4 hit.' },
+    { id: 'kit_sever', short: 'Sever', key: '3', name: 'Soul Sever', cls: 'Kitsune', slot: 'Kitsune', icon: '💙', vfx: 'lightning', unlockLv: 1, cd: 3.8, mp: 20, mult: 30, hits: 3, color: '#60a5fa', desc: 'Tebasan roh biru menembus pertahanan musuh & Boss.' },
+    { id: 'kit_ninetail', short: '9-Tail', key: '4', name: 'Nine-Tail Frost', cls: 'Kitsune', slot: 'Kitsune', icon: '❄️', vfx: 'eclipse', unlockLv: 1, cd: 5.0, mp: 28, mult: 44, hits: 6, color: '#38bdf8', desc: 'Badai 9 ekor ilusi es 6 hit yang membekukan arena.' },
+
+    // PHOENIX (Api Surya — burn berat, burst, heal)
+    { id: 'phx_flare', short: 'Flare', key: '1', name: 'Solar Flare', cls: 'Phoenix', slot: 'Phoenix', icon: '🔥', vfx: 'fire_rising', unlockLv: 1, cd: 3.0, mp: 14, mult: 21, hits: 2, color: '#f97316', desc: 'Pilar api surya membakar musuh dari bawah tanah.' },
+    { id: 'phx_wings', short: 'Wings', key: '2', name: 'Crimson Wings', cls: 'Phoenix', slot: 'Phoenix', icon: '🪽', vfx: 'cross', unlockLv: 1, cd: 3.8, mp: 18, mult: 27, hits: 3, color: '#ef4444', desc: 'Tebasan silang sayap api crimson meluas 3 hit.' },
+    { id: 'phx_dive', short: 'Nova', key: '3', name: 'Supernova Dive', cls: 'Phoenix', slot: 'Phoenix', icon: '☄️', vfx: 'fire_heavy_slash', unlockLv: 1, cd: 4.6, mp: 24, mult: 38, hits: 2, color: '#fb923c', desc: 'Hantaman meteor api surya dengan zona bakar lebar.' },
+    { id: 'phx_rebirth', short: 'Rebirth', key: '4', name: 'Eternal Rebirth', cls: 'Phoenix', slot: 'Phoenix', icon: '🔆', vfx: 'eclipse', unlockLv: 1, cd: 6.0, mp: 30, mult: 48, hits: 4, color: '#f59e0b', healPct: 0.25, desc: 'Ledakan abu Phoenix 4 hit + pulihkan 25% HP hero!' },
+
+    // SKY DRAGON (Naga Langit — petir, badai, AoE multi-hit)
+    { id: 'drg_gale', short: 'Gale', key: '1', name: 'Jade Gale', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '🌪️', vfx: 'crescent', unlockLv: 1, cd: 2.8, mp: 14, mult: 19, hits: 2, color: '#10b981', desc: 'Angin giok naga tajam menyapu barisan depan arena.' },
+    { id: 'drg_breath', short: 'Breath', key: '2', name: 'Thunder Breath', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '⚡', vfx: 'lightning', unlockLv: 1, cd: 3.6, mp: 18, mult: 28, hits: 4, color: '#38bdf8', desc: 'Semburan petir naga 4 hit berkecepatan tinggi.' },
+    { id: 'drg_coil', short: 'Coil', key: '3', name: 'Storm Coil', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '🐉', vfx: 'vortex', unlockLv: 1, cd: 4.4, mp: 22, mult: 36, hits: 5, color: '#34d399', desc: 'Pusaran badai naga 5 hit menghantam seluruh musuh.' },
+    { id: 'drg_judgment', short: 'SkyJudg', key: '4', name: 'Celestial Judgment', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '🌩️', vfx: 'eclipse', unlockLv: 1, cd: 5.8, mp: 32, mult: 52, hits: 5, color: '#fbbf24', desc: 'Murka petir naga langit menghancurkan seluruh arena!' },
+  ];
+
+  // Ensure all skills exist inside SKILLS & starter skills unlock at Lv 1
+  if (Array.isArray(window.SKILLS || SKILLS)) {
+    const skArr = typeof SKILLS !== 'undefined' ? SKILLS : window.SKILLS;
+    EXTRA_CHAR_SKILLS.forEach(ns => {
+      if (!skArr.some(x => x.id === ns.id)) skArr.push(ns);
+    });
+  }
+
+  const CHAR_KEY = 'kagekiri_selected_char_v1';
+  let activeCharId = 'kagekiri';
+  try {
+    const savedChar = localStorage.getItem(CHAR_KEY);
+    if (savedChar && PLAYABLE_CHARS.some(c => c.id === savedChar)) activeCharId = savedChar;
+  } catch (_) {}
+
+  function getActiveChar() {
+    return PLAYABLE_CHARS.find(c => c.id === activeCharId) || PLAYABLE_CHARS[0];
+  }
+
+  function applyPlayableChar(charId, showToastMsg) {
+    const c = PLAYABLE_CHARS.find(x => x.id === charId) || PLAYABLE_CHARS[0];
+    activeCharId = c.id;
+    try { localStorage.setItem(CHAR_KEY, c.id); } catch (_) {}
+    state.selectedCharId = c.id;
+    // Equip this character's 4 unique skills immediately!
+    state.equippedBar = c.skillIds.slice(0, 4);
+    state.equippedSkillId = c.skillIds[0];
+    // Update aura override if player isn't using custom Hub aura
+    if (c.aura) {
+      window._kagekiriAuraOverride = c.aura;
+    } else {
+      window._kagekiriAuraOverride = null;
+    }
+    // Apply lightweight stat flavor badge on hero
+    window._kagekiriCharMult = { atk: c.atkMult, hp: c.hpMult, def: c.defMult, crit: c.critBonus, aspd: (c.id==='kitsune'?15:0), name: c.name, icon: c.icon };
+    // Sync title splash picker
+    document.querySelectorAll('.ts-char-btn').forEach(b => b.classList.toggle('active', b.dataset.char === c.id));
+    try{ const _s=calcStats(); state.hero.maxHp=_s.maxHp; state.hero.hp=Math.min(state.hero.hp||_s.maxHp,_s.maxHp); }catch(_){}
+    if (typeof renderSkills === 'function') renderSkills();
+    if (typeof updateUI === 'function') updateUI();
+    if (showToastMsg && typeof toast === 'function') {
+      toast(`${c.icon} Karakter aktif: ${c.name} — 4 skill unik terpasang!`);
+    }
+  }
+
+  function startDuelAgainst(targetKey, label, glow) {
+    ensureAudio();
+    const w = canvasWidth || 400;
+    const baseHp = typeof bossHpFor === 'function' ? bossHpFor(Math.max(10, state.stageNum || 10)) : 80000;
+    const duelHp = Math.round(baseHp * 0.9);
+    state.bossActive = true;
+    state.bossStage = 'main';
+    state.pendingPortalMode = null;
+    state.portal = null;
+    state.isMarching = true;
+    state.gameStarted = true;
+    const e = {
+      kind: 'boss',
+      name: `DUEL: ${label}`,
+      bossKey: targetKey,
+      bossGlow: glow,
+      x: w + 36,
+      hp: duelHp,
+      maxHp: duelHp,
+      atk: Math.round((typeof enemyAtkFor === 'function' ? enemyAtkFor('boss', Math.max(8, state.stageNum || 8), 4) : 60) * 0.95),
+      def: Math.round((typeof enemyDefFor === 'function' ? enemyDefFor('boss', Math.max(8, state.stageNum || 8), 4) : 20) * 0.95),
+      crit: 22,
+      critDmg: 200,
+      dodge: 6,
+      radius: 33,
+      speed: 40,
+      atkCd: 1.0,
+      skillCd: 3.0,
+      atkAnim: 0,
+      walkPhase: 0,
+      displayHp: duelHp,
+      flash: 0,
+      phase: Math.random() * Math.PI * 2,
+      bossPhase: 1, entranceTimer: 1.2, phaseFlash: 0,
+    };
+    if (typeof attachEnemySkills === 'function') attachEnemySkills(e);
+    state.enemies = [e];
+    const bw = document.getElementById('bossWarning');
+    const bwn = document.getElementById('bossWarningName');
+    if (bw && bwn) {
+      bwn.textContent = `⚔️ DUEL 1v1: ${getActiveChar().name} vs ${label}`;
+      bw.classList.add('show');
+      setTimeout(() => bw.classList.remove('show'), 1800);
+    }
+    if (typeof SFX !== 'undefined' && SFX.boss) SFX.boss();
+    if (typeof updateUI === 'function') updateUI();
+    closeCharDuelModal();
+    if (typeof toast === 'function') toast(`⚔️ Duel 1v1 dimulai: ${getActiveChar().name} vs ${label}!`);
+  }
+
+  function renderCharDuelModal() {
+    const body = document.getElementById('charDuelBody');
+    if (!body) return;
+    const skArr = typeof SKILLS !== 'undefined' ? SKILLS : [];
+    const cur = getActiveChar();
+    const duels = [
+      { key: 'myth_kitsune', label: 'Kitsune', glow: 'rgba(56,189,248,0.65)' },
+      { key: 'myth_phoenix', label: 'Phoenix', glow: 'rgba(249,115,22,0.65)' },
+      { key: 'myth_dragon', label: 'Sky Dragon', glow: 'rgba(16,185,129,0.65)' },
+      { key: 'boss_goblin', label: 'Boss Goblin', glow: 'rgba(132,204,22,0.62)' },
+      { key: 'boss_spiky_lizard', label: 'Kadal Berduri', glow: 'rgba(16,185,129,0.62)' },
+      { key: 'boss_electric_lizard', label: 'Kadal Listrik', glow: 'rgba(56,189,248,0.65)' },
+      { key: 'boss_lava_lizard', label: 'Kadal Lava', glow: 'rgba(249,115,22,0.65)' },
+    ];
+    body.innerHTML = PLAYABLE_CHARS.map(c => {
+      const isAct = c.id === cur.id;
+      const skList = c.skillIds.map(id => skArr.find(x => x.id === id)).filter(Boolean);
+      const imgSrc = (typeof SPRITE_URIS !== 'undefined' && SPRITE_URIS[c.spriteKey]) ? SPRITE_URIS[c.spriteKey] : '';
+      return `
+        <div class="cd-card ${isAct ? 'active' : ''}">
+          <div class="cd-card-top">
+            <div class="cd-avatar">${imgSrc ? `<img src="${imgSrc}" alt="${c.name}">` : c.icon}</div>
+            <div style="flex:1">
+              <div class="cd-name">${c.icon} ${c.name} ${isAct ? '<span style="font-size:9px;color:#34d399">● AKTIF</span>' : ''}</div>
+              <div class="cd-role">${c.role}</div>
+              <div class="cd-bonus">${c.bonusText}</div>
+            </div>
+            <button class="cd-btn ${isAct ? 'sec' : ''}" data-pick-char="${c.id}" ${isAct ? 'disabled' : ''}>${isAct ? 'Dipakai' : 'Pilih'}</button>
+          </div>
+          <div class="cd-skill-grid">
+            ${skList.map(sk => `
+              <div class="cd-skill-item">
+                <b style="color:${sk.color}">${sk.icon} ${sk.name}</b>
+                <span style="color:#94a3b8">${sk.hits} hit • CD ${sk.cd}s • MP ${sk.mp}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }).join('') + `
+      <div class="cd-card" style="border-color:rgba(239,68,68,.48)">
+        <div class="cd-name" style="color:#fca5a5">⚔️ Mode Duel 1v1 (Langsung Arena)</div>
+        <div class="cd-role">Uji skill karakter aktifmu melawan karakter atau bos pilihan:</div>
+        <div class="cd-actions">
+          ${duels.map(d => `<button class="cd-btn duel" data-duel-key="${d.key}" data-duel-label="${d.label}" data-duel-glow="${d.glow}">vs ${d.label}</button>`).join('')}
+        </div>
+      </div>`;
+
+    body.querySelectorAll('[data-pick-char]').forEach(btn => {
+      btn.onclick = () => {
+        applyPlayableChar(btn.dataset.pickChar, true);
+        renderCharDuelModal();
+      };
+    });
+    body.querySelectorAll('[data-duel-key]').forEach(btn => {
+      btn.onclick = () => startDuelAgainst(btn.dataset.duelKey, btn.dataset.duelLabel, btn.dataset.duelGlow);
+    });
+  }
+
+  function openCharDuelModal() {
+    const m = document.getElementById('charDuelModal');
+    if (m) m.classList.add('open');
+    renderCharDuelModal();
+  }
+  function closeCharDuelModal() {
+    const m = document.getElementById('charDuelModal');
+    if (m) m.classList.remove('open');
+  }
+
+  // Bind Title Splash character picker
+  document.querySelectorAll('.ts-char-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyPlayableChar(btn.dataset.char, false));
+  });
+  const btnOpenChar = document.getElementById('btnOpenCharDuel');
+  if (btnOpenChar) btnOpenChar.addEventListener('click', openCharDuelModal);
+  const btnCloseChar = document.getElementById('btnCloseCharDuel');
+  if (btnCloseChar) btnCloseChar.addEventListener('click', closeCharDuelModal);
+  const charModalEl = document.getElementById('charDuelModal');
+  if (charModalEl) charModalEl.addEventListener('click', (e) => { if (e.target === charModalEl) closeCharDuelModal(); });
+
+  // Apply selected character on load
+  applyPlayableChar(activeCharId, false);
+  window._kagekiriOpenCharDuel = openCharDuelModal;
 
 </script>
 </body>
