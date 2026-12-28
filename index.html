@@ -1973,6 +1973,31 @@
   .sp-buy:active{transform:translateY(2px);box-shadow:0 2px 0 #78350f}
   .sp-later{border:1.5px solid rgba(226,232,240,.55);border-radius:11px;background:rgba(15,23,42,.72);color:#e2e8f0;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;padding:8px 10px}
   @media (max-height:720px){.starter-pack-ad{bottom:calc(76px + env(safe-area-inset-bottom));padding:8px 9px}.sp-weapon{width:48px;height:48px;flex-basis:48px}.sp-title{font-size:15px}.sp-items{font-size:11px}}
+
+  /* ===== GUILD HALL ===== */
+  .castle-zone.open-guild{border-radius:14px;padding-bottom:12px}
+  .castle-zone.open-guild::before{content:"";position:absolute;inset:8px 6px 6px;border-radius:14px;border:2px solid rgba(96,165,250,.85);box-shadow:0 0 18px rgba(59,130,246,.5),inset 0 0 18px rgba(59,130,246,.18);animation:shopPulse 2.4s ease-in-out infinite;pointer-events:none}
+  .cz-ribbon.guild-open{background:linear-gradient(180deg,#1d4ed8,#172554 60%,#0b1120);border:2px solid #93c5fd;color:#dbeafe;font-size:12px;padding:5px 14px;box-shadow:0 4px 14px rgba(0,0,0,.75),0 0 14px rgba(59,130,246,.5)}
+  .guild-card{width:100%;max-width:430px;max-height:92%;overflow-y:auto;background:linear-gradient(180deg,#141b33,#0b1020);border:2.5px solid #3b82f6;border-radius:16px;padding:14px 12px;box-shadow:0 14px 36px rgba(0,0,0,.75);color:#e2e8f0;position:relative}
+  .guild-title{font-size:20px;font-weight:900;color:#93c5fd;text-align:center;letter-spacing:.4px}
+  .guild-sub{font-size:11px;color:#fde68a;text-align:center;font-weight:700;margin:4px 0 10px;line-height:1.45}
+  .guild-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  .guild-tab{flex:1;padding:7px 2px;border-radius:9px;border:1.5px solid #334155;background:#111827;color:#cbd5e1;font-weight:900;font-size:11px;cursor:pointer;font-family:inherit}
+  .guild-tab.active{background:linear-gradient(180deg,#2563eb,#1e3a8a);border-color:#93c5fd;color:#fff}
+  .guild-row{display:flex;align-items:center;gap:9px;background:rgba(30,41,59,.75);border:1.5px solid #334155;border-radius:12px;padding:9px 10px;margin-bottom:8px}
+  .guild-row .grow{flex:1;min-width:0}
+  .guild-name{font-weight:900;font-size:14px;color:#f8fafc}
+  .guild-meta{font-size:11px;color:#a5b4c4;line-height:1.5}
+  .guild-emblem{font-size:30px;line-height:1}
+  .guild-bar{height:12px;border-radius:999px;background:#0f172a;border:1px solid #475569;overflow:hidden;margin:5px 0}
+  .guild-bar>div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .4s}
+  .guild-bar.boss>div{background:linear-gradient(90deg,#dc2626,#f97316)}
+  .guild-input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #475569;background:#0f172a;color:#fff;font-weight:800;font-family:inherit;margin-bottom:8px}
+  .guild-chat{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .guild-msg{background:rgba(15,23,42,.85);border:1px solid #334155;border-radius:10px;padding:7px 9px;font-size:12px;line-height:1.45}
+  .guild-msg b{color:#93c5fd}
+  .guild-msg.sys b{color:#f5c962}
+  .guild-sec{font-weight:900;color:#fde68a;font-size:13px;margin:12px 0 7px}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2211,8 +2236,8 @@
           <button class="castle-zone open-shop" id="castleShopBtn" style="left:4%;top:66%;width:48%;height:31%" aria-label="Buka Shop">
             <span class="cz-ribbon shop-open">🍺 Shop <span class="cz-badge" id="shopBadge">!</span></span>
           </button>
-          <button class="castle-zone" data-floor="Guild" style="left:54%;top:65%;width:43%;height:32%" aria-label="Guild terkunci">
-            <span class="cz-ribbon locked">🛡️ Guild <span class="cz-lock">🔒 Terkunci</span></span>
+          <button class="castle-zone open-guild" id="castleGuildBtn" style="left:54%;top:65%;width:43%;height:32%" aria-label="Buka Guild">
+            <span class="cz-ribbon guild-open">🛡️ Guild <span class="cz-badge" id="guildBadge">!</span></span>
           </button>
         </div>
       </div>
@@ -2360,6 +2385,22 @@
       <button class="modal-x" id="btnCloseHonor">✕</button>
       <div class="honor-title">Honor Title</div>
       <div id="honorBody"></div>
+    </div>
+  </div>
+  
+  <div class="modal-backdrop" id="guildModal" style="z-index:62">
+    <div class="guild-card">
+      <button class="modal-x" id="btnCloseGuild" type="button" aria-label="Tutup Guild">✕</button>
+      <div class="guild-title">🛡️ GUILD HALL</div>
+      <div class="guild-sub">Tim &amp; komunitas Kagekiri • Guild lokal di perangkat ini<br>Anggota lain = simulasi, belum server online antar pemain</div>
+      <div class="guild-tabs" id="guildTabs">
+        <button class="guild-tab active" data-guild-tab="hall">🏰 Hall</button>
+        <button class="guild-tab" data-guild-tab="missions">📜 Misi</button>
+        <button class="guild-tab" data-guild-tab="boss">🐉 Boss</button>
+        <button class="guild-tab" data-guild-tab="ranking">🏆 Ranking</button>
+        <button class="guild-tab" data-guild-tab="chat">💬 Chat</button>
+      </div>
+      <div id="guildBody"></div>
     </div>
   </div>
   <div class="modal-backdrop" id="shopModal" style="z-index:60">
@@ -3353,6 +3394,7 @@
     companion: { owned: false, active: false, claimedDays: [] },
     cosmeticAura: 'auto',
     footAuras: { owned:{}, equipped:null }, // aura kaki ITEM BELI, tidak otomatis
+    guild: null, // Guild Hall lokal (anggota lain simulasi)
     skinLiveGear: true,
     loginDays: 0,
     lastLoginDate: '',
@@ -3606,6 +3648,7 @@
       aspd += g.aspd || 0;
     });
     { const _fa = equippedFootAura(); if (_fa) { const _st = { atk, def, maxHp, crit, aspd }; _fa.apply(_st); atk=_st.atk; def=_st.def; maxHp=_st.maxHp; crit=_st.crit; aspd=_st.aspd; } }
+    if (state.guild && state.guild.id) atk = Math.round(atk * (1 + (state.guild.level||1)/100)); // Buff Guild ATK +level%
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -3649,6 +3692,7 @@
         companion: state.companion,
         cosmeticAura: state.cosmeticAura,
         footAuras: state.footAuras,
+        guild: state.guild,
         skinLiveGear: state.skinLiveGear !== false,
         uid: ensureUid(), server: state.server || 1, lang: lang(),
         loginDays: state.loginDays,
@@ -3700,6 +3744,7 @@
       if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const ownedFox = !!p.companion.owned || !!p.companion.active || cd.includes(1); state.companion = { owned: ownedFox, active: ownedFox && !!p.companion.active, claimedDays: cd }; }
       if (typeof p.cosmeticAura === 'string') state.cosmeticAura = p.cosmeticAura;
       if (p.footAuras && typeof p.footAuras === 'object') { const ow={}; ['api','cahaya','petir'].forEach(k=>{ if(p.footAuras.owned && p.footAuras.owned[k]) ow[k]=true; }); state.footAuras = { owned:ow, equipped:(p.footAuras.equipped && ow[p.footAuras.equipped]) ? p.footAuras.equipped : null }; }
+      if (p.guild && typeof p.guild === 'object') state.guild = p.guild;
       if (typeof p.skinLiveGear === 'boolean') state.skinLiveGear = p.skinLiveGear;
       if (typeof p.uid === 'string') state.uid = p.uid;
       if (typeof p.server === 'number') state.server = p.server;
@@ -8882,6 +8927,205 @@
     state.potions-=1; state.hero.hp=Math.min(state.hero.maxHp, state.hero.hp+Math.round(state.hero.maxHp*0.5));
     SFX.equip(); toast('Ramuan dipakai: HP +50%'); saveGame(); renderShop(); updateUI();
   });
+
+  // ===== GUILD HALL (lokal; anggota lain simulasi berlabel jujur) =====
+  const GUILD_PRESETS = [
+    { id:'bayangan', name:'Bayangan Kagekiri', emblem:'🌑', level:5, motto:'Pedang dalam gelap, setia sampai akhir.', members:[
+      {name:'Rin Shadow',lv:42,power:18400,contrib:920},{name:'Kael Noir',lv:38,power:15200,contrib:840},
+      {name:'Yuna Blade',lv:35,power:13100,contrib:760},{name:'Draven',lv:31,power:10800,contrib:610},
+      {name:'Mira Frost',lv:28,power:9200,contrib:540}] },
+    { id:'api', name:'Api Abadi', emblem:'🔥', level:4, motto:'Arena ganas, hero jangan kendor!', members:[
+      {name:'Blaze Raka',lv:36,power:14900,contrib:810},{name:'Sinta Ember',lv:33,power:12400,contrib:720},
+      {name:'Goro Titan',lv:30,power:10200,contrib:590},{name:'Lila Spark',lv:26,power:8300,contrib:470}] },
+    { id:'cahaya', name:'Cahaya Fajar', emblem:'✨', level:3, motto:'Saling bantu naik Lane bersama.', members:[
+      {name:'Aurel Dawn',lv:29,power:9800,contrib:560},{name:'Bimo Light',lv:25,power:7900,contrib:430},
+      {name:'Nara Glow',lv:22,power:6400,contrib:350},{name:'Fajar Wing',lv:20,power:5200,contrib:290}] },
+  ];
+  let guildTab = 'hall';
+  const guildToday = () => new Date().toISOString().slice(0,10);
+  function guildDefault(){ return { id:null, name:'', emblem:'🛡️', level:1, exp:0, contrib:0, coins:0, joinedAt:'',
+    missions:{ date:'', base:{kills:0,boss:0,skills:0}, claimed:{} },
+    boss:{ date:'', hp:0, maxHp:0, attempts:3, damage:0, killed:false, claimed:false },
+    chat:[] }; }
+  function guildEnsure(){
+    if (!state.guild || typeof state.guild !== 'object') state.guild = guildDefault();
+    const g = state.guild, d = guildToday();
+    if (!g.missions || g.missions.date !== d) g.missions = { date:d, base:{kills:state.totalKills||0,boss:state.totalBossKills||0,skills:state.totalSkillsCast||0}, claimed:{} };
+    if (!g.boss || g.boss.date !== d) { const maxHp = Math.round(60000 * Math.pow(1.09, Math.max(0,(state.stageNum||1)-1)) + (g.level||1)*20000);
+      g.boss = { date:d, hp:maxHp, maxHp, attempts:3, damage:0, killed:false, claimed:false }; }
+    if (!Array.isArray(g.chat)) g.chat = [];
+    return g;
+  }
+  function guildPreset(){ return GUILD_PRESETS.find(x=>x.id===state.guild.id) || null; }
+  function guildMembers(){
+    const g = guildEnsure(); if (!g.id) return [];
+    const p = guildPreset();
+    const sims = p ? p.members.map(m=>({...m, sim:true})) : [
+      {name:'Rin Shadow',lv:24,power:7600,contrib:210,sim:true},{name:'Bimo Light',lv:20,power:5400,contrib:150,sim:true}];
+    let power = 0; try { power = calcStats().power; } catch(_){}
+    return [{name:'Kagekiri (Kamu)', lv:state.level, power, contrib:g.contrib||0, you:true}, ...sims]
+      .sort((a,b)=>b.power-a.power);
+  }
+  function guildTotalPower(){ return guildMembers().reduce((s,m)=>s+m.power,0); }
+  function guildAddExp(n){
+    const g = guildEnsure(); g.exp = (g.exp||0)+n;
+    let need = g.level*200;
+    while (g.exp >= need && g.level < 10) { g.exp -= need; g.level++; need = g.level*200;
+      toast('🛡️ Guild naik ke Lv.'+g.level+'! Buff ATK guild sekarang +'+g.level+'%.');
+      g.chat.push({sys:true,text:'Guild naik ke Level '+g.level+'! Buff ATK +'+g.level+'% untuk semua anggota.'}); }
+  }
+  function guildJoin(id, name, emblem, level){
+    const g = guildEnsure();
+    g.id=id; g.name=name; g.emblem=emblem; g.level=level||1; g.exp=0; g.contrib=0; g.joinedAt=guildToday();
+    g.missions={date:'',base:{kills:0,boss:0,skills:0},claimed:{}}; g.boss={date:''};
+    g.chat=[{sys:true,text:'Selamat datang di '+name+'! Selesaikan misi harian, serang Guild Boss, naikkan level guild.'}];
+    guildEnsure(); saveGame(); renderGuild(); updateUI();
+    toast('🛡️ Bergabung dengan guild '+name+'!');
+  }
+  const GUILD_MISSIONS = [
+    { id:'kills', icon:'⚔️', title:'Kalahkan 50 monster hari ini', target:50, coins:30, gems:10, exp:40,
+      prog:()=> (state.totalKills||0)-guildEnsure().missions.base.kills },
+    { id:'boss', icon:'🐉', title:'Kalahkan 1 Boss Lane hari ini', target:1, coins:40, gems:15, exp:50,
+      prog:()=> (state.totalBossKills||0)-guildEnsure().missions.base.boss },
+    { id:'skills', icon:'🌀', title:'Gunakan 20 skill hari ini', target:20, coins:25, gems:10, exp:35,
+      prog:()=> (state.totalSkillsCast||0)-guildEnsure().missions.base.skills },
+  ];
+  function escHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function renderGuild(){
+    const g = guildEnsure(), body = document.getElementById('guildBody'); if (!body) return;
+    document.querySelectorAll('[data-guild-tab]').forEach(b=>b.classList.toggle('active', b.dataset.guildTab===guildTab));
+    if (!g.id) {
+      body.innerHTML = '<div class="guild-sec">Pilih guild untuk bergabung (gratis)</div>' +
+        GUILD_PRESETS.map(p=>'<div class="guild-row"><div class="guild-emblem">'+p.emblem+'</div><div class="grow">'+
+          '<div class="guild-name">'+p.name+' <span style="color:#93c5fd">Lv.'+p.level+'</span></div>'+
+          '<div class="guild-meta">'+p.motto+'<br>'+(p.members.length+1)+' anggota (simulasi) • Buff ATK +'+p.level+'%</div></div>'+
+          '<button class="btn-sm gold" data-guild-join="'+p.id+'">Gabung</button></div>').join('') +
+        '<div class="guild-sec">Atau buat guild sendiri (🪙 5.000)</div>'+
+        '<input class="guild-input" id="guildCreateName" maxlength="24" placeholder="Nama guild kamu...">'+
+        '<button class="btn-sm gold" id="guildCreateBtn" style="width:100%;padding:11px">🛡️ Buat Guild (🪙 5.000)</button>'+
+        '<div class="guild-meta" style="margin-top:8px">Guild buatanmu mulai Lv.1, kamu jadi ketua. Anggota pendamping simulasi menemani sampai server online ada.</div>';
+      body.querySelectorAll('[data-guild-join]').forEach(b=>b.addEventListener('click',()=>{
+        const p=GUILD_PRESETS.find(x=>x.id===b.dataset.guildJoin); if(p) guildJoin(p.id,p.name,p.emblem,p.level); }));
+      const cb=document.getElementById('guildCreateBtn');
+      if (cb) cb.addEventListener('click',()=>{
+        const name=(document.getElementById('guildCreateName').value||'').trim();
+        if (name.length<3){ toast('Nama guild minimal 3 huruf.'); return; }
+        if (state.gold<5000){ toast('Gold kurang! Buat guild butuh 5.000 Gold.'); return; }
+        state.gold-=5000; guildJoin('own', name, '🛡️', 1);
+      });
+      return;
+    }
+    const members = guildMembers(), need = g.level*200, expPct = Math.min(100, Math.round((g.exp||0)/need*100));
+    if (guildTab==='hall') {
+      body.innerHTML =
+        '<div class="guild-row"><div class="guild-emblem">'+g.emblem+'</div><div class="grow">'+
+        '<div class="guild-name">'+escHtml(g.name)+' <span style="color:#93c5fd">Lv.'+g.level+'</span></div>'+
+        '<div class="guild-meta">'+members.length+' anggota • Total Power '+fmt(guildTotalPower())+'<br>'+
+        'Buff Guild: ATK +'+g.level+'% (nyata masuk hitungan) • Koin Guild: 🪙 '+(g.coins||0)+' • Kontribusimu: '+(g.contrib||0)+'</div>'+
+        '<div class="guild-bar"><div style="width:'+expPct+'%"></div></div>'+
+        '<div class="guild-meta">EXP Guild '+(g.exp||0)+' / '+need+'</div></div></div>'+
+        '<button class="btn-sm gold" id="guildDonate" style="width:100%;padding:11px">💰 Donasi 🪙1.000 Gold → +10 Kontribusi, +10 Koin, +20 EXP Guild</button>'+
+        '<div class="guild-sec">Anggota Guild</div>'+
+        members.map((m,i)=>'<div class="guild-row"><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div><div class="grow">'+
+          '<div class="guild-name" style="font-size:13px">'+escHtml(m.name)+(m.sim?' <span style="color:#94a3b8;font-size:10px">(simulasi)</span>':'')+'</div>'+
+          '<div class="guild-meta">Lv.'+m.lv+' • Power '+fmt(m.power)+' • Kontribusi '+m.contrib+'</div></div></div>').join('')+
+        '<div class="guild-sec">Toko Guild (pakai Koin Guild)</div>'+
+        '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">🧪 Ramuan HP x1</div><div class="guild-meta">30 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="potion">Beli</button></div>'+
+        '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">🔨 Forge Charge x10</div><div class="guild-meta">40 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="forge">Beli</button></div>'+
+        '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">💎 20 Diamond</div><div class="guild-meta">100 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="gems">Beli</button></div>'+
+        '<button class="btn-sm" id="guildLeave" style="width:100%;padding:10px;margin-top:6px;background:#7f1d1d;border-color:#fca5a5">Keluar Guild</button>';
+      document.getElementById('guildDonate').addEventListener('click',()=>{
+        if (state.gold<1000){ toast('Gold kurang untuk donasi 1.000.'); return; }
+        state.gold-=1000; g.contrib=(g.contrib||0)+10; g.coins=(g.coins||0)+10; guildAddExp(20);
+        saveGame(); renderGuild(); updateUI(); toast('💰 Donasi diterima guild! +10 Koin Guild.'); });
+      body.querySelectorAll('[data-guild-shop]').forEach(b=>b.addEventListener('click',()=>{
+        const kind=b.dataset.guildShop, cost={potion:30,forge:40,gems:100}[kind];
+        if ((g.coins||0)<cost){ toast('Koin Guild kurang! Selesaikan misi guild.'); return; }
+        g.coins-=cost;
+        if(kind==='potion') state.potions+=1; else if(kind==='forge') state.forgeCharges+=10; else state.gems+=20;
+        saveGame(); renderGuild(); updateUI(); toast('🛡️ Pembelian Toko Guild berhasil!'); }));
+      document.getElementById('guildLeave').addEventListener('click',()=>{
+        if (!confirm('Keluar dari guild '+g.name+'? Koin & kontribusi guild hilang.')) return;
+        state.guild=guildDefault(); saveGame(); renderGuild(); updateUI(); toast('Kamu keluar dari guild.'); });
+    } else if (guildTab==='missions') {
+      body.innerHTML = '<div class="guild-sec">📜 Misi Guild Harian (reset tiap hari)</div>' +
+        GUILD_MISSIONS.map(m=>{ const p=Math.max(0,m.prog()), done=p>=m.target, claimed=!!g.missions.claimed[m.id];
+          return '<div class="guild-row"><div class="guild-emblem" style="font-size:24px">'+m.icon+'</div><div class="grow">'+
+          '<div class="guild-name" style="font-size:13px">'+m.title+'</div>'+
+          '<div class="guild-meta">Progres '+Math.min(p,m.target)+' / '+m.target+' • Hadiah 🪙'+m.coins+' Koin, 💎'+m.gems+', +'+m.exp+' EXP Guild</div>'+
+          '<div class="guild-bar"><div style="width:'+Math.min(100,Math.round(p/m.target*100))+'%"></div></div></div>'+
+          '<button class="btn-sm gold" data-guild-mission="'+m.id+'" '+((!done||claimed)?'disabled':'')+'>'+(claimed?'Sudah Klaim':done?'Klaim':'Belum')+'</button></div>'; }).join('')+
+        '<div class="guild-meta">Progres dihitung dari aktivitasmu hari ini di Dungeon.</div>';
+      body.querySelectorAll('[data-guild-mission]').forEach(b=>b.addEventListener('click',()=>{
+        const m=GUILD_MISSIONS.find(x=>x.id===b.dataset.guildMission);
+        if(!m||g.missions.claimed[m.id]||m.prog()<m.target) return;
+        g.missions.claimed[m.id]=true; g.coins=(g.coins||0)+m.coins; g.contrib=(g.contrib||0)+15; state.gems+=m.gems; guildAddExp(m.exp);
+        saveGame(); renderGuild(); updateUI(); toast('📜 Misi guild selesai: +'+m.coins+' Koin, +'+m.gems+'💎'); }));
+    } else if (guildTab==='boss') {
+      const b=g.boss, pct=Math.max(0,Math.round(b.hp/b.maxHp*100));
+      body.innerHTML = '<div class="guild-sec">🐉 Guild Boss Harian — Naga Penjaga Kastil</div>'+
+        '<div style="text-align:center;font-size:64px;line-height:1.1">🐉</div>'+
+        '<div class="guild-bar boss"><div style="width:'+pct+'%"></div></div>'+
+        '<div class="guild-meta" style="text-align:center">HP '+fmt(Math.max(0,b.hp))+' / '+fmt(b.maxHp)+' ('+pct+'%)<br>'+
+        'Damage kamu hari ini: '+fmt(b.damage||0)+' • Sisa serangan: '+b.attempts+' / 3</div>'+
+        (b.killed
+          ? (b.claimed ? '<div class="guild-meta" style="text-align:center;margin-top:10px">✅ Boss tumbang, hadiah sudah diklaim. Boss baru besok!</div>'
+                       : '<button class="btn-sm gold" id="guildBossClaim" style="width:100%;padding:12px;margin-top:10px">🎁 Klaim Hadiah: 🪙80 Koin, 💎30, 🪙5.000 Gold</button>')
+          : '<button class="btn-sm gold" id="guildBossAtk" style="width:100%;padding:12px;margin-top:10px" '+(b.attempts<=0?'disabled':'')+'>⚔️ Serang Guild Boss (damage dari Power hero + bantuan anggota simulasi)</button>'+
+            '<div class="guild-meta" style="margin-top:8px">Makin kuat hero-mu, makin besar damage. Anggota simulasi ikut menyerang tiap kamu menyerang.</div>');
+      const atk=document.getElementById('guildBossAtk');
+      if (atk) atk.addEventListener('click',()=>{
+        if (b.attempts<=0||b.killed) return;
+        b.attempts--;
+        let power=0; try{ power=calcStats().power; }catch(_){}
+        const mine=Math.round(power*(2.2+Math.random()*1.3));
+        const sims=guildMembers().filter(m=>m.sim).reduce((s,m)=>s+Math.round(m.power*(0.5+Math.random()*0.5)),0);
+        const total=mine+sims; b.hp-=total; b.damage=(b.damage||0)+mine;
+        if (b.hp<=0){ b.hp=0; b.killed=true; guildAddExp(80);
+          g.chat.push({sys:true,text:'Guild Boss Naga Penjaga Kastil TUMBANG! Klaim hadiah di tab Boss.'}); }
+        saveGame(); renderGuild(); updateUI();
+        toast('🐉 Damage kamu '+fmt(mine)+' + anggota '+fmt(sims)+(b.killed?' — BOSS TUMBANG!':'')); });
+      const cl=document.getElementById('guildBossClaim');
+      if (cl) cl.addEventListener('click',()=>{
+        if(!b.killed||b.claimed) return; b.claimed=true;
+        g.coins=(g.coins||0)+80; g.contrib=(g.contrib||0)+30; state.gems+=30; state.gold+=5000;
+        saveGame(); renderGuild(); updateUI(); toast('🎁 Hadiah Guild Boss diklaim!'); });
+    } else if (guildTab==='ranking') {
+      const rows = GUILD_PRESETS.map(p=>({name:p.name,emblem:p.emblem,level:p.level,
+          power:p.members.reduce((s,m)=>s+m.power,0)+(g.id===p.id?guildMembers().find(m=>m.you).power:0), you:g.id===p.id}));
+      if (g.id==='own') rows.push({name:g.name,emblem:g.emblem,level:g.level,power:guildTotalPower(),you:true});
+      rows.sort((a,b)=>b.power-a.power);
+      body.innerHTML = '<div class="guild-sec">🏆 Ranking Guild Server 1 (lokal/simulasi)</div>' +
+        rows.map((r,i)=>'<div class="guild-row" '+(r.you?'style="border-color:#f5c962"':'')+'><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div>'+
+          '<div class="guild-emblem" style="font-size:24px">'+r.emblem+'</div><div class="grow">'+
+          '<div class="guild-name" style="font-size:13px">'+escHtml(r.name)+(r.you?' (Guild Kamu)':'')+'</div>'+
+          '<div class="guild-meta">Lv.'+r.level+' • Total Power '+fmt(r.power)+'</div></div></div>').join('')+
+        '<div class="guild-sec">Ranking Anggota Guild Kamu</div>'+
+        members.map((m,i)=>'<div class="guild-row"><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div><div class="grow">'+
+          '<div class="guild-name" style="font-size:13px">'+escHtml(m.name)+(m.sim?' <span style="color:#94a3b8;font-size:10px">(simulasi)</span>':'')+'</div>'+
+          '<div class="guild-meta">Power '+fmt(m.power)+' • Kontribusi '+m.contrib+'</div></div></div>').join('');
+    } else {
+      body.innerHTML = '<div class="guild-sec">💬 Papan Chat Guild</div><div class="guild-chat" id="guildChatBox">'+
+        (g.chat.length? g.chat.map(m=>'<div class="guild-msg'+(m.sys?' sys':'')+'"><b>'+(m.sys?'📣 System':'Kagekiri (Kamu)')+':</b> '+escHtml(m.text)+'</div>').join('')
+                      : '<div class="guild-msg sys"><b>📣 System:</b> Belum ada pesan.</div>')+
+        '</div><input class="guild-input" id="guildChatInput" maxlength="140" placeholder="Tulis pesan untuk guild...">'+
+        '<button class="btn-sm gold" id="guildChatSend" style="width:100%;padding:11px">Kirim</button>'+
+        '<div class="guild-meta" style="margin-top:8px">Chat tersimpan di perangkat ini. Chat antar pemain asli menyusul saat server online ada.</div>';
+      const box=document.getElementById('guildChatBox'); if(box) box.scrollTop=box.scrollHeight;
+      const send=()=>{ const inp=document.getElementById('guildChatInput'); const t=(inp.value||'').trim(); if(!t) return;
+        g.chat.push({text:t}); if(g.chat.length>60) g.chat=g.chat.slice(-60);
+        saveGame(); renderGuild(); };
+      document.getElementById('guildChatSend').addEventListener('click',send);
+      document.getElementById('guildChatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+    }
+  }
+  function openGuild(){ guildEnsure(); renderGuild(); document.getElementById('guildModal').classList.add('open'); }
+  document.querySelectorAll('[data-guild-tab]').forEach(b=>b.addEventListener('click',()=>{ guildTab=b.dataset.guildTab; renderGuild(); }));
+  document.getElementById('btnCloseGuild').addEventListener('click',()=>document.getElementById('guildModal').classList.remove('open'));
+  document.getElementById('guildModal').addEventListener('click',e=>{ if(e.target.id==='guildModal') e.currentTarget.classList.remove('open'); });
+  const castleGuildBtn = document.getElementById('castleGuildBtn');
+  if (castleGuildBtn) castleGuildBtn.addEventListener('click',()=>{ ensureAudio(); openGuild(); });
+
   // Castle floors + 3D tilt
   document.querySelectorAll('[data-floor]').forEach(el => el.addEventListener('click', () => toast(`🔒 ${el.dataset.floor} terkunci — menunggu ide.`)));
   const castleShopBtn = document.getElementById('castleShopBtn');
