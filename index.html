@@ -5410,7 +5410,7 @@
     document.body.classList.toggle('boss-fight', inBoss);
     const gearViewEl = document.getElementById('view-gear');
     const inDungeon = !!(gearViewEl && gearViewEl.classList.contains('active'));
-    const wide = inDungeon && !inBoss;
+    const wide = false; // Tatang: Dungeon tab normal seperti awal, luas hanya boss
     const wasWide = document.body.classList.contains('arena-wide');
     document.body.classList.toggle('arena-wide', wide);
     if (!wide) document.body.classList.remove('show-panel');
@@ -7681,16 +7681,15 @@
     // Background parallax: far wall 0.35x, ground strip 1.0x (feet match world speed)
     const activeBg = bgImages[state.chapterIdx] || bgImages[0];
     if (activeBg && activeBg.complete && activeBg.naturalWidth > 0) {
-      const scale = canvasHeight / activeBg.naturalHeight;
+      // One unified building layer (no split ground strip -> pillars/lanterns stay joined), cover-fit no stretch
+      const scale = Math.max(canvasHeight / activeBg.naturalHeight, canvasWidth / activeBg.naturalWidth);
       const drawW = activeBg.naturalWidth * scale;
+      const drawH = activeBg.naturalHeight * scale;
+      const drawY = canvasHeight - drawH;
       const farOff = -((state.scrollX * 0.35) % drawW);
-      ctx.drawImage(activeBg, farOff, 0, drawW, canvasHeight);
-      ctx.drawImage(activeBg, farOff + drawW, 0, drawW, canvasHeight);
-      const gSrcY = activeBg.naturalHeight * 0.68, gSrcH = activeBg.naturalHeight * 0.32;
-      const gDstY = canvasHeight * 0.68, gDstH = canvasHeight * 0.32;
-      const gOff = -((state.scrollX * 1.0) % drawW);
-      ctx.drawImage(activeBg, 0, gSrcY, activeBg.naturalWidth, gSrcH, gOff, gDstY, drawW, gDstH);
-      ctx.drawImage(activeBg, 0, gSrcY, activeBg.naturalWidth, gSrcH, gOff + drawW, gDstY, drawW, gDstH);
+      for (let bx = farOff - drawW; bx < canvasWidth + drawW; bx += drawW) {
+        ctx.drawImage(activeBg, bx, drawY, drawW, drawH);
+      }
     } else {
       ctx.fillStyle = '#14161e';
       ctx.fillRect(0, 0, canvasWidth, canvasHeight);
