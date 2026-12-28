@@ -1164,6 +1164,37 @@
   .draft-passive h4{margin:0 0 6px;text-align:center;font-size:13px;letter-spacing:1px}
   .draft-passive-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
   .draft-rune{margin-top:8px;background:rgba(255,251,235,.85);border:2px solid #8a6d3b;border-radius:8px;padding:6px 8px;color:#3f2d14;font-size:11px;font-weight:800}
+
+  /* ===== SKILLS BG + CELESTIAL/VOIDBORN ICONS (Tatang 29 Des) ===== */
+  .draft-wrap{background:linear-gradient(180deg,#141a33,#0d1126 55%,#171126);border:2px solid #c9a45c;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 2px #3a2c14,0 6px 18px rgba(0,0,0,.5)}
+  .draft-head{padding:34px 10px 10px;text-align:left;color:#fff;background-size:cover;background-position:center top;position:relative}
+  .draft-gem{display:none}
+  .draft-title{font-size:26px;font-weight:900;letter-spacing:2px;color:#f3d9a4;text-shadow:0 2px 0 #000,0 0 14px rgba(201,164,92,.6);text-transform:uppercase}
+  .draft-power{display:inline-block;margin-top:4px;background:rgba(20,14,4,.78);border:1.5px solid #c9a45c;border-radius:8px;padding:3px 10px;font-size:15px;font-weight:900;color:#fde68a}
+  .draft-power .up{color:#4ade80}
+  .draft-body{padding:8px;background:radial-gradient(120% 60% at 50% 0%,rgba(88,60,160,.35),transparent),linear-gradient(180deg,#1a2145,#10142e)}
+  .draft-row{display:grid;grid-template-columns:86px 1fr 1fr 1fr;gap:6px;align-items:stretch;margin-bottom:7px;padding:7px;border:1.5px solid #8a6d3b;border-radius:10px;background:linear-gradient(180deg,rgba(74,58,38,.92),rgba(46,36,24,.95));box-shadow:inset 0 1px 0 rgba(243,217,164,.35)}
+  .draft-cat{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;color:#f3d9a4;font-weight:900;font-size:11px;text-align:left;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(180deg,#3d2f1c,#2a2013);border:1.5px solid #c9a45c;border-radius:6px;padding:4px 6px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+  .draft-cat .dc-ico{font-size:16px;background:transparent;color:#f3d9a4;width:auto;height:auto;display:inline;clip-path:none}
+  .draft-cell{position:relative;border:1.5px solid #8a6d3b;border-radius:10px;background:rgba(16,18,38,.72);padding:6px 2px 4px;text-align:center;cursor:pointer;color:#e8dcc0;min-height:74px}
+  .draft-cell .hex{width:46px;height:46px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(180deg,#475569,#1e293b);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);overflow:hidden;box-shadow:0 0 10px rgba(201,164,92,.45)}
+  .draft-cell .dname{font-size:9px;font-weight:800;line-height:1.15;margin-top:3px;min-height:20px;color:#e8dcc0}
+  .draft-cell .dtag{font-size:10px;font-weight:900;color:#c9b98a}
+  .draft-cell.equipped{border-color:#e8c877;background:rgba(74,58,20,.85);box-shadow:0 0 0 2px rgba(232,200,119,.5),0 0 14px rgba(232,200,119,.45)}
+  .draft-cell.equipped .dtag{color:#fde68a;text-transform:uppercase;letter-spacing:.5px}
+  .draft-cell.locked{opacity:.8;filter:grayscale(.55)}
+  .draft-cell.locked .dtag{color:#a89a7d}
+  .draft-passive{background:linear-gradient(180deg,rgba(74,58,38,.95),rgba(40,30,20,.97));border:1.5px solid #c9a45c;border-radius:10px;padding:8px;margin-top:8px;color:#fff}
+  .draft-passive h4{margin:0 0 6px;text-align:center;font-size:13px;letter-spacing:2px;color:#f3d9a4;text-transform:uppercase}
+  .draft-passive .draft-cell .hex{border-radius:50%;clip-path:none}
+  .draft-rune{margin-top:8px;background:rgba(20,16,8,.85);border:1.5px solid #c9a45c;border-radius:8px;padding:6px 8px;color:#f3d9a4;font-size:11px;font-weight:800;text-align:center;letter-spacing:.5px}
+  .equip-set-img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+  .wi-ico .equip-set-img{width:52px;height:52px;margin:0 auto}
+  .wi-ico{position:relative;display:block}
+  .wi-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;text-shadow:0 2px 6px #000}
+  .ward-item.locked .equip-set-img{filter:grayscale(.7) brightness(.65)}
+  .camp-inv-icon .equip-set-img{width:44px;height:44px}
+  .gear-icon .equip-set-img{width:30px;height:30px}
   /* ===== BLESSING cooldown + gulungan (Tatang 29 Des) ===== */
   .bless-card{border:3px solid #5b4326;border-radius:12px;overflow:hidden;background:#e8d9b0;color:#3f2d14}
   .bless-head{background:linear-gradient(180deg,#7c6a4f,#5b4a33);color:#fde68a;text-align:center;font-weight:900;font-size:17px;padding:7px;letter-spacing:1px}
@@ -3172,8 +3203,17 @@
     crude: 'assets/img-3cbaecce57cd.png',
     rare: 'assets/img-0f437ba5ec23.png'
   };
+
+  const EQUIP_SET_URIS = {
+    celestial: { weapon: 'assets/img-ea6a71cef8d4.webp', helm: 'assets/img-c4294b0d4714.webp', armor: 'assets/img-6f1697494537.webp', gauntlets: 'assets/img-504b598cd81c.webp', boots: 'assets/img-d0c38a6154ca.webp', ring: 'assets/img-f8919b302aae.webp', charm: 'assets/img-8dccbe673f4b.webp', cloak: 'assets/img-cb5e87b8cd8b.webp', aura: 'assets/img-3364d5ddaeca.webp' },
+    voidborn: { weapon: 'assets/img-cac89a78ffe5.webp', helm: 'assets/img-d86ff8645421.webp', armor: 'assets/img-e3e817119be5.webp', gauntlets: 'assets/img-b19c6abc8574.webp', boots: 'assets/img-8d31b6e7acb2.webp', ring: 'assets/img-7e305a304ad1.webp', charm: 'assets/img-b0ec3820f927.webp', cloak: 'assets/img-cd6c63702060.webp', aura: 'assets/img-687080d49af1.webp' }
+  };
+  const SKILLS_BG_URI = 'assets/img-066906904db3.webp';
   const RARITY_BADGE = { bronze: 'B', silver: 'S', gold: 'G', epic: 'E', legendary: 'L', mythic: 'M', celestial: 'C', voidborn: 'V', crude: 'B', rare: 'S' };
   function getGearIconHtml(g) {
+    if (g && EQUIP_SET_URIS[g.rarity] && EQUIP_SET_URIS[g.rarity][g.slot]) {
+      return `<img src="${EQUIP_SET_URIS[g.rarity][g.slot]}" class="equip-set-img" alt="${g.rarity} ${g.slot}" />`;
+    }
     if (g && g.slot === 'weapon') {
       const u = WEAPON_TIER_URIS[g.rarity] || WEAPON_TIER_URIS.mythic || WEAPON_TIER_URIS.bronze;
       return `<img src="${u}" class="anime-gear-img rarity-img-${g.rarity}" alt="${g.rarity} weapon" />`;
@@ -5645,20 +5685,20 @@
       <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})"><img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
       <div class="rp-txt">${mb.relicName.replace('Relic ', '')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div></div>`).join('')}</div>`;
     list.innerHTML = `<div class="draft-wrap">
-      <div class="draft-head"><div class="draft-gem">💎</div><div class="draft-title">Skill</div>
+      <div class="draft-head" style="background-image:linear-gradient(180deg,transparent 30%,rgba(13,17,38,.92)),url('${SKILLS_BG_URI}')"><div class="draft-title">Skills <span style="font-size:13px;color:#7dd3fc">ⓘ</span></div>
       <div class="draft-power">⚔️ ${fmt(st.power)} <span class="up">▲ Bar ${state.equippedBar.length}/4</span></div>
       <button type="button" class="btn-sm gold" id="btnAutoBattleMenu" style="margin-top:6px">🤖 Auto Battle</button></div>
       <div class="draft-body">
       ${SKILL_DRAFT.map(row => `<div class="draft-row"><div class="draft-cat"><span class="dc-ico">${row.ico}</span>${row.cat}</div>
         ${row.ids.map(id => cell(SKILLS.find(s => s.id === id))).join('')}
         ${'<div></div>'.repeat(3 - row.ids.length)}</div>`).join('')}
-      <div class="draft-passive"><h4>Passive</h4><div class="draft-passive-grid">
+      <div class="draft-passive"><h4>Passive Skills</h4><div class="draft-passive-grid">
         ${PASSIVE_SKILLS.map(p => { const locked = state.level < p.unlockLv; const on = (state.passiveEquipped || []).includes(p.id) && !locked;
           return `<button type="button" class="draft-cell ${on ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-passive="${p.id}" title="${p.name}: ${p.desc}">
           <span class="hex">${locked ? '🔒' : p.ico}</span><div class="dname">${p.name}<br>${p.desc}</div>
           <div class="dtag">${locked ? 'Lv.' + p.unlockLv : on ? 'Equipped' : 'Pasang'}</div></button>`; }).join('')}
       </div></div>
-      <div class="draft-rune">Rune Bonus:&nbsp; ATK ${rb.atk.toFixed(2)}%&nbsp;&nbsp; HP ${rb.hp.toFixed(2)}%&nbsp;&nbsp; DEF ${rb.def.toFixed(2)}%</div>
+      <div class="draft-rune">RUNE &amp; RELIC BONUS&nbsp;|&nbsp; ATK ${rb.atk.toFixed(2)}%&nbsp;&nbsp; HP ${rb.hp.toFixed(2)}%&nbsp;&nbsp; DEF ${rb.def.toFixed(2)}%</div>
       ${relicBarHtml}
       </div></div>`;
     const abBtn = document.getElementById('btnAutoBattleMenu');
@@ -10649,7 +10689,7 @@
         const locked = a.id !== 'auto';
         const sel = state.cosmeticAura === a.id;
         return `<button type="button" class="ward-item ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" data-ward-aura="${a.id}">
-          <span class="wi-ico">${locked ? '🔒' : '👣'}</span><div class="wi-name">${a.label}</div>
+          <span class="wi-ico">${EQUIP_SET_URIS[a.id] ? `<img src="${EQUIP_SET_URIS[a.id].aura}" class="equip-set-img" alt="${a.id} aura" /><span class="wi-lock">🔒</span>` : locked ? '🔒' : '👣'}</span><div class="wi-name">${a.label}</div>
           <div class="wi-tag">${locked ? '🔒 Terkunci' : sel ? 'Equipped' : 'Pasang'}</div></button>`;
       }).join('') + ['api','cahaya','petir'].map(k => {
         const owned = state.footAuras && state.footAuras.owned && state.footAuras.owned[k];
@@ -10668,7 +10708,7 @@
         const name = r.key === 'celestial' ? '🌟 Celestial ' + sl.names[Math.min(3, i)] : r.key === 'voidborn' ? '🌌 Voidborn ' + sl.names[3] : sl.names[Math.min(sl.names.length - 1, i)];
         const fake = { slot: sl.key, label: sl.label, icon: sl.icon, name, rarity: r.key, rarityColor: r.color };
         return `<button type="button" class="ward-item ${sel ? 'selected' : ''} ${isUnlocked ? '' : 'locked'}" data-ward-item="${r.key}" style="border-color:${sel ? '#4ade80' : r.color}">
-          <span class="wi-ico">${isUnlocked ? getGearIconHtml(fake) : '🔒'}</span>
+          <span class="wi-ico">${isUnlocked ? getGearIconHtml(fake) : (EQUIP_SET_URIS[r.key] ? getGearIconHtml(fake) + '<span class="wi-lock">🔒</span>' : '🔒')}</span>
           <div class="wi-name">${name}</div>
           <div class="wi-tag" style="color:${isUnlocked ? r.color : ''}">${isUnlocked ? (sel ? 'Equipped' : r.label) : '🔒 ' + r.label}</div></button>`;
       }).join('');
