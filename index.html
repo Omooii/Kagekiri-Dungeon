@@ -1978,26 +1978,99 @@
   .castle-zone.open-guild{border-radius:14px;padding-bottom:12px}
   .castle-zone.open-guild::before{content:"";position:absolute;inset:8px 6px 6px;border-radius:14px;border:2px solid rgba(96,165,250,.85);box-shadow:0 0 18px rgba(59,130,246,.5),inset 0 0 18px rgba(59,130,246,.18);animation:shopPulse 2.4s ease-in-out infinite;pointer-events:none}
   .cz-ribbon.guild-open{background:linear-gradient(180deg,#1d4ed8,#172554 60%,#0b1120);border:2px solid #93c5fd;color:#dbeafe;font-size:12px;padding:5px 14px;box-shadow:0 4px 14px rgba(0,0,0,.75),0 0 14px rgba(59,130,246,.5)}
-  .guild-card{width:100%;max-width:430px;max-height:92%;overflow-y:auto;background:linear-gradient(180deg,#141b33,#0b1020);border:2.5px solid #3b82f6;border-radius:16px;padding:14px 12px;box-shadow:0 14px 36px rgba(0,0,0,.75);color:#e2e8f0;position:relative}
-  .guild-title{font-size:20px;font-weight:900;color:#93c5fd;text-align:center;letter-spacing:.4px}
-  .guild-sub{font-size:11px;color:#fde68a;text-align:center;font-weight:700;margin:4px 0 10px;line-height:1.45}
+  .guild-card{width:100%;max-width:430px;max-height:92%;overflow-y:auto;background:linear-gradient(180deg,#0f152a 0%,#0b0f1e 55%,#140b18 100%);border:2.5px solid #4f8ef7;border-radius:18px;padding:14px 12px 16px;box-shadow:0 16px 42px rgba(0,0,0,.85),0 0 28px rgba(59,130,246,.22),inset 0 1px 0 rgba(147,197,253,.25);color:#e2e8f0;position:relative}
+  .guild-hero-head{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid rgba(147,197,253,.35);margin-bottom:10px;padding:12px 10px 10px;background:#0a0f1f center/cover no-repeat}
+  .guild-hero-head::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,26,.68),rgba(11,14,28,.88));pointer-events:none}
+  .guild-hero-head>*{position:relative;z-index:1}
+  .guild-title{font-size:19px;font-weight:900;color:#dbeafe;text-align:center;letter-spacing:.8px;text-shadow:0 2px 10px rgba(59,130,246,.65),0 1px 0 #000}
+  .guild-sub{font-size:10.5px;color:#fde68a;text-align:center;font-weight:700;margin:3px 0 0;line-height:1.4;text-shadow:0 1px 4px #000}
   .guild-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
-  .guild-tab{flex:1;padding:7px 2px;border-radius:9px;border:1.5px solid #334155;background:#111827;color:#cbd5e1;font-weight:900;font-size:11px;cursor:pointer;font-family:inherit}
-  .guild-tab.active{background:linear-gradient(180deg,#2563eb,#1e3a8a);border-color:#93c5fd;color:#fff}
-  .guild-row{display:flex;align-items:center;gap:9px;background:rgba(30,41,59,.75);border:1.5px solid #334155;border-radius:12px;padding:9px 10px;margin-bottom:8px}
+  .guild-tab{flex:1;min-width:58px;padding:7px 3px;border-radius:10px;border:1.5px solid #334155;background:linear-gradient(180deg,#151e34,#0d1426);color:#cbd5e1;font-weight:900;font-size:10.5px;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .2s,box-shadow .2s}
+  .guild-tab:active{transform:scale(.96)}
+  .guild-tab.active{background:linear-gradient(180deg,#2563eb,#1e3a8a);border-color:#93c5fd;color:#fff;box-shadow:0 0 12px rgba(59,130,246,.45)}
+  .guild-tab[data-guild-tab="boss"].active{background:linear-gradient(180deg,#dc2626,#7f1d1d);border-color:#fca5a5;box-shadow:0 0 14px rgba(239,68,68,.5)}
+  .guild-row{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,rgba(30,41,59,.85),rgba(15,23,42,.9));border:1.5px solid #334155;border-radius:12px;padding:9px 10px;margin-bottom:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
   .guild-row .grow{flex:1;min-width:0}
   .guild-name{font-weight:900;font-size:14px;color:#f8fafc}
-  .guild-meta{font-size:11px;color:#a5b4c4;line-height:1.5}
-  .guild-emblem{font-size:30px;line-height:1}
-  .guild-bar{height:12px;border-radius:999px;background:#0f172a;border:1px solid #475569;overflow:hidden;margin:5px 0}
-  .guild-bar>div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .4s}
-  .guild-bar.boss>div{background:linear-gradient(90deg,#dc2626,#f97316)}
+  .guild-meta{font-size:11px;color:#a5b4c4;line-height:1.45}
+  .guild-emblem{font-size:28px;line-height:1;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:radial-gradient(circle,rgba(59,130,246,.25),rgba(15,23,42,.8));border:1.5px solid rgba(147,197,253,.35);flex-shrink:0}
+  .guild-bar{position:relative;height:12px;border-radius:999px;background:#090e1c;border:1px solid #475569;overflow:hidden;margin:5px 0}
+  .guild-bar>div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .4s ease}
+  .guild-bar.boss{height:16px;border-color:#f87171;box-shadow:0 0 10px rgba(220,38,38,.35)}
+  .guild-bar.boss>div{background:linear-gradient(90deg,#991b1b,#dc2626 50%,#f97316)}
+  .guild-bar.rage{height:10px;border-color:#a855f7}
+  .guild-bar.rage>div{background:linear-gradient(90deg,#7c3aed,#c084fc,#f472b6)}
+  .guild-bar-mark{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.55);pointer-events:none}
   .guild-input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #475569;background:#0f172a;color:#fff;font-weight:800;font-family:inherit;margin-bottom:8px}
-  .guild-chat{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
-  .guild-msg{background:rgba(15,23,42,.85);border:1px solid #334155;border-radius:10px;padding:7px 9px;font-size:12px;line-height:1.45}
+  .guild-chat{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .guild-msg{background:rgba(15,23,42,.88);border:1px solid #334155;border-radius:10px;padding:7px 9px;font-size:12px;line-height:1.45}
   .guild-msg b{color:#93c5fd}
   .guild-msg.sys b{color:#f5c962}
-  .guild-sec{font-weight:900;color:#fde68a;font-size:13px;margin:12px 0 7px}
+  .guild-sec{font-weight:900;color:#fde68a;font-size:12.5px;margin:11px 0 7px;letter-spacing:.2px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .guild-tier-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.3px;border:1px solid rgba(253,224,71,.5);background:linear-gradient(90deg,rgba(120,53,15,.75),rgba(180,83,9,.55));color:#fef08a}
+  .guild-cerb-arena{position:relative;border-radius:14px;overflow:hidden;border:2px solid #ef4444;background:#090913 center/cover no-repeat;aspect-ratio:16/10.5;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.75),0 0 24px rgba(220,38,38,.32);margin-bottom:8px;user-select:none}
+  .guild-cerb-arena::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(127,29,29,.12),rgba(6,8,18,.72));pointer-events:none;z-index:1}
+  .guild-cerb-arena.flash{animation:gBossFlash .32s ease}
+  .guild-cerb-arena.ult-flash{animation:gBossUltFlash .55s ease}
+  @keyframes gBossFlash{0%{box-shadow:0 0 36px rgba(248,113,113,.95),inset 0 0 42px rgba(239,68,68,.75)}100%{box-shadow:0 8px 26px rgba(0,0,0,.75),0 0 24px rgba(220,38,38,.32)}}
+  @keyframes gBossUltFlash{0%{filter:brightness(1.8) saturate(1.4);box-shadow:0 0 44px rgba(192,132,252,1),inset 0 0 54px rgba(168,85,247,.85)}100%{filter:none}}
+  .guild-cerb-top{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;z-index:4;pointer-events:none}
+  .guild-phase-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:rgba(15,10,24,.82);border:1px solid #f87171;color:#fecaca;letter-spacing:.2px;text-shadow:0 1px 2px #000}
+  .guild-phase-pill.p2{border-color:#c084fc;color:#e9d5ff}
+  .guild-phase-pill.p3{border-color:#fb923c;color:#fed7aa;background:rgba(69,10,10,.88)}
+  .guild-cerb-wrap{position:relative;z-index:2;width:62%;max-width:210px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;animation:gCerbIdle 2.8s ease-in-out infinite}
+  .guild-cerb-wrap img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:2px solid rgba(248,113,113,.55);box-shadow:0 10px 28px rgba(0,0,0,.85),0 0 24px rgba(168,85,247,.42)}
+  .guild-cerb-wrap.dead img{filter:grayscale(1) brightness(.45);transform:scale(.94)}
+  .guild-cerb-wrap.hit{animation:gCerbHit .34s ease}
+  @keyframes gCerbIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}}
+  @keyframes gCerbHit{0%{transform:translateX(0) scale(1)}20%{transform:translateX(-11px) rotate(-3deg) scale(.96)}45%{transform:translateX(10px) rotate(3deg) scale(.97)}70%{transform:translateX(-6px) rotate(-1.5deg)}100%{transform:translateX(0) scale(1)}}
+  .guild-slash-fx{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0}
+  .guild-slash-fx.play{animation:gSlashAnim .42s ease-out forwards}
+  @keyframes gSlashAnim{0%{opacity:0;transform:scale(.6) rotate(-28deg)}20%{opacity:1;transform:scale(1.1) rotate(-8deg)}100%{opacity:0;transform:scale(1.35) rotate(12deg)}}
+  .guild-dmg-pop{position:absolute;z-index:6;pointer-events:none;font-weight:900;font-size:18px;color:#fef08a;text-shadow:0 2px 0 #7f1d1d,0 0 12px rgba(239,68,68,.95);animation:gDmgFloat .95s ease-out forwards;white-space:nowrap}
+  .guild-dmg-pop.crit{font-size:23px;color:#fb923c;text-shadow:0 2px 0 #450a0a,0 0 16px rgba(251,146,60,1)}
+  .guild-dmg-pop.ult{font-size:26px;color:#e9d5ff;text-shadow:0 2px 0 #4c1d95,0 0 18px rgba(192,132,252,1)}
+  @keyframes gDmgFloat{0%{opacity:1;transform:translate(-50%,0) scale(.75)}22%{transform:translate(-50%,-18px) scale(1.18)}100%{opacity:0;transform:translate(-50%,-56px) scale(.92)}}
+  .guild-cerb-telegraph{position:absolute;bottom:6px;left:8px;right:8px;z-index:4;text-align:center;font-size:10.5px;font-weight:800;color:#fecaca;background:rgba(10,8,18,.82);border:1px solid rgba(248,113,113,.38);border-radius:8px;padding:3px 7px;text-shadow:0 1px 2px #000}
+  .guild-atk-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-top:8px}
+  .guild-btn-ult{background:linear-gradient(180deg,#9333ea,#581c87)!important;border-color:#e9d5ff!important;color:#fff!important;box-shadow:0 0 14px rgba(168,85,247,.55)}
+  .guild-btn-ult:disabled{opacity:.48;box-shadow:none}
+  .guild-ms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+  .guild-ms-card{background:rgba(15,23,42,.9);border:1.5px solid #334155;border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:4px}
+  .guild-ms-card.ready{border-color:#fbbf24;box-shadow:0 0 12px rgba(251,191,36,.28)}
+  .guild-ms-card.claimed{opacity:.65;border-color:#22c55e}
+  .guild-sort-pills{display:inline-flex;gap:4px}
+  .guild-sort-pill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;border:1px solid #475569;background:#0f172a;color:#cbd5e1;cursor:pointer;font-family:inherit}
+  .guild-sort-pill.active{background:#2563eb;border-color:#93c5fd;color:#fff}
+  .guild-boss-log{background:rgba(9,13,26,.9);border:1px solid #334155;border-radius:10px;padding:7px 9px;margin-top:8px;max-height:92px;overflow-y:auto;font-size:10.5px;line-height:1.45;color:#cbd5e1}
+  .guild-boss-log div{margin-bottom:2px}
+  .guild-donate-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+
+  .castle-zone.open-myth{border-radius:14px;padding-bottom:8px}
+  .castle-zone.open-myth::before{content:"";position:absolute;inset:6px 4px 4px;border-radius:14px;border:2px solid rgba(56,189,248,.88);box-shadow:0 0 18px rgba(56,189,248,.52),inset 0 0 18px rgba(250,204,21,.22);animation:mythPulse 2.1s ease-in-out infinite;pointer-events:none}
+  @keyframes mythPulse{0%,100%{opacity:.72;box-shadow:0 0 14px rgba(56,189,248,.4),inset 0 0 12px rgba(250,204,21,.16)}50%{opacity:1;box-shadow:0 0 26px rgba(56,189,248,.82),inset 0 0 22px rgba(250,204,21,.34)}}
+  .cz-ribbon.myth-open{background:linear-gradient(180deg,#0284c7,#0c4a6e 55%,#1e1b4b);border:2px solid #7dd3fc;color:#f0f9ff;font-size:11.5px;padding:4px 12px;box-shadow:0 4px 14px rgba(0,0,0,.78),0 0 16px rgba(56,189,248,.55)}
+  .cz-ribbon.myth-open .cz-badge{background:#f59e0b;color:#111827;border:1.5px solid #fef08a;border-radius:999px;padding:0 5px;font-size:9px;font-weight:900;line-height:14px}
+  .skill-icon-box{padding:0!important;overflow:hidden!important;background:#0f172a}
+  .skill-art-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
+  #smIcon{width:84px;height:84px;margin:4px auto;border-radius:14px;overflow:hidden;border:2px solid #f5c962;background:#0f172a;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.55)}
+  .relic-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px;padding:6px;background:rgba(15,23,42,.82);border:1px solid rgba(125,211,252,.35);border-radius:10px}
+  .relic-pill{display:flex;align-items:center;gap:5px;background:rgba(30,41,59,.9);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:3px 6px}
+  .relic-pill img{width:26px;height:26px;object-fit:contain;border-radius:6px;background:rgba(2,6,23,.7);flex-shrink:0}
+  .relic-pill .rp-txt{font-size:9.5px;line-height:1.15;color:#cbd5e1;font-weight:800}
+  .relic-pill .rp-cnt{color:#fde047;font-size:11px;font-weight:900}
+  .myth-card-wrap{width:min(96vw,420px);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#0f172a,#1e1b4b 60%,#090d16);border:2.5px solid #38bdf8;border-radius:16px;padding:12px;box-shadow:0 18px 46px rgba(0,0,0,.86)}
+  .myth-head{text-align:center;padding:8px 8px 10px;border-radius:12px;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.28),transparent 70%);margin-bottom:8px}
+  .myth-head h3{margin:0;color:#e0f2fe;font-size:17px;letter-spacing:.3px}
+  .myth-head p{margin:3px 0 0;color:#93c5fd;font-size:11px}
+  .myth-item{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(30,41,59,.92),rgba(15,23,42,.96));border:1.5px solid rgba(148,163,184,.35);border-radius:12px;padding:8px;margin-bottom:8px}
+  .myth-item img{width:68px;height:68px;object-fit:contain;border-radius:10px;background:radial-gradient(circle,rgba(56,189,248,.18),rgba(2,6,23,.85));border:1.5px solid rgba(255,255,255,.15);flex-shrink:0}
+  .myth-item-info{flex:1;min-width:0}
+  .myth-item-title{font-size:13px;font-weight:900;color:#f8fafc}
+  .myth-item-sub{font-size:10px;color:#cbd5e1;margin-top:2px;line-height:1.3}
+  .myth-item-rew{font-size:10px;color:#fde68a;font-weight:800;margin-top:3px}
+  .btn-upgrade-relic{background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#7dd3fc!important;box-shadow:0 3px 0 #0c4a6e!important;color:#fff!important}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2224,8 +2297,8 @@
             <span class="castle-spark" style="left:74%;top:58%;animation-delay:2.0s"></span>
           </div>
           <div class="castle-zone-tag">🏰 Kagekiri Castle</div>
-          <button class="castle-zone" data-floor="Skyreach Temple" style="left:24%;top:14%;width:52%;height:17%" aria-label="Skyreach Temple terkunci">
-            <span class="cz-ribbon locked">☀️ Skyreach Temple <span class="cz-lock">🔒 Terkunci</span></span>
+          <button class="castle-zone open-myth" id="castleMythBtn" style="left:20%;top:13%;width:60%;height:18%" aria-label="Buka Adventure Mitologi">
+            <span class="cz-ribbon myth-open">🐉 Adventure Mitologi <span class="cz-badge">NEW</span></span>
           </button>
           <button class="castle-zone" data-floor="God's Temple" style="left:18%;top:31%;width:64%;height:16%" aria-label="God's Temple terkunci">
             <span class="cz-ribbon locked">⚔️ God's Temple <span class="cz-lock">🔒 Terkunci</span></span>
@@ -2290,8 +2363,9 @@
       <div class="gm-icon" id="smIcon">🌀</div>
       <div style="font-size:12px;color:#cbd5e1;line-height:1.4" id="smDesc"></div>
       <div style="font-size:11px;color:#98a2bd" id="smMeta"></div>
-      <div class="gm-actions">
+      <div class="gm-actions" style="flex-wrap:wrap">
         <button class="btn-sm" id="btnCloseSkillModal" style="background:#334155;border-color:#64748b;box-shadow:0 3px 0 #0f172a;">Tutup</button>
+        <button class="btn-sm btn-upgrade-relic" id="btnUpgradeSkill">✨ Upgrade</button>
         <button class="btn-sm gold" id="btnEquipSkill">Equip</button>
       </div>
     </div>
@@ -2337,7 +2411,7 @@
 
   <div class="title-splash" id="titleSplash">
     <div class="ts-avatar">
-      <span style="font-size:64px;line-height:1">⚔️</span><img src="assets/img-81c442ef9b1f.jpg" alt="Kagekiri" onerror="this.remove()" style="position:absolute;inset:0" />
+      <img src="assets/img-81c442ef9b1f.jpg" alt="Kagekiri" />
     </div>
     <div class="ts-title">KAGEKIRI<br />DUNGEON</div>
     <div class="ts-sub">2D Anime Idle RPG • 6 Arena • 300 Lane • 8 Rarity Tier</div>
@@ -2388,15 +2462,32 @@
     </div>
   </div>
   
+  <!-- ADVENTURE MITOLOGI MODAL (CASTLE #1) -->
+  <div class="modal-backdrop" id="mythModal" style="z-index:63">
+    <div class="myth-card-wrap">
+      <div class="myth-head">
+        <h3>🐉 Adventure Mitologi (Castle #1)</h3>
+        <p>Kalahkan makhluk mitologi 2D Anime untuk mengumpulkan <b>Relic</b> upgrade skill!</p>
+      </div>
+      <div class="relic-bar" id="mythRelicBar"></div>
+      <div id="mythBossList"></div>
+      <div class="gm-actions" style="margin-top:8px">
+        <button class="btn-sm" id="btnCloseMyth" style="background:#334155;border-color:#64748b;box-shadow:0 3px 0 #0f172a;width:100%">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="guildModal" style="z-index:62">
     <div class="guild-card">
-      <button class="modal-x" id="btnCloseGuild" type="button" aria-label="Tutup Guild">✕</button>
-      <div class="guild-title">🛡️ GUILD HALL</div>
-      <div class="guild-sub">Tim &amp; komunitas Kagekiri • Guild lokal di perangkat ini<br>Anggota lain = simulasi, belum server online antar pemain</div>
+      <button class="modal-x" id="btnCloseGuild" type="button" aria-label="Tutup Guild" style="z-index:10">✕</button>
+      <div class="guild-hero-head" style="background-image:url('assets/img-6a4fa496f822.jpg')">
+        <div class="guild-title">⚔️ GUILD HALL • RAID CERBERUS</div>
+        <div class="guild-sub">Mode Anime Guild Lokal • Kumpulkan Kontribusi vs Cerberus<br>Anggota lain = simulasi di perangkat ini (belum server online)</div>
+      </div>
       <div class="guild-tabs" id="guildTabs">
         <button class="guild-tab active" data-guild-tab="hall">🏰 Hall</button>
         <button class="guild-tab" data-guild-tab="missions">📜 Misi</button>
-        <button class="guild-tab" data-guild-tab="boss">🐉 Boss</button>
+        <button class="guild-tab" data-guild-tab="boss">🔥 Cerberus</button>
         <button class="guild-tab" data-guild-tab="ranking">🏆 Ranking</button>
         <button class="guild-tab" data-guild-tab="chat">💬 Chat</button>
       </div>
@@ -2506,6 +2597,9 @@
 
   // ===== 2D ANIME SPRITE ASSETS =====
   const SPRITE_URIS = {
+    myth_kitsune: "assets/img-c6db58cb8a0e.png",
+    myth_phoenix: "assets/img-310b8e2e5873.png",
+    myth_dragon: "assets/img-13ec1c1bb7f7.png",
     boss_goblin: "assets/img-de439a40b878.png",
     boss_spiky_lizard: "assets/img-e85b71515117.png",
     boss_electric_lizard: "assets/img-af4117705e7e.png",
@@ -2727,7 +2821,7 @@
     boss: () => {
       if (muted || !audioCtx) return;
       // Dramatic war horn + timpani boom
-      playTone(110, 104, 0.72, 'triangle', 0.26, 0);
+      playTone(110, 104, 0.72, 'sawtooth', 0.26, 0);
       playTone(164.8, 162, 0.65, 'triangle', 0.09, 0.02);
       playNoise(0.4, 240, 60, 1.0, 0.32, 'lowpass');
       playTone(82, 30, 0.62, 'sine', 0.42, 0);
@@ -2752,7 +2846,7 @@
       // Hantaman senjata Orc/monster yang berat dan nyata
       playNoise(0.14, 720, 95, 1.1, 0.42, 'lowpass');
       playNoise(0.08, 2200, 620, 1.6, 0.22, 'bandpass');
-      playTone(165, 42, 0.18, 'triangle', 0.22);
+      playTone(165, 42, 0.18, 'sawtooth', 0.20);
       playTone(98, 30, 0.20, 'sine', 0.34);
     },
     orcWeapon: () => {
@@ -2761,16 +2855,16 @@
       const v = 0.88 + Math.random() * 0.22;
       playNoise(0.16, 980 * v, 110 * v, 1.2, 0.46, 'lowpass');
       playNoise(0.07, 2600 * v, 840 * v, 1.9, 0.26, 'bandpass');
-      playTone(190 * v, 44, 0.17, 'triangle', 0.24);
+      playTone(190 * v, 44, 0.17, 'sawtooth', 0.22);
       playTone(108 * v, 28, 0.22, 'sine', 0.36);
     },
     monsterSkill: () => {
       if (muted || !audioCtx) return;
-      // Raungan boss dalam: noise rendah + dentuman, tanpa dengung ngeng
-      playNoise(0.5, 420, 90, 0.9, 0.52, 'lowpass');
-      playNoise(0.35, 900, 220, 1.2, 0.26, 'bandpass', masterSfx, 0.04);
-      playTone(82, 34, 0.55, 'sine', 0.44);
-      playTone(55, 28, 0.6, 'triangle', 0.30, 0.05);
+      // Raungan & dentuman skill monster / Boss
+      playTone(135, 58, 0.38, 'sawtooth', 0.28, 0);
+      playTone(92, 34, 0.45, 'square', 0.14, 0.02);
+      playNoise(0.42, 1600, 140, 1.0, 0.48, 'lowpass');
+      playTone(86, 26, 0.48, 'sine', 0.40, 0.05);
     },
     fire: () => {
       if (muted || !audioCtx) return;
@@ -3326,6 +3420,104 @@
     { id: 'flash_stance', short: 'Eclipse', key: '1', name: 'Flash Stance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '💫', vfx: 'eclipse', unlockLv: 100, cd: 7.2, mp: 42, mult: 115, hits: 5, color: '#c084fc', desc: 'Ultimate legendaris Lunar Knight yang menghancurkan seluruh ruang.' },
   ];
 
+
+  const SKILL_ICON_URIS = {
+    vortex: "assets/img-273ef400857a.jpg",
+    cross: "assets/img-b68ec6bb425f.jpg",
+    tempest: "assets/img-a10df0d1f031.jpg",
+    eclipse: "assets/img-6a9cdbd259eb.jpg",
+  };
+  function skillArtKey(sk) {
+    if (!sk) return 'vortex';
+    if (sk.vfx === 'vortex') return 'vortex';
+    if (sk.vfx === 'cross' || sk.vfx === 'beam_slash') return 'cross';
+    if (sk.vfx === 'eclipse') return 'eclipse';
+    if (sk.vfx === 'lightning' || sk.vfx === 'fire_rising') return 'tempest';
+    if (sk.vfx === 'fire_heavy_slash') return 'eclipse';
+    return sk.cls === 'Lunar Knight' ? 'tempest' : sk.cls === 'Gladiator' ? 'cross' : 'vortex';
+  }
+  function skillArtFilter(sk) {
+    if (!sk) return '';
+    if (sk.id === 'impact_wave') return 'hue-rotate(155deg) saturate(1.25)';
+    if (sk.id === 'rising_slash') return 'hue-rotate(115deg) saturate(1.2)';
+    if (sk.id === 'line_drive') return 'hue-rotate(-10deg) saturate(1.25)';
+    if (sk.id === 'half_moon_slash') return 'hue-rotate(-40deg) saturate(1.15)';
+    if (sk.id === 'moon_blade_dance') return 'hue-rotate(65deg) saturate(1.2)';
+    if (sk.id === 'infinity_edge') return 'hue-rotate(140deg) saturate(1.25)';
+    return '';
+  }
+  function skillImgTag(sk, locked, sizePx) {
+    if (locked) return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:${sizePx||20}px;filter:grayscale(1)">🔒</div>`;
+    const uri = SKILL_ICON_URIS[skillArtKey(sk)];
+    const flt = skillArtFilter(sk);
+    return `<img class="skill-art-img" src="${uri}" alt="${sk.name}" style="${flt ? 'filter:'+flt : ''}" draggable="false" />`;
+  }
+  function skillRelicKey(sk) {
+    if (sk.cls === 'Lunar Knight') return 'dragon';
+    if (sk.cls === 'Gladiator') return 'phoenix';
+    return 'kitsune';
+  }
+  function skillRelicLabel(k) {
+    return k === 'dragon' ? 'Relic Naga' : k === 'phoenix' ? 'Relic Phoenix' : 'Relic Kitsune';
+  }
+  function getSkillLv(id) {
+    return Math.max(1, (state.skillLevels && state.skillLevels[id]) || 1);
+  }
+  function skillRelicBonus(id) {
+    return 1 + (getSkillLv(id) - 1) * 0.15;
+  }
+
+  const MYTH_BOSSES = [
+    {
+      id: 'kitsune',
+      name: 'Kitsune Sembilan Ekor',
+      bossKey: 'myth_kitsune',
+      relicKey: 'kitsune',
+      relicName: 'Relic Kitsune',
+      tierLabel: 'Upgrade Skill Warrior',
+      recLv: 1,
+      hpMult: 0.72,
+      atkMult: 0.78,
+      gold: 500,
+      gems: 15,
+      glow: 'rgba(56, 189, 248, 0.56)',
+      hpColor: '#38bdf8',
+      desc: 'Roh rubah suci 9 ekor dengan api biru misterius.',
+    },
+    {
+      id: 'phoenix',
+      name: 'Phoenix Api Abadi',
+      bossKey: 'myth_phoenix',
+      relicKey: 'phoenix',
+      relicName: 'Relic Phoenix',
+      tierLabel: 'Upgrade Skill Gladiator',
+      recLv: 10,
+      hpMult: 1.15,
+      atkMult: 1.05,
+      gold: 1200,
+      gems: 25,
+      glow: 'rgba(249, 115, 22, 0.62)',
+      hpColor: '#f97316',
+      desc: 'Burung api mitologi dengan sayap bara suci yang membara.',
+    },
+    {
+      id: 'dragon',
+      name: 'Naga Langit',
+      bossKey: 'myth_dragon',
+      relicKey: 'dragon',
+      relicName: 'Relic Naga',
+      tierLabel: 'Upgrade Skill Lunar Knight',
+      recLv: 20,
+      hpMult: 1.65,
+      atkMult: 1.28,
+      gold: 2500,
+      gems: 40,
+      glow: 'rgba(16, 185, 129, 0.6)',
+      hpColor: '#10b981',
+      desc: 'Naga giok penguasa badai langit & petir emas.',
+    },
+  ];
+
   const MAX_LANES = 300;
   const LANES_PER_CHAPTER = 50;
   const ORCS_PER_WAVE = 20;
@@ -3380,7 +3572,11 @@
     isMarching: false,
     bossUnlocked: false,
     miniBossDone: false,
-    bossStage: 'none', // 'none' | 'mini' | 'main' | 'twin'
+    bossStage: 'none', // 'none' | 'mini' | 'main' | 'twin' | 'myth'
+    mythBossId: null,
+    mythRelics: { kitsune: 0, phoenix: 0, dragon: 0 },
+    mythClears: { kitsune: 0, phoenix: 0, dragon: 0 },
+    skillLevels: {},
     isDefeated: false,
     bossActive: false,
     equippedSkillId: 'impact_wave',
@@ -3744,6 +3940,9 @@
         autoSkill: state.autoSkill,
         gameSpeed: state.gameSpeed,
         autoSellWeak: state.autoSellWeak,
+        mythRelics: state.mythRelics,
+        mythClears: state.mythClears,
+        skillLevels: state.skillLevels,
         companion: state.companion,
         cosmeticAura: state.cosmeticAura,
         footAuras: state.footAuras,
@@ -3800,6 +3999,9 @@
       if (typeof p.cosmeticAura === 'string') state.cosmeticAura = p.cosmeticAura;
       if (p.footAuras && typeof p.footAuras === 'object') { const ow={}; ['api','cahaya','petir'].forEach(k=>{ if(p.footAuras.owned && p.footAuras.owned[k]) ow[k]=true; }); state.footAuras = { owned:ow, equipped:(p.footAuras.equipped && ow[p.footAuras.equipped]) ? p.footAuras.equipped : null }; }
       if (p.guild && typeof p.guild === 'object') state.guild = p.guild;
+      if (p.mythRelics && typeof p.mythRelics === 'object') state.mythRelics = { kitsune: Math.max(0,p.mythRelics.kitsune|0), phoenix: Math.max(0,p.mythRelics.phoenix|0), dragon: Math.max(0,p.mythRelics.dragon|0) };
+      if (p.mythClears && typeof p.mythClears === 'object') state.mythClears = { kitsune: Math.max(0,p.mythClears.kitsune|0), phoenix: Math.max(0,p.mythClears.phoenix|0), dragon: Math.max(0,p.mythClears.dragon|0) };
+      if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
       if (typeof p.skinLiveGear === 'boolean') state.skinLiveGear = p.skinLiveGear;
       if (typeof p.uid === 'string') state.uid = p.uid;
       if (typeof p.server === 'number') state.server = p.server;
@@ -3987,7 +4189,7 @@
             { id:'stun_duri', name:'💫 Stun Duri', desc:'peluang stun saat serangan kena hero', stunChance:0.24, stunDur:0.7 },
             { id:'akar_berduri', name:'🌿 Akar Berduri', desc:'pantul duri, ikat & slow hero saat menyerang', rootThorns:true, thornsPct:0.024, critResist:20, phaseDr:0.9, regenPct:0.003 },
           ]},
-        boss_electric_lizard: { // Kadal Listrik (rotasi Mini Boss kelipatan 5 + Twin Boss kelipatan 50) — cepat, petir beruntun & memanggil Kroco Kadal Listrik
+        boss_electric_lizard: { // Kadal Listrik (Lane 50 Twin Boss #1) — cepat, petir beruntun & memanggil Kroco Kadal Listrik
           actives: [
             { id:'volt_halberd', name:'⚡ Lightning Halberd', mult:2.9, pctHp:0.016, cd:4.2, cdLeft:1.8, telegraph:0.55, color:'#38bdf8', effect:'pierce', stun:0.45 },
             { id:'summon_lizards', name:'🦎 Kroco Listrik', mult:0, pctHp:0, cd:11.0, cdLeft:3.5, telegraph:0.7, color:'#7dd3fc', effect:'summon_lizards', summonCount:3 },
@@ -3998,7 +4200,7 @@
             { id:'static_reflex', name:'⚡ Static Reflex', desc:'dodge tinggi & counter petir', dodgeBonus:14, counterChance:0.22 },
             { id:'high_voltage', name:'🔌 High Voltage', desc:'crit resist & regen statis', critResist:22, regenPct:0.0024, thornsPct:0.01 },
           ]},
-        boss_lava_lizard: { // Kadal Lava (rotasi Mini Boss kelipatan 5 + Twin Boss kelipatan 50) — brutal, magma & bleed
+        boss_lava_lizard: { // Kadal Lava (Lane 50 Twin Boss #2) — brutal, magma & bleed
           actives: [
             { id:'magma_slash', name:'🌋 Magma Greatsword', mult:3.2, pctHp:0.019, cd:4.8, cdLeft:2.3, telegraph:0.65, color:'#f97316', effect:'heavy', bleed:true },
             { id:'eruption_nova', name:'🔥 Volcanic Eruption', mult:4.2, pctHp:0.031, cd:8.0, cdLeft:4.8, telegraph:0.95, color:'#ef4444', effect:'slam', bleed:true, stun:0.65 },
@@ -4007,6 +4209,36 @@
           passives: [
             { id:'obsidian_skin', name:'🪨 Obsidian Skin', desc:'thorns magma & phase armor', thornsPct:0.02, phaseDr:1.0, critResist:25 },
             { id:'ember_core', name:'🔥 Ember Core', desc:'ATK naik saat sekarat + regen', enrage:0.4, regenPct:0.0028 },
+          ]},
+        myth_kitsune: { // Kitsune Sembilan Ekor — ilusi, api biru, cepat
+          actives: [
+            { id:'foxfire', name:'🔵 Foxfire Barrage', mult:2.7, pctHp:0.015, cd:4.4, cdLeft:1.9, telegraph:0.55, color:'#38bdf8', effect:'pierce', multi:2 },
+            { id:'spirit_tail', name:'✨ Nine-Tail Storm', mult:3.5, pctHp:0.024, cd:7.5, cdLeft:4.2, telegraph:0.85, color:'#7dd3fc', effect:'slam', mpDrain:25 },
+            { id:'shrine_veil', name:'🛡️ Shrine Veil', mult:0, pctHp:0, cd:11, cdLeft:6.8, telegraph:0.7, color:'#e0f2fe', effect:'bulwark', shieldPct:0.06, healPct:0.025, haste:true },
+          ],
+          passives: [
+            { id:'fox_mirage', name:'💨 Fox Mirage', desc:'dodge tinggi & counter', dodgeBonus:15, counterChance:0.18 },
+            { id:'spirit_regen', name:'🔵 Spirit Flame', desc:'regen roh biru', regenPct:0.0026, critResist:18 },
+          ]},
+        myth_phoenix: { // Phoenix Api Abadi — api surya, kebangkitan, bleed
+          actives: [
+            { id:'solar_wing', name:'🔥 Solar Wing Slash', mult:3.1, pctHp:0.018, cd:4.6, cdLeft:2.0, telegraph:0.6, color:'#f97316', effect:'heavy', bleed:true },
+            { id:'supernova', name:'☀️ Phoenix Nova', mult:4.1, pctHp:0.03, cd:7.8, cdLeft:4.4, telegraph:0.9, color:'#facc15', effect:'slam', bleed:true, bossHeal:0.28 },
+            { id:'rebirth_ash', name:'🛡️ Rebirth Flame', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.75, color:'#fdba74', effect:'bulwark', shieldPct:0.075, healPct:0.04, rage:true },
+          ],
+          passives: [
+            { id:'eternal_ember', name:'🔥 Eternal Ember', desc:'regen api & thorns', regenPct:0.0038, thornsPct:0.015 },
+            { id:'solar_crest', name:'☀️ Solar Crest', desc:'crit resist & enrage', critResist:22, enrage:0.35 },
+          ]},
+        myth_dragon: { // Naga Langit — badai petir & giok, multi-hit dahsyat
+          actives: [
+            { id:'jade_fang', name:'🐉 Jade Thunder Fang', mult:3.4, pctHp:0.02, cd:4.5, cdLeft:1.9, telegraph:0.6, color:'#10b981', effect:'pierce', stun:0.5 },
+            { id:'sky_tempest', name:'⛈️ Celestial Tempest', mult:4.6, pctHp:0.033, cd:8.0, cdLeft:4.5, telegraph:0.95, color:'#fde047', effect:'slam', multi:3 },
+            { id:'dragon_scale', name:'🛡️ Jade Dragon Scale', mult:0, pctHp:0, cd:12, cdLeft:7.2, telegraph:0.75, color:'#6ee7b7', effect:'bulwark', shieldPct:0.085, healPct:0.03, haste:true },
+          ],
+          passives: [
+            { id:'celestial_hide', name:'🐉 Celestial Hide', desc:'phase armor kuat', phaseDr:1.1, critResist:28 },
+            { id:'storm_aura', name:'⚡ Storm Aura', desc:'counter petir & regen', counterChance:0.24, regenPct:0.0032, thornsPct:0.014 },
           ]},
       };
       return B[bossKey] || B.boss;
@@ -4543,7 +4775,7 @@
 
     const firstDelay = vt === 'crescent' ? 0.20 : vt === 'eclipse' ? 0.26 : (vt === 'beam_slash' || vt === 'fire_heavy_slash') ? 0.12 : 0.06;
     for (let h = 0; h < sk.hits; h++) {
-      state.pendingHits.push({ t: firstDelay + h * 0.11, mult: sk.mult / sk.hits, color: sk.color });
+      state.pendingHits.push({ t: firstDelay + h * 0.11, mult: (sk.mult * skillRelicBonus(sk.id)) / sk.hits, color: sk.color });
     }
     return true;
   }
@@ -5036,19 +5268,32 @@
       { cls: 'Gladiator', label: '🔥 Gladiator (Lv.40 – Lv.60)', color: '#f87171' },
       { cls: 'Lunar Knight', label: '🌙 Lunar Knight (Lv.65 – Lv.100)', color: '#60a5fa' },
     ];
-    list.innerHTML = tiers.map(tier => {
+    const relicBarHtml = `
+      <div class="relic-bar" style="margin-bottom:6px">
+        ${MYTH_BOSSES.map(mb => `
+          <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})">
+            <img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
+            <div class="rp-txt">${mb.relicName.replace('Relic ','')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    list.innerHTML = relicBarHtml + tiers.map(tier => {
       const items = SKILLS.filter(sk => sk.cls === tier.cls);
+      const rk = tier.cls === 'Lunar Knight' ? 'dragon' : tier.cls === 'Gladiator' ? 'phoenix' : 'kitsune';
       return `
-        <div style="font-size:10px;font-weight:900;color:${tier.color};margin-top:4px;letter-spacing:0.4px">${tier.label}</div>
+        <div style="font-size:10px;font-weight:900;color:${tier.color};margin-top:4px;letter-spacing:0.4px">${tier.label} • <span style="color:#fde68a">${skillRelicLabel(rk)} x${(state.mythRelics && state.mythRelics[rk]) || 0}</span></div>
         ${items.map(sk => {
           const locked = state.level < sk.unlockLv;
           const inBar = state.equippedBar.includes(sk.id);
+          const sLv = getSkillLv(sk.id);
+          const effMult = sk.mult * skillRelicBonus(sk.id);
           return `
             <div class="skill-card ${inBar && !locked ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-skill="${sk.id}">
-              <div class="skill-icon-box" style="border-color:${locked ? '#334155' : sk.color};font-size:20px">${locked ? '🔒' : sk.icon}</div>
+              <div class="skill-icon-box" style="border-color:${locked ? '#334155' : sk.color};">${skillImgTag(sk, locked, 20)}</div>
               <div class="skill-info">
-                <div class="skill-title">${sk.name}</div>
-                <div class="skill-sub">${Math.round(sk.mult * 100)}% ATK • ${sk.hits}x hit • CD ${sk.cd}s • MP ${sk.mp}</div>
+                <div class="skill-title">${sk.name} <span style="font-size:10px;color:#38bdf8">Lv.${sLv}</span></div>
+                <div class="skill-sub">${Math.round(effMult * 100)}% ATK • ${sk.hits}x hit • CD ${sk.cd}s • MP ${sk.mp}</div>
               </div>
               <span class="skill-badge">${locked ? `Lv.${sk.unlockLv}` : inBar ? 'Active' : 'Equip'}</span>
             </div>
@@ -5065,9 +5310,19 @@
         const locked = state.level < sk.unlockLv;
         document.getElementById('smSlot').textContent = `${sk.cls.toUpperCase()} • ${locked ? `UNLOCK LV.${sk.unlockLv}` : 'UNLOCKED'}`;
         document.getElementById('smName').textContent = sk.name;
-        document.getElementById('smIcon').textContent = locked ? '🔒' : sk.icon;
+        const sLv = getSkillLv(sk.id);
+        const effMult = sk.mult * skillRelicBonus(sk.id);
+        const rk = skillRelicKey(sk);
+        const rCnt = (state.mythRelics && state.mythRelics[rk]) || 0;
+        document.getElementById('smIcon').innerHTML = skillImgTag(sk, locked, 34);
         document.getElementById('smDesc').textContent = sk.desc;
-        document.getElementById('smMeta').textContent = `Damage: ${Math.round(sk.mult * 100)}% ATK (${sk.hits}x hit) • CD: ${sk.cd}s • MP: ${sk.mp}`;
+        document.getElementById('smMeta').textContent = `Lv.${sLv} • Damage: ${Math.round(effMult * 100)}% ATK (${sk.hits}x hit) • CD: ${sk.cd}s • MP: ${sk.mp} • Upgrade: +15%/Lv`;
+        const upBtn = document.getElementById('btnUpgradeSkill');
+        if (upBtn) {
+          upBtn.textContent = `✨ Upgrade (1 ${skillRelicLabel(rk).replace('Relic ','')}) [${rCnt}]`;
+          upBtn.disabled = locked || rCnt < 1;
+          upBtn.style.opacity = upBtn.disabled ? '0.55' : '1';
+        }
         const btn = document.getElementById('btnEquipSkill');
         if (locked) {
           btn.disabled = true;
@@ -5268,7 +5523,7 @@
     document.getElementById('uiStageBanner').textContent = `${ch.name} • Lane ${state.stageNum}/${MAX_LANES}`;
     const miniCfgHud = miniBossForLane(state.stageNum);
     const waveLabel = state.bossActive
-      ? (state.bossStage === 'mini' ? `MINI BOSS • Lane ${state.stageNum}/${MAX_LANES}` : state.bossStage === 'twin' ? `BOSS KEMBAR • Lane ${state.stageNum}/${MAX_LANES}` : `BOSS • Lane ${state.stageNum}/${MAX_LANES}`)
+      ? (state.bossStage === 'mini' ? `MINI BOSS • Lane ${state.stageNum}/${MAX_LANES}` : state.bossStage === 'twin' ? `BOSS KEMBAR • Lane ${state.stageNum}/${MAX_LANES}` : state.bossStage === 'myth' ? `MITOLOGI • Castle #1` : `BOSS • Lane ${state.stageNum}/${MAX_LANES}`)
       : `W${Math.min(state.wave, state.maxWaves)}/${state.maxWaves} • ${state.waveKilled}/${state.waveTotal} Orc`;
     document.getElementById('uiWaveText').textContent = waveLabel;
     const bTop = document.getElementById('btnBossTop');
@@ -5298,7 +5553,7 @@
       if (bhbSk) bhbSk.textContent = aliveBosses.map(b => `${b.bossKey === 'boss_electric_lizard' ? '⚡' : '🌋'} ${b.name} ${Math.max(0, Math.round((b.hp / b.maxHp) * 100))}%${b.shield > 0 ? ` (🛡️${fmt(b.shield)})` : ''}`).join('  |  ');
     } else if (activeBoss) {
       bossHud.classList.add('show');
-      const prefix = activeBoss.isMiniBoss ? '⚔️ Mini Boss:' : activeBoss.bossKey === 'boss_electric_lizard' ? '⚡' : activeBoss.bossKey === 'boss_lava_lizard' ? '🌋' : '👹';
+      const prefix = activeBoss.isMythBoss ? '🐉 Mitologi:' : activeBoss.isMiniBoss ? '⚔️ Mini Boss:' : activeBoss.bossKey === 'boss_electric_lizard' ? '⚡' : activeBoss.bossKey === 'boss_lava_lizard' ? '🌋' : '👹';
       document.getElementById('bhbName').textContent = `${prefix} ${activeBoss.name} (Lane ${state.stageNum}) ${'◆'.repeat(activeBoss.bossPhase||1)}${'◇'.repeat(3-(activeBoss.bossPhase||1))} Fase ${activeBoss.bossPhase||1}`;
       document.getElementById('bhbFill').style.filter = (activeBoss.bossPhase||1)===3 ? 'hue-rotate(-35deg) saturate(1.6)' : (activeBoss.bossPhase||1)===2 ? 'saturate(1.35)' : '';
       document.getElementById('bhbHpText').textContent = `${Math.max(0, Math.round(activeBoss.hp)).toLocaleString()} / ${activeBoss.maxHp.toLocaleString()}`;
@@ -5870,12 +6125,18 @@
         : e.bossKey === 'boss_lava_lizard' ? 'rgba(249,115,22,0.85)'
         : e.bossKey === 'boss_spiky_lizard' ? 'rgba(16,185,129,0.74)'
         : e.bossKey === 'boss_goblin' ? 'rgba(132,204,22,0.72)'
+        : e.bossKey === 'myth_kitsune' ? 'rgba(56,189,248,0.85)'
+        : e.bossKey === 'myth_phoenix' ? 'rgba(249,115,22,0.88)'
+        : e.bossKey === 'myth_dragon' ? 'rgba(16,185,129,0.86)'
         : 'rgba(249,115,22,0.68)';
       const bossAuraFill = isArchfiend ? 'rgba(168,85,247,0.28)'
         : e.bossKey === 'boss_electric_lizard' ? 'rgba(56,189,248,0.34)'
         : e.bossKey === 'boss_lava_lizard' ? 'rgba(249,115,22,0.36)'
         : e.bossKey === 'boss_spiky_lizard' ? 'rgba(16,185,129,0.28)'
         : e.bossKey === 'boss_goblin' ? 'rgba(132,204,22,0.26)'
+        : e.bossKey === 'myth_kitsune' ? 'rgba(56,189,248,0.34)'
+        : e.bossKey === 'myth_phoenix' ? 'rgba(249,115,22,0.38)'
+        : e.bossKey === 'myth_dragon' ? 'rgba(16,185,129,0.36)'
         : 'rgba(249,115,22,0.28)';
       ctx.strokeStyle = bossAuraStroke;
       ctx.lineWidth = e.isMiniBoss ? 2.5 : 3.2;
@@ -6284,7 +6545,7 @@
     ctx.fillRect(-barW / 2 - 2, barY - 2, barW + 4, 9);
     ctx.fillStyle = '#fde68a';
     ctx.fillRect(-barW / 2, barY, barW * chipPct, 5);
-    ctx.fillStyle = isBoss ? (e.bossKey === 'boss_electric_lizard' ? '#38bdf8' : e.bossKey === 'boss_lava_lizard' ? '#f97316' : e.isMiniBoss ? '#f59e0b' : '#a855f7') : e.kind === 'bull_minion' ? '#fb923c' : e.kind === 'electric_minion' ? '#38bdf8' : '#ef4444';
+    ctx.fillStyle = isBoss ? (e.bossKey === 'boss_electric_lizard' || e.bossKey === 'myth_kitsune' ? '#38bdf8' : e.bossKey === 'boss_lava_lizard' || e.bossKey === 'myth_phoenix' ? '#f97316' : e.bossKey === 'myth_dragon' ? '#10b981' : e.isMiniBoss ? '#f59e0b' : '#a855f7') : e.kind === 'bull_minion' ? '#fb923c' : e.kind === 'electric_minion' ? '#38bdf8' : '#ef4444';
     ctx.fillRect(-barW / 2, barY, barW * pct, 5);
     ctx.fillStyle = 'rgba(255,255,255,0.28)';
     ctx.fillRect(-barW / 2, barY, barW * pct, 1.8);
@@ -7140,7 +7401,29 @@
       if (stillAlive.length === 0) {
         if (state.bossActive && !state.pendingPortalMode) {
           const ch = CHAPTERS[state.chapterIdx];
-          if (state.bossStage === 'mini') {
+          if (state.bossStage === 'myth' && state.mythBossId) {
+            const mb = MYTH_BOSSES.find(x => x.id === state.mythBossId) || MYTH_BOSSES[0];
+            state.mythRelics = state.mythRelics || { kitsune: 0, phoenix: 0, dragon: 0 };
+            state.mythClears = state.mythClears || { kitsune: 0, phoenix: 0, dragon: 0 };
+            state.mythRelics[mb.relicKey] = (state.mythRelics[mb.relicKey] || 0) + 1;
+            state.mythClears[mb.id] = (state.mythClears[mb.id] || 0) + 1;
+            state.gold += mb.gold;
+            state.gems += mb.gems;
+            state.bossActive = false;
+            state.bossStage = 'none';
+            state.mythBossId = null;
+            document.getElementById('vrGold').textContent = `+${mb.gold}`;
+            document.getElementById('vrGems').textContent = `+${mb.gems} +1 ${mb.relicName}`;
+            document.getElementById('victoryOverlay').classList.add('show');
+            SFX.victory();
+            toast(`🎉 ${mb.name} kalah! +1 ${mb.relicName} untuk upgrade skill!`);
+            saveGame();
+            clearTimeout(state._vicTimer);
+            state._vicTimer = setTimeout(() => {
+              document.getElementById('victoryOverlay').classList.remove('show');
+              spawnWave(false);
+            }, 1900);
+          } else if (state.bossStage === 'mini') {
             state.miniBossDone = true;
             state.bossActive = false;
             state.bossStage = 'none';
@@ -9013,33 +9296,67 @@
     SFX.equip(); toast('Ramuan dipakai: HP +50%'); saveGame(); renderShop(); updateUI();
   });
 
-  // ===== GUILD HALL (lokal; anggota lain simulasi berlabel jujur) =====
+  // ===== GUILD HALL ANIME — CERBERUS RAID & KONTRIBUSI (lokal; anggota lain simulasi) =====
+  const GUILD_CERBERUS_IMG = 'assets/img-bdb75c39e40f.jpg';
+  const GUILD_ARENA_IMG = 'assets/img-6a4fa496f822.jpg';
   const GUILD_PRESETS = [
-    { id:'bayangan', name:'Bayangan Kagekiri', emblem:'🌑', level:5, motto:'Pedang dalam gelap, setia sampai akhir.', members:[
+    { id:'bayangan', name:'Bayangan Kagekiri', emblem:'🌑', level:5, motto:'Pedang dalam gelap, pemburu Cerberus sejati.', members:[
       {name:'Rin Shadow',lv:42,power:18400,contrib:920},{name:'Kael Noir',lv:38,power:15200,contrib:840},
       {name:'Yuna Blade',lv:35,power:13100,contrib:760},{name:'Draven',lv:31,power:10800,contrib:610},
       {name:'Mira Frost',lv:28,power:9200,contrib:540}] },
-    { id:'api', name:'Api Abadi', emblem:'🔥', level:4, motto:'Arena ganas, hero jangan kendor!', members:[
+    { id:'api', name:'Api Abadi', emblem:'🔥', level:4, motto:'Arena ganas, jiwa anime jangan kendor!', members:[
       {name:'Blaze Raka',lv:36,power:14900,contrib:810},{name:'Sinta Ember',lv:33,power:12400,contrib:720},
       {name:'Goro Titan',lv:30,power:10200,contrib:590},{name:'Lila Spark',lv:26,power:8300,contrib:470}] },
-    { id:'cahaya', name:'Cahaya Fajar', emblem:'✨', level:3, motto:'Saling bantu naik Lane bersama.', members:[
+    { id:'cahaya', name:'Cahaya Fajar', emblem:'✨', level:3, motto:'Saling bantu naik Lane & habisi bos bersama.', members:[
       {name:'Aurel Dawn',lv:29,power:9800,contrib:560},{name:'Bimo Light',lv:25,power:7900,contrib:430},
       {name:'Nara Glow',lv:22,power:6400,contrib:350},{name:'Fajar Wing',lv:20,power:5200,contrib:290}] },
   ];
+  const GUILD_CONTRIB_MILESTONES = [
+    { id:'m15', target:15, label:'15 Kontribusi', coins:20, gold:1500, gems:0, forge:0, potions:0, text:'🪙20 Koin • 🪙1.500 Gold' },
+    { id:'m45', target:45, label:'45 Kontribusi', coins:35, gold:0, gems:0, forge:5, potions:0, text:'🪙35 Koin • 🔨5 Forge' },
+    { id:'m90', target:90, label:'90 Kontribusi', coins:60, gold:0, gems:25, forge:0, potions:0, text:'🪙60 Koin • 💎25' },
+    { id:'m150', target:150, label:'150 Kontribusi', coins:100, gold:0, gems:50, forge:0, potions:2, text:'🪙100 Koin • 💎50 • 🧪2' },
+  ];
+  const GUILD_TIERS = [
+    { min:0,   name:'Rekrut',           icon:'🛡️' },
+    { min:40,  name:'Pendekar Guild',   icon:'⚔️' },
+    { min:100, name:'Ksatria Bayangan', icon:'🗡️' },
+    { min:220, name:'Komandan Raid',    icon:'🔥' },
+    { min:400, name:'Legenda Cerberus', icon:'👑' },
+  ];
   let guildTab = 'hall';
+  let guildRankSort = 'contrib';
+  let guildLeaveArmed = false;
+  let guildLastFx = null;
   const guildToday = () => new Date().toISOString().slice(0,10);
   function guildDefault(){ return { id:null, name:'', emblem:'🛡️', level:1, exp:0, contrib:0, coins:0, joinedAt:'',
     missions:{ date:'', base:{kills:0,boss:0,skills:0}, claimed:{} },
-    boss:{ date:'', hp:0, maxHp:0, attempts:3, damage:0, killed:false, claimed:false },
+    milestonesClaimed:{},
+    boss:{ date:'', hp:0, maxHp:0, attempts:3, maxAttempts:3, boughtTickets:0, damage:0, rage:40, killed:false, claimed:false, log:[] },
     chat:[] }; }
   function guildEnsure(){
     if (!state.guild || typeof state.guild !== 'object') state.guild = guildDefault();
     const g = state.guild, d = guildToday();
     if (!g.missions || g.missions.date !== d) g.missions = { date:d, base:{kills:state.totalKills||0,boss:state.totalBossKills||0,skills:state.totalSkillsCast||0}, claimed:{} };
-    if (!g.boss || g.boss.date !== d) { const maxHp = Math.round(60000 * Math.pow(1.09, Math.max(0,(state.stageNum||1)-1)) + (g.level||1)*20000);
-      g.boss = { date:d, hp:maxHp, maxHp, attempts:3, damage:0, killed:false, claimed:false }; }
+    if (!g.milestonesClaimed || typeof g.milestonesClaimed !== 'object') g.milestonesClaimed = {};
+    if (!g.boss || g.boss.date !== d) {
+      const maxHp = Math.round(75000 * Math.pow(1.09, Math.max(0,(state.stageNum||1)-1)) + (g.level||1)*25000);
+      g.boss = { date:d, hp:maxHp, maxHp, attempts:3, maxAttempts:3, boughtTickets:0, damage:0, rage:40, killed:false, claimed:false,
+        log:['⚡ Cerberus bangkit dari gerbang neraka! Serang untuk kumpulkan Kontribusi Guild.'] };
+    }
+    if (typeof g.boss.rage !== 'number') g.boss.rage = 40;
+    if (typeof g.boss.maxAttempts !== 'number') g.boss.maxAttempts = 3;
+    if (typeof g.boss.boughtTickets !== 'number') g.boss.boughtTickets = 0;
+    if (!Array.isArray(g.boss.log)) g.boss.log = [];
     if (!Array.isArray(g.chat)) g.chat = [];
     return g;
+  }
+  function guildTierInfo(contrib){
+    let cur = GUILD_TIERS[0], next = null;
+    for (let i=0;i<GUILD_TIERS.length;i++) {
+      if (contrib >= GUILD_TIERS[i].min) { cur = GUILD_TIERS[i]; next = GUILD_TIERS[i+1] || null; }
+    }
+    return { cur, next };
   }
   function guildPreset(){ return GUILD_PRESETS.find(x=>x.id===state.guild.id) || null; }
   function guildMembers(){
@@ -9062,25 +9379,89 @@
   function guildJoin(id, name, emblem, level){
     const g = guildEnsure();
     g.id=id; g.name=name; g.emblem=emblem; g.level=level||1; g.exp=0; g.contrib=0; g.joinedAt=guildToday();
-    g.missions={date:'',base:{kills:0,boss:0,skills:0},claimed:{}}; g.boss={date:''};
-    g.chat=[{sys:true,text:'Selamat datang di '+name+'! Selesaikan misi harian, serang Guild Boss, naikkan level guild.'}];
+    g.missions={date:'',base:{kills:0,boss:0,skills:0},claimed:{}}; g.milestonesClaimed={}; g.boss={date:''};
+    guildLeaveArmed = false;
+    g.chat=[{sys:true,text:'Selamat datang di '+name+'! Tantang Guild Boss Cerberus untuk mengumpulkan Kontribusi & hadiah!'}];
     guildEnsure(); saveGame(); renderGuild(); updateUI();
     toast('🛡️ Bergabung dengan guild '+name+'!');
   }
   const GUILD_MISSIONS = [
-    { id:'kills', icon:'⚔️', title:'Kalahkan 50 monster hari ini', target:50, coins:30, gems:10, exp:40,
+    { id:'kills', icon:'⚔️', title:'Kalahkan 50 monster hari ini', target:50, coins:30, gems:10, exp:40, contrib:15,
       prog:()=> (state.totalKills||0)-guildEnsure().missions.base.kills },
-    { id:'boss', icon:'🐉', title:'Kalahkan 1 Boss Lane hari ini', target:1, coins:40, gems:15, exp:50,
+    { id:'boss', icon:'🐉', title:'Kalahkan 1 Boss Lane hari ini', target:1, coins:40, gems:15, exp:50, contrib:20,
       prog:()=> (state.totalBossKills||0)-guildEnsure().missions.base.boss },
-    { id:'skills', icon:'🌀', title:'Gunakan 20 skill hari ini', target:20, coins:25, gems:10, exp:35,
+    { id:'skills', icon:'🌀', title:'Gunakan 20 skill hari ini', target:20, coins:25, gems:10, exp:35, contrib:15,
       prog:()=> (state.totalSkillsCast||0)-guildEnsure().missions.base.skills },
   ];
   function escHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function guildBossPhase(pct){
+    if (pct <= 0) return { cls:'p3', label:'💀 TERKALAHKAN', telegraph:'Cerberus telah tumbang! Klaim hadiah Raid sekarang.' };
+    if (pct <= 33) return { cls:'p3', label:'🔥 FASE III • MURKA CERBERUS', telegraph:'Tiga kepala mengaum bersamaan! Serang habis-habisan!' };
+    if (pct <= 66) return { cls:'p2', label:'⚡ FASE II • PETIR UNGU', telegraph:'Aura petir ungu menyala — isi Rage untuk Ultimate!' };
+    return { cls:'p1', label:'🌑 FASE I • BARA NERAKA', telegraph:'Kepala tengah mengumpulkan api neraka. Ayo serang bersama!' };
+  }
+  function guildPlayFx(dmg, kind){
+    const arena = document.getElementById('guildCerbArena');
+    const wrap = document.getElementById('guildCerbWrap');
+    const slash = document.getElementById('guildSlashFx');
+    if (!arena || !wrap) return;
+    arena.classList.remove('flash','ult-flash'); void arena.offsetWidth;
+    arena.classList.add(kind==='ult' ? 'ult-flash' : 'flash');
+    wrap.classList.remove('hit'); void wrap.offsetWidth;
+    wrap.classList.add('hit');
+    if (slash) { slash.classList.remove('play'); void slash.offsetWidth; slash.classList.add('play'); }
+    const pop = document.createElement('div');
+    pop.className = 'guild-dmg-pop' + (kind==='ult'?' ult':kind==='crit'?' crit':'');
+    pop.style.left = (42 + Math.random()*18) + '%';
+    pop.style.top = (38 + Math.random()*14) + '%';
+    pop.textContent = (kind==='ult'?'⚡ ULTIMATE -':kind==='crit'?'CRIT -':'-') + fmt(dmg);
+    arena.appendChild(pop);
+    setTimeout(()=>{ if(pop.parentNode) pop.parentNode.removeChild(pop); }, 980);
+  }
+  function guildBossAttack(isUlt){
+    const g = guildEnsure(), b = g.boss;
+    if (b.killed) return;
+    if (isUlt && (b.rage||0) < 100){ toast('Rage belum penuh! Kumpulkan sampai 100%.'); return; }
+    if (!isUlt && b.attempts <= 0){ toast('Tiket serang habis! Beli tiket atau tunggu besok.'); return; }
+    if (isUlt) { b.rage = 0; }
+    else { b.attempts--; b.rage = Math.min(100, (b.rage||0) + 35); }
+    let power = 0; try { power = calcStats().power; } catch(_){}
+    if (power <= 0) power = 100;
+    const isCrit = isUlt || Math.random() < 0.28;
+    const mult = isUlt ? (5.0 + Math.random()*1.6) : (isCrit ? (3.1 + Math.random()*1.1) : (2.1 + Math.random()*0.9));
+    const mine = Math.round(power * mult);
+    const sims = guildMembers().filter(m=>m.sim).reduce((s,m)=>s+Math.round(m.power*(isUlt?0.9:0.5+Math.random()*0.5)),0);
+    const total = mine + sims;
+    const contribGain = isUlt ? 20 : (isCrit ? 14 : 10);
+    const coinGain = isUlt ? 15 : 8;
+    b.hp = Math.max(0, b.hp - total);
+    b.damage = (b.damage||0) + mine;
+    g.contrib = (g.contrib||0) + contribGain;
+    g.coins = (g.coins||0) + coinGain;
+    guildAddExp(isUlt ? 25 : 12);
+    const tag = isUlt ? '🔥 ULTIMATE KAGEKIRI' : (isCrit ? '💥 CRIT!' : '⚔️ Serangan');
+    b.log.unshift(tag+': Kamu -'+fmt(mine)+' • Rekan -'+fmt(sims)+' • +'+contribGain+' Kontribusi');
+    if (b.hp <= 0) {
+      b.killed = true; guildAddExp(80);
+      b.log.unshift('🏆 CERBERUS TUMBANG! Klaim hadiah besar Guild Boss!');
+      g.chat.push({sys:true,text:'Guild Boss Cerberus TUMBANG! Semua anggota bisa klaim hadiah di tab Cerberus.'});
+    }
+    if (b.log.length > 18) b.log = b.log.slice(0,18);
+    guildLastFx = { dmg: mine, kind: isUlt ? 'ult' : (isCrit ? 'crit' : 'normal') };
+    try { if (typeof playKatanaSfx === 'function') playKatanaSfx(isUlt ? 'heavy' : 'light'); } catch(_){}
+    saveGame(); renderGuild(); updateUI();
+    toast((isUlt?'🔥 ULTIMATE! ':'🐺 Cerberus -')+fmt(mine)+' + rekan '+fmt(sims)+' (+'+contribGain+' Kontribusi)'+(b.killed?' — TUMBANG!':''));
+  }
   function renderGuild(){
     const g = guildEnsure(), body = document.getElementById('guildBody'); if (!body) return;
     document.querySelectorAll('[data-guild-tab]').forEach(b=>b.classList.toggle('active', b.dataset.guildTab===guildTab));
     if (!g.id) {
-      body.innerHTML = '<div class="guild-sec">Pilih guild untuk bergabung (gratis)</div>' +
+      body.innerHTML =
+        '<div class="guild-cerb-arena" style="background-image:url(\''+GUILD_ARENA_IMG+'\');aspect-ratio:16/8.2;margin-bottom:10px">'+
+          '<div class="guild-cerb-wrap" style="width:38%;max-width:128px"><img src="'+GUILD_CERBERUS_IMG+'" alt="Cerberus Anime"></div>'+
+          '<div class="guild-cerb-telegraph">Pilih Guild untuk menghadapi Raid Boss <b>Cerberus</b> &amp; kejar Kontribusi!</div>'+
+        '</div>'+
+        '<div class="guild-sec">Pilih guild untuk bergabung (gratis)</div>' +
         GUILD_PRESETS.map(p=>'<div class="guild-row"><div class="guild-emblem">'+p.emblem+'</div><div class="grow">'+
           '<div class="guild-name">'+p.name+' <span style="color:#93c5fd">Lv.'+p.level+'</span></div>'+
           '<div class="guild-meta">'+p.motto+'<br>'+(p.members.length+1)+' anggota (simulasi) • Buff ATK +'+p.level+'%</div></div>'+
@@ -9101,94 +9482,158 @@
       return;
     }
     const members = guildMembers(), need = g.level*200, expPct = Math.min(100, Math.round((g.exp||0)/need*100));
+    const ti = guildTierInfo(g.contrib||0);
     if (guildTab==='hall') {
       body.innerHTML =
         '<div class="guild-row"><div class="guild-emblem">'+g.emblem+'</div><div class="grow">'+
-        '<div class="guild-name">'+escHtml(g.name)+' <span style="color:#93c5fd">Lv.'+g.level+'</span></div>'+
+        '<div class="guild-name">'+escHtml(g.name)+' <span style="color:#93c5fd">Lv.'+g.level+'</span> <span class="guild-tier-badge">'+ti.cur.icon+' '+ti.cur.name+'</span></div>'+
         '<div class="guild-meta">'+members.length+' anggota • Total Power '+fmt(guildTotalPower())+'<br>'+
-        'Buff Guild: ATK +'+g.level+'% (nyata masuk hitungan) • Koin Guild: 🪙 '+(g.coins||0)+' • Kontribusimu: '+(g.contrib||0)+'</div>'+
+        'Buff Guild: ATK +'+g.level+'% • Koin: 🪙 '+(g.coins||0)+' • Kontribusi: <b>'+(g.contrib||0)+'</b>'+(ti.next?' (next '+ti.next.min+')':' (MAX)')+'</div>'+
         '<div class="guild-bar"><div style="width:'+expPct+'%"></div></div>'+
         '<div class="guild-meta">EXP Guild '+(g.exp||0)+' / '+need+'</div></div></div>'+
-        '<button class="btn-sm gold" id="guildDonate" style="width:100%;padding:11px">💰 Donasi 🪙1.000 Gold → +10 Kontribusi, +10 Koin, +20 EXP Guild</button>'+
+        '<button class="btn-sm gold" id="guildGoBoss" style="width:100%;padding:10px;margin-bottom:8px;background:linear-gradient(180deg,#dc2626,#7f1d1d);border-color:#fca5a5;color:#fff">🔥 Masuk Arena Raid Cerberus (Sisa Tiket: '+g.boss.attempts+'/'+g.boss.maxAttempts+')</button>'+
+        '<div class="guild-sec"><span>💰 Donasi Kontribusi Cepat</span></div>'+
+        '<div class="guild-donate-grid">'+
+          '<button class="btn-sm gold" id="guildDonateGold" style="padding:9px 6px;font-size:11px">🪙 1.000 Gold<br><span style="font-size:10px;opacity:.9">+10 Kontribusi • +10 Koin</span></button>'+
+          '<button class="btn-sm" id="guildDonateGem" style="padding:9px 6px;font-size:11px;background:linear-gradient(180deg,#4f46e5,#312e81);border-color:#a5b4fc;color:#fff">💎 20 Diamond<br><span style="font-size:10px;opacity:.9">+30 Kontribusi • +35 Koin</span></button>'+
+        '</div>'+
         '<div class="guild-sec">Anggota Guild</div>'+
         members.map((m,i)=>'<div class="guild-row"><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div><div class="grow">'+
           '<div class="guild-name" style="font-size:13px">'+escHtml(m.name)+(m.sim?' <span style="color:#94a3b8;font-size:10px">(simulasi)</span>':'')+'</div>'+
-          '<div class="guild-meta">Lv.'+m.lv+' • Power '+fmt(m.power)+' • Kontribusi '+m.contrib+'</div></div></div>').join('')+
+          '<div class="guild-meta">Lv.'+m.lv+' • Power '+fmt(m.power)+' • Kontribusi <b>'+m.contrib+'</b></div></div></div>').join('')+
         '<div class="guild-sec">Toko Guild (pakai Koin Guild)</div>'+
         '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">🧪 Ramuan HP x1</div><div class="guild-meta">30 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="potion">Beli</button></div>'+
         '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">🔨 Forge Charge x10</div><div class="guild-meta">40 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="forge">Beli</button></div>'+
         '<div class="guild-row"><div class="grow"><div class="guild-name" style="font-size:13px">💎 20 Diamond</div><div class="guild-meta">100 Koin Guild</div></div><button class="btn-sm gold" data-guild-shop="gems">Beli</button></div>'+
-        '<button class="btn-sm" id="guildLeave" style="width:100%;padding:10px;margin-top:6px;background:#7f1d1d;border-color:#fca5a5">Keluar Guild</button>';
-      document.getElementById('guildDonate').addEventListener('click',()=>{
+        '<button class="btn-sm" id="guildLeave" style="width:100%;padding:10px;margin-top:6px;background:'+(guildLeaveArmed?'#b91c1c':'#7f1d1d')+';border-color:#fca5a5">'+(guildLeaveArmed?'⚠️ Ketuk Sekali Lagi untuk Keluar Guild':'Keluar Guild')+'</button>';
+      document.getElementById('guildGoBoss').addEventListener('click',()=>{ guildTab='boss'; renderGuild(); });
+      document.getElementById('guildDonateGold').addEventListener('click',()=>{
         if (state.gold<1000){ toast('Gold kurang untuk donasi 1.000.'); return; }
         state.gold-=1000; g.contrib=(g.contrib||0)+10; g.coins=(g.coins||0)+10; guildAddExp(20);
-        saveGame(); renderGuild(); updateUI(); toast('💰 Donasi diterima guild! +10 Koin Guild.'); });
+        saveGame(); renderGuild(); updateUI(); toast('💰 Donasi Gold diterima! +10 Kontribusi, +10 Koin Guild.'); });
+      document.getElementById('guildDonateGem').addEventListener('click',()=>{
+        if (state.gems<20){ toast('Diamond kurang! Butuh 20 Diamond.'); return; }
+        state.gems-=20; g.contrib=(g.contrib||0)+30; g.coins=(g.coins||0)+35; guildAddExp(50);
+        saveGame(); renderGuild(); updateUI(); toast('💎 Donasi Diamond diterima! +30 Kontribusi, +35 Koin Guild.'); });
       body.querySelectorAll('[data-guild-shop]').forEach(b=>b.addEventListener('click',()=>{
         const kind=b.dataset.guildShop, cost={potion:30,forge:40,gems:100}[kind];
-        if ((g.coins||0)<cost){ toast('Koin Guild kurang! Selesaikan misi guild.'); return; }
+        if ((g.coins||0)<cost){ toast('Koin Guild kurang! Selesaikan misi / lawan Cerberus.'); return; }
         g.coins-=cost;
         if(kind==='potion') state.potions+=1; else if(kind==='forge') state.forgeCharges+=10; else state.gems+=20;
         saveGame(); renderGuild(); updateUI(); toast('🛡️ Pembelian Toko Guild berhasil!'); }));
       document.getElementById('guildLeave').addEventListener('click',()=>{
-        if (!confirm('Keluar dari guild '+g.name+'? Koin & kontribusi guild hilang.')) return;
-        state.guild=guildDefault(); saveGame(); renderGuild(); updateUI(); toast('Kamu keluar dari guild.'); });
+        if (!guildLeaveArmed){ guildLeaveArmed=true; renderGuild(); setTimeout(()=>{ if(guildLeaveArmed){ guildLeaveArmed=false; if(guildTab==='hall') renderGuild(); } }, 4500); return; }
+        guildLeaveArmed=false; state.guild=guildDefault(); saveGame(); renderGuild(); updateUI(); toast('Kamu keluar dari guild.'); });
     } else if (guildTab==='missions') {
       body.innerHTML = '<div class="guild-sec">📜 Misi Guild Harian (reset tiap hari)</div>' +
         GUILD_MISSIONS.map(m=>{ const p=Math.max(0,m.prog()), done=p>=m.target, claimed=!!g.missions.claimed[m.id];
-          return '<div class="guild-row"><div class="guild-emblem" style="font-size:24px">'+m.icon+'</div><div class="grow">'+
+          return '<div class="guild-row"><div class="guild-emblem" style="font-size:22px">'+m.icon+'</div><div class="grow">'+
           '<div class="guild-name" style="font-size:13px">'+m.title+'</div>'+
-          '<div class="guild-meta">Progres '+Math.min(p,m.target)+' / '+m.target+' • Hadiah 🪙'+m.coins+' Koin, 💎'+m.gems+', +'+m.exp+' EXP Guild</div>'+
+          '<div class="guild-meta">Progres '+Math.min(p,m.target)+' / '+m.target+' • 🪙'+m.coins+' Koin, 💎'+m.gems+', +'+m.contrib+' Kontribusi</div>'+
           '<div class="guild-bar"><div style="width:'+Math.min(100,Math.round(p/m.target*100))+'%"></div></div></div>'+
           '<button class="btn-sm gold" data-guild-mission="'+m.id+'" '+((!done||claimed)?'disabled':'')+'>'+(claimed?'Sudah Klaim':done?'Klaim':'Belum')+'</button></div>'; }).join('')+
-        '<div class="guild-meta">Progres dihitung dari aktivitasmu hari ini di Dungeon.</div>';
+        '<div class="guild-meta">Progres dihitung otomatis dari aktivitasmu di Dungeon hari ini.</div>';
       body.querySelectorAll('[data-guild-mission]').forEach(b=>b.addEventListener('click',()=>{
         const m=GUILD_MISSIONS.find(x=>x.id===b.dataset.guildMission);
         if(!m||g.missions.claimed[m.id]||m.prog()<m.target) return;
-        g.missions.claimed[m.id]=true; g.coins=(g.coins||0)+m.coins; g.contrib=(g.contrib||0)+15; state.gems+=m.gems; guildAddExp(m.exp);
-        saveGame(); renderGuild(); updateUI(); toast('📜 Misi guild selesai: +'+m.coins+' Koin, +'+m.gems+'💎'); }));
+        g.missions.claimed[m.id]=true; g.coins=(g.coins||0)+m.coins; g.contrib=(g.contrib||0)+m.contrib; state.gems+=m.gems; guildAddExp(m.exp);
+        saveGame(); renderGuild(); updateUI(); toast('📜 Misi selesai: +'+m.contrib+' Kontribusi, +'+m.coins+' Koin, +'+m.gems+'💎'); }));
     } else if (guildTab==='boss') {
-      const b=g.boss, pct=Math.max(0,Math.round(b.hp/b.maxHp*100));
-      body.innerHTML = '<div class="guild-sec">🐉 Guild Boss Harian — Naga Penjaga Kastil</div>'+
-        '<div style="text-align:center;font-size:64px;line-height:1.1">🐉</div>'+
-        '<div class="guild-bar boss"><div style="width:'+pct+'%"></div></div>'+
-        '<div class="guild-meta" style="text-align:center">HP '+fmt(Math.max(0,b.hp))+' / '+fmt(b.maxHp)+' ('+pct+'%)<br>'+
-        'Damage kamu hari ini: '+fmt(b.damage||0)+' • Sisa serangan: '+b.attempts+' / 3</div>'+
+      const b=g.boss, pct=Math.max(0,Math.round(b.hp/b.maxHp*100)), rage=Math.min(100,Math.round(b.rage||0));
+      const ph=guildBossPhase(pct);
+      const contrib=g.contrib||0;
+      body.innerHTML =
+        '<div class="guild-sec" style="margin-top:2px"><span>🔥 Guild Boss • CERBERUS</span><span class="guild-tier-badge">'+ti.cur.icon+' '+contrib+' Kontribusi</span></div>'+
+        '<div class="guild-cerb-arena" id="guildCerbArena" style="background-image:url(\''+GUILD_ARENA_IMG+'\')">'+
+          '<div class="guild-cerb-top">'+
+            '<span class="guild-phase-pill '+ph.cls+'">'+ph.label+'</span>'+
+            '<span class="guild-phase-pill" style="border-color:#93c5fd;color:#dbeafe">HP '+pct+'%</span>'+
+          '</div>'+
+          '<div class="guild-cerb-wrap '+(b.killed?'dead':'')+'" id="guildCerbWrap">'+
+            '<img src="'+GUILD_CERBERUS_IMG+'" alt="Guild Boss Cerberus Anime">'+
+          '</div>'+
+          '<div class="guild-slash-fx" id="guildSlashFx">'+
+            '<svg viewBox="0 0 220 140" width="92%" height="92%" fill="none">'+
+              '<path d="M22 118 Q105 56 198 18" stroke="#fef08a" stroke-width="10" stroke-linecap="round" opacity=".95"/>'+
+              '<path d="M32 108 Q108 58 192 26" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>'+
+              '<path d="M180 112 Q105 64 38 22" stroke="#c084fc" stroke-width="6" stroke-linecap="round" opacity=".8"/>'+
+            '</svg>'+
+          '</div>'+
+          '<div class="guild-cerb-telegraph">'+ph.telegraph+'</div>'+
+        '</div>'+
+        '<div class="guild-bar boss"><div style="width:'+pct+'%"></div><span class="guild-bar-mark" style="left:33%"></span><span class="guild-bar-mark" style="left:66%"></span></div>'+
+        '<div class="guild-meta" style="text-align:center">HP Cerberus: <b>'+fmt(Math.max(0,b.hp))+'</b> / '+fmt(b.maxHp)+' • Damage kamu: <b>'+fmt(b.damage||0)+'</b> • Tiket: <b>'+b.attempts+'/'+b.maxAttempts+'</b></div>'+
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">'+
+          '<span style="font-size:10px;font-weight:900;color:#e9d5ff;white-space:nowrap">⚡ RAGE '+rage+'%</span>'+
+          '<div class="guild-bar rage" style="flex:1;margin:0"><div style="width:'+rage+'%"></div></div>'+
+        '</div>'+
         (b.killed
-          ? (b.claimed ? '<div class="guild-meta" style="text-align:center;margin-top:10px">✅ Boss tumbang, hadiah sudah diklaim. Boss baru besok!</div>'
-                       : '<button class="btn-sm gold" id="guildBossClaim" style="width:100%;padding:12px;margin-top:10px">🎁 Klaim Hadiah: 🪙80 Koin, 💎30, 🪙5.000 Gold</button>')
-          : '<button class="btn-sm gold" id="guildBossAtk" style="width:100%;padding:12px;margin-top:10px" '+(b.attempts<=0?'disabled':'')+'>⚔️ Serang Guild Boss (damage dari Power hero + bantuan anggota simulasi)</button>'+
-            '<div class="guild-meta" style="margin-top:8px">Makin kuat hero-mu, makin besar damage. Anggota simulasi ikut menyerang tiap kamu menyerang.</div>');
+          ? (b.claimed ? '<div class="guild-meta" style="text-align:center;margin-top:10px;color:#86efac">✅ Cerberus tumbang &amp; hadiah utama sudah diklaim. Cerberus bangkit lagi besok!</div>'
+                       : '<button class="btn-sm gold" id="guildBossClaim" style="width:100%;padding:12px;margin-top:10px">🎁 Klaim Hadiah Raid: 🪙80 Koin, +30 Kontribusi, 💎30, 🪙5.000 Gold</button>')
+          : '<div class="guild-atk-grid">'+
+              '<button class="btn-sm gold" id="guildBossAtk" style="padding:11px 8px;font-size:12px" '+(b.attempts<=0?'disabled':'')+'>⚔️ Serang<br><span style="font-size:10px;opacity:.9">+10~14 Kontribusi</span></button>'+
+              '<button class="btn-sm guild-btn-ult" id="guildBossUlt" style="padding:11px 8px;font-size:12px" '+(rage<100?'disabled':'')+'>🔥 Ultimate<br><span style="font-size:10px;opacity:.95">'+(rage>=100?'SIAP! +20 Kontribusi':'Isi Rage 100%')+'</span></button>'+
+            '</div>'+
+            (b.attempts<=0 ? '<button class="btn-sm" id="guildBuyTicket" style="width:100%;padding:9px;margin-top:7px;background:linear-gradient(180deg,#1d4ed8,#1e3a8a);border-color:#93c5fd;color:#fff">➕ Beli +1 Tiket Serang (💎 15)</button>' : ''))+
+        '<div class="guild-boss-log">'+
+          (b.log.length ? b.log.map(line=>'<div>'+escHtml(line)+'</div>').join('') : '<div>Belum ada catatan serangan hari ini.</div>')+
+        '</div>'+
+        '<div class="guild-sec"><span>🎁 Milestone Kontribusi Guild</span><span style="color:#93c5fd;font-size:11px">'+contrib+' Poin</span></div>'+
+        '<div class="guild-ms-grid">'+
+          GUILD_CONTRIB_MILESTONES.map(ms=>{
+            const ok = contrib >= ms.target, cl = !!g.milestonesClaimed[ms.id];
+            return '<div class="guild-ms-card '+(cl?'claimed':ok?'ready':'')+'">'+
+              '<div style="font-weight:900;font-size:11.5px;color:'+(cl?'#86efac':ok?'#fef08a':'#f8fafc')+'">'+ms.label+'</div>'+
+              '<div style="font-size:10px;color:#cbd5e1">'+ms.text+'</div>'+
+              '<button class="btn-sm '+(cl?'':'gold')+'" data-guild-ms="'+ms.id+'" style="padding:5px;font-size:10.5px;margin-top:2px" '+((!ok||cl)?'disabled':'')+'>'+(cl?'Diklaim ✓':ok?'Klaim!':'Belum')+'</button>'+
+            '</div>';
+          }).join('')+
+        '</div>';
       const atk=document.getElementById('guildBossAtk');
-      if (atk) atk.addEventListener('click',()=>{
-        if (b.attempts<=0||b.killed) return;
-        b.attempts--;
-        let power=0; try{ power=calcStats().power; }catch(_){}
-        const mine=Math.round(power*(2.2+Math.random()*1.3));
-        const sims=guildMembers().filter(m=>m.sim).reduce((s,m)=>s+Math.round(m.power*(0.5+Math.random()*0.5)),0);
-        const total=mine+sims; b.hp-=total; b.damage=(b.damage||0)+mine;
-        if (b.hp<=0){ b.hp=0; b.killed=true; guildAddExp(80);
-          g.chat.push({sys:true,text:'Guild Boss Naga Penjaga Kastil TUMBANG! Klaim hadiah di tab Boss.'}); }
-        saveGame(); renderGuild(); updateUI();
-        toast('🐉 Damage kamu '+fmt(mine)+' + anggota '+fmt(sims)+(b.killed?' — BOSS TUMBANG!':'')); });
+      if (atk) atk.addEventListener('click',()=>guildBossAttack(false));
+      const ult=document.getElementById('guildBossUlt');
+      if (ult) ult.addEventListener('click',()=>guildBossAttack(true));
+      const bt=document.getElementById('guildBuyTicket');
+      if (bt) bt.addEventListener('click',()=>{
+        if (state.gems < 15){ toast('Diamond kurang! Butuh 15 Diamond untuk +1 tiket.'); return; }
+        state.gems -= 15; b.attempts += 1; b.boughtTickets = (b.boughtTickets||0)+1;
+        saveGame(); renderGuild(); updateUI(); toast('🎫 +1 Tiket Serang Cerberus ditambahkan!'); });
       const cl=document.getElementById('guildBossClaim');
       if (cl) cl.addEventListener('click',()=>{
         if(!b.killed||b.claimed) return; b.claimed=true;
         g.coins=(g.coins||0)+80; g.contrib=(g.contrib||0)+30; state.gems+=30; state.gold+=5000;
-        saveGame(); renderGuild(); updateUI(); toast('🎁 Hadiah Guild Boss diklaim!'); });
+        saveGame(); renderGuild(); updateUI(); toast('🎁 Hadiah Utama Raid Cerberus diklaim!'); });
+      body.querySelectorAll('[data-guild-ms]').forEach(btn=>btn.addEventListener('click',()=>{
+        const ms=GUILD_CONTRIB_MILESTONES.find(x=>x.id===btn.dataset.guildMs);
+        if(!ms||g.milestonesClaimed[ms.id]||(g.contrib||0)<ms.target) return;
+        g.milestonesClaimed[ms.id]=true;
+        g.coins=(g.coins||0)+ms.coins;
+        if(ms.gold) state.gold+=ms.gold;
+        if(ms.gems) state.gems+=ms.gems;
+        if(ms.forge) state.forgeCharges+=ms.forge;
+        if(ms.potions) state.potions+=ms.potions;
+        saveGame(); renderGuild(); updateUI();
+        toast('🎁 Milestone '+ms.label+' diklaim!'); }));
+      if (guildLastFx) { const fx=guildLastFx; guildLastFx=null; requestAnimationFrame(()=>guildPlayFx(fx.dmg, fx.kind)); }
     } else if (guildTab==='ranking') {
       const rows = GUILD_PRESETS.map(p=>({name:p.name,emblem:p.emblem,level:p.level,
           power:p.members.reduce((s,m)=>s+m.power,0)+(g.id===p.id?guildMembers().find(m=>m.you).power:0), you:g.id===p.id}));
       if (g.id==='own') rows.push({name:g.name,emblem:g.emblem,level:g.level,power:guildTotalPower(),you:true});
       rows.sort((a,b)=>b.power-a.power);
+      const sortedMembers = [...members].sort((a,b)=> guildRankSort==='contrib' ? b.contrib-a.contrib : b.power-a.power);
       body.innerHTML = '<div class="guild-sec">🏆 Ranking Guild Server 1 (lokal/simulasi)</div>' +
         rows.map((r,i)=>'<div class="guild-row" '+(r.you?'style="border-color:#f5c962"':'')+'><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div>'+
-          '<div class="guild-emblem" style="font-size:24px">'+r.emblem+'</div><div class="grow">'+
+          '<div class="guild-emblem" style="font-size:22px;width:36px;height:36px">'+r.emblem+'</div><div class="grow">'+
           '<div class="guild-name" style="font-size:13px">'+escHtml(r.name)+(r.you?' (Guild Kamu)':'')+'</div>'+
           '<div class="guild-meta">Lv.'+r.level+' • Total Power '+fmt(r.power)+'</div></div></div>').join('')+
-        '<div class="guild-sec">Ranking Anggota Guild Kamu</div>'+
-        members.map((m,i)=>'<div class="guild-row"><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div><div class="grow">'+
+        '<div class="guild-sec"><span>Ranking Anggota Guild</span><span class="guild-sort-pills">'+
+          '<button class="guild-sort-pill '+(guildRankSort==='contrib'?'active':'')+'" data-gsort="contrib">Kontribusi</button>'+
+          '<button class="guild-sort-pill '+(guildRankSort==='power'?'active':'')+'" data-gsort="power">Power</button>'+
+        '</span></div>'+
+        sortedMembers.map((m,i)=>'<div class="guild-row" '+(m.you?'style="border-color:#93c5fd"':'')+'><div style="font-weight:900;color:#f5c962">#'+(i+1)+'</div><div class="grow">'+
           '<div class="guild-name" style="font-size:13px">'+escHtml(m.name)+(m.sim?' <span style="color:#94a3b8;font-size:10px">(simulasi)</span>':'')+'</div>'+
-          '<div class="guild-meta">Power '+fmt(m.power)+' • Kontribusi '+m.contrib+'</div></div></div>').join('');
+          '<div class="guild-meta">'+(guildRankSort==='contrib'?'Kontribusi <b style="color:#fde68a">'+m.contrib+'</b> • Power '+fmt(m.power):'Power <b style="color:#93c5fd">'+fmt(m.power)+'</b> • Kontribusi '+m.contrib)+'</div></div></div>').join('');
+      body.querySelectorAll('[data-gsort]').forEach(btn=>btn.addEventListener('click',()=>{ guildRankSort=btn.dataset.gsort; renderGuild(); }));
     } else {
       body.innerHTML = '<div class="guild-sec">💬 Papan Chat Guild</div><div class="guild-chat" id="guildChatBox">'+
         (g.chat.length? g.chat.map(m=>'<div class="guild-msg'+(m.sys?' sys':'')+'"><b>'+(m.sys?'📣 System':'Kagekiri (Kamu)')+':</b> '+escHtml(m.text)+'</div>').join('')
@@ -9204,8 +9649,8 @@
       document.getElementById('guildChatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
     }
   }
-  function openGuild(){ guildEnsure(); renderGuild(); document.getElementById('guildModal').classList.add('open'); }
-  document.querySelectorAll('[data-guild-tab]').forEach(b=>b.addEventListener('click',()=>{ guildTab=b.dataset.guildTab; renderGuild(); }));
+  function openGuild(){ guildEnsure(); guildLeaveArmed=false; renderGuild(); document.getElementById('guildModal').classList.add('open'); }
+  document.querySelectorAll('[data-guild-tab]').forEach(b=>b.addEventListener('click',()=>{ guildTab=b.dataset.guildTab; guildLeaveArmed=false; renderGuild(); }));
   document.getElementById('btnCloseGuild').addEventListener('click',()=>document.getElementById('guildModal').classList.remove('open'));
   document.getElementById('guildModal').addEventListener('click',e=>{ if(e.target.id==='guildModal') e.currentTarget.classList.remove('open'); });
   const castleGuildBtn = document.getElementById('castleGuildBtn');
@@ -9215,6 +9660,130 @@
   document.querySelectorAll('[data-floor]').forEach(el => el.addEventListener('click', () => toast(`🔒 ${el.dataset.floor} terkunci — menunggu ide.`)));
   const castleShopBtn = document.getElementById('castleShopBtn');
   if (castleShopBtn) castleShopBtn.addEventListener('click', () => { ensureAudio(); openShop(); });
+
+  function renderMythModal() {
+    state.mythRelics = state.mythRelics || { kitsune: 0, phoenix: 0, dragon: 0 };
+    state.mythClears = state.mythClears || { kitsune: 0, phoenix: 0, dragon: 0 };
+    const bar = document.getElementById('mythRelicBar');
+    if (bar) {
+      bar.innerHTML = MYTH_BOSSES.map(mb => `
+        <div class="relic-pill">
+          <img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
+          <div class="rp-txt">${mb.relicName.replace('Relic ','')}<br><span class="rp-cnt">x${state.mythRelics[mb.relicKey] || 0}</span></div>
+        </div>
+      `).join('');
+    }
+    const box = document.getElementById('mythBossList');
+    if (!box) return;
+    box.innerHTML = MYTH_BOSSES.map((mb, idx) => {
+      const clears = state.mythClears[mb.id] || 0;
+      return `
+        <div class="myth-item">
+          <img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.name}" />
+          <div class="myth-item-info">
+            <div class="myth-item-title">${idx + 1}. ${mb.name} ${clears > 0 ? `<span style="color:#4ade80;font-size:10px">✓ x${clears}</span>` : ''}</div>
+            <div class="myth-item-sub">${mb.desc} • Rec Lv.${mb.recLv}+</div>
+            <div class="myth-item-rew">🎁 +${mb.gold}G • +${mb.gems}💎 • +1 ${mb.relicName}</div>
+          </div>
+          <button class="btn-sm gold" data-myth-id="${mb.id}">⚔️ Lawan</button>
+        </div>
+      `;
+    }).join('');
+    box.querySelectorAll('button[data-myth-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ensureAudio();
+        startMythBattle(btn.dataset.mythId);
+      });
+    });
+  }
+  function openMythModal() {
+    renderMythModal();
+    document.getElementById('mythModal').classList.add('open');
+  }
+  function startMythBattle(mythId) {
+    const mb = MYTH_BOSSES.find(x => x.id === mythId);
+    if (!mb) return;
+    document.getElementById('mythModal').classList.remove('open');
+    document.querySelectorAll('.panel-view').forEach(v => { v.classList.remove('active'); v.style.display = ''; });
+    const gv = document.getElementById('view-gear');
+    if (gv) gv.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    state.isMarching = true;
+    state.bossActive = true;
+    state.bossStage = 'myth';
+    state.mythBossId = mb.id;
+    state.pendingPortalMode = null;
+    state.portal = null;
+    const baseHp = Math.max(12000, bossHpFor(Math.max(1, state.stageNum)));
+    const mHp = Math.round(baseHp * mb.hpMult);
+    const w = canvasWidth || 400;
+    const e = attachEnemySkills({
+      kind: 'boss',
+      isMythBoss: true,
+      name: mb.name,
+      bossKey: mb.bossKey,
+      bossGlow: mb.glow,
+      x: w + 42,
+      hp: mHp,
+      maxHp: mHp,
+      atk: Math.round(enemyAtkFor('boss', Math.max(1, state.stageNum), state.maxWaves) * mb.atkMult),
+      def: Math.round(enemyDefFor('boss', Math.max(1, state.stageNum), state.maxWaves) * 0.9),
+      crit: 22,
+      critDmg: 205,
+      dodge: mb.id === 'kitsune' ? 9 : mb.id === 'phoenix' ? 6 : 5,
+      radius: 34,
+      speed: mb.id === 'kitsune' ? 44 : 38,
+      atkCd: 1.05,
+      skillCd: 3.1,
+      atkAnim: 0,
+      walkPhase: 0,
+      displayHp: mHp,
+      flash: 0,
+      phase: Math.random() * Math.PI * 2,
+      bossPhase: 1, entranceTimer: 1.4, phaseFlash: 0,
+    });
+    state.enemies = [e];
+    state.bossBannerTimer = 2.0;
+    document.getElementById('bossWarningName').textContent = `MITOLOGI: ${mb.name}`;
+    document.getElementById('bossWarning').classList.add('show');
+    SFX.boss();
+    setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 1900);
+    if (typeof syncKagekiriOst === 'function') syncKagekiriOst();
+    updateUI();
+  }
+  const castleMythBtn = document.getElementById('castleMythBtn');
+  if (castleMythBtn) castleMythBtn.addEventListener('click', () => { ensureAudio(); openMythModal(); });
+  const btnCloseMyth = document.getElementById('btnCloseMyth');
+  if (btnCloseMyth) btnCloseMyth.addEventListener('click', () => document.getElementById('mythModal').classList.remove('open'));
+  const mythModalEl = document.getElementById('mythModal');
+  if (mythModalEl) mythModalEl.addEventListener('click', e => { if (e.target.id === 'mythModal') e.currentTarget.classList.remove('open'); });
+  const btnUpgradeSkill = document.getElementById('btnUpgradeSkill');
+  if (btnUpgradeSkill) btnUpgradeSkill.addEventListener('click', () => {
+    ensureAudio();
+    const sk = SKILLS.find(s => s.id === state.selectedSkillId);
+    if (!sk || state.level < sk.unlockLv) return;
+    const rk = skillRelicKey(sk);
+    state.mythRelics = state.mythRelics || { kitsune: 0, phoenix: 0, dragon: 0 };
+    state.skillLevels = state.skillLevels || {};
+    if ((state.mythRelics[rk] || 0) < 1) {
+      toast(`Butuh 1 ${skillRelicLabel(rk)}! Kalahkan boss di Castle → Adventure Mitologi.`);
+      return;
+    }
+    state.mythRelics[rk] -= 1;
+    state.skillLevels[sk.id] = getSkillLv(sk.id) + 1;
+    SFX.victory();
+    toast(`✨ ${sk.name} naik ke Lv.${state.skillLevels[sk.id]} (+15% Damage)!`);
+    saveGame();
+    renderSkills();
+    const sLv = getSkillLv(sk.id);
+    const effMult = sk.mult * skillRelicBonus(sk.id);
+    const rCnt = state.mythRelics[rk] || 0;
+    document.getElementById('smMeta').textContent = `Lv.${sLv} • Damage: ${Math.round(effMult * 100)}% ATK (${sk.hits}x hit) • CD: ${sk.cd}s • MP: ${sk.mp} • Upgrade: +15%/Lv`;
+    btnUpgradeSkill.textContent = `✨ Upgrade (1 ${skillRelicLabel(rk).replace('Relic ','')}) [${rCnt}]`;
+    btnUpgradeSkill.disabled = rCnt < 1;
+    btnUpgradeSkill.style.opacity = btnUpgradeSkill.disabled ? '0.55' : '1';
+  });
+
   const scene = document.getElementById('castleScene'), castle3d = document.getElementById('castle3d');
   if (scene && castle3d) {
     let dragging=false, sx=0, sy=0;
@@ -9784,7 +10353,7 @@
     dungeon: "assets/ost-dungeon.mp3",
     boss: "assets/ost-boss.mp3",
     camp: "assets/ost-camp.mp3",
-    castle: "assets/ost-castle.mp3"
+    castle: "assets/ost-castle.mp3",
   };
   const ostEngine = {
     buffers: { dungeon: null, boss: null, camp: null, castle: null },
