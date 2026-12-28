@@ -324,6 +324,86 @@
     letter-spacing: 0.4px;
   }
 
+
+  .boss-test-btn-top {
+    position: absolute;
+    top: 36px;
+    right: 8px;
+    background: linear-gradient(180deg, #0f766e, #115e59);
+    border: 1.5px solid #5eead4;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 3px 7px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #042f2e;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    z-index: 6;
+  }
+  .boss-test-btn-top.active {
+    background: linear-gradient(180deg, #d97706, #b45309);
+    border-color: #fde68a;
+    box-shadow: 0 3px 0 #78350f;
+  }
+  .boss-test-btn-top:active { transform: translateY(2px); box-shadow: 0 1px 0 #042f2e; }
+  .bt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 8px 0 6px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .bt-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    border-radius: 10px;
+    padding: 7px 9px;
+    color: #f8fafc;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .bt-item:hover, .bt-item:active {
+    border-color: #5eead4;
+    transform: translateY(-1px);
+  }
+  .bt-item.twin {
+    grid-column: span 2;
+    background: linear-gradient(90deg, rgba(14,116,144,0.45), rgba(194,65,12,0.45));
+    border-color: #fbbf24;
+  }
+  .bt-item-title { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
+  .bt-item-sub { font-size: 9.5px; color: #cbd5e1; opacity: 0.9; }
+  .bt-sec {
+    grid-column: span 2;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    text-align: left;
+  }
+  .bt-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #e2e8f0;
+    margin: 4px 0 8px;
+    cursor: pointer;
+  }
+
   .boss-btn-top:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #450a0a;
@@ -1977,6 +2057,7 @@
     </div>
     <div class="stage-banner" id="uiStageBanner">Obsidian Cavern 1-1</div>
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
+    <button class="boss-test-btn-top" id="btnBossTest">🧪 Uji Bos</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
     <div class="boss-hud-bar" id="bossHudBar">
@@ -2211,6 +2292,72 @@
       <div class="gm-actions">
         <button class="btn-sm" id="btnCloseSkillModal" style="background:#334155;border-color:#64748b;box-shadow:0 3px 0 #0f172a;">Tutup</button>
         <button class="btn-sm gold" id="btnEquipSkill">Equip</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BOSS TEST ARENA MODAL -->
+  <div class="modal-backdrop" id="bossTestModal">
+    <div class="skill-modal-card" style="width:min(360px,92vw)">
+      <div class="gm-rarity" style="color:#5eead4">ARENA UJI BOS</div>
+      <div class="gm-title" style="font-size:16px">Pilih Bos untuk Dilawan Satu-Satu</div>
+      <div style="font-size:10.5px;color:#cbd5e1;line-height:1.35">Tidak mengubah progres Lane asli. HP &amp; MP hero otomatis penuh saat mulai. Setelah selesai uji, klik <b>Selesai Uji (Kunci Kembali)</b> agar tombol Boss kembali terkunci 🔒.</div>
+      <label class="bt-toggle">
+        <input type="checkbox" id="chkTestGodMode" checked />
+        <span>🛡️ Mode Uji Kebal (HP Hero tidak turun)</span>
+      </label>
+      <div class="bt-grid">
+        <div class="bt-sec">Bos Baru &amp; Kembar</div>
+        <button class="bt-item" data-test-boss="boss_goblin" data-test-lane="7" data-test-name="Boss Goblin" data-test-mini="1">
+          <span class="bt-item-title">👑 Boss Goblin</span>
+          <span class="bt-item-sub">Mini Boss • Lane 5–10</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_spiky_lizard" data-test-lane="13" data-test-name="Kadal Berduri" data-test-mini="1">
+          <span class="bt-item-title">🦎 Kadal Berduri</span>
+          <span class="bt-item-sub">Mini Boss • Lane 11–15</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_electric_lizard" data-test-lane="50" data-test-name="Kadal Listrik">
+          <span class="bt-item-title">⚡ Kadal Listrik</span>
+          <span class="bt-item-sub">Solo • Kembar Lane 50</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_lava_lizard" data-test-lane="50" data-test-name="Kadal Lava">
+          <span class="bt-item-title">🌋 Kadal Lava</span>
+          <span class="bt-item-sub">Solo • Kembar Lane 50</span>
+        </button>
+        <button class="bt-item twin" data-test-boss="twin_lane_50" data-test-lane="50" data-test-name="Boss Kembar Lane 50">
+          <span class="bt-item-title">⚡🌋 Lawan Boss Kembar Sekaligus (Lane 50)</span>
+          <span class="bt-item-sub">Kadal Listrik &amp; Kadal Lava bersamaan di arena</span>
+        </button>
+        <div class="bt-sec">Bos Besar Chapter</div>
+        <button class="bt-item" data-test-boss="boss" data-test-lane="10" data-test-name="Iron Horn Warden">
+          <span class="bt-item-title">👹 Iron Horn Warden</span>
+          <span class="bt-item-sub">Ch.1 • Obsidian Cavern</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_oni" data-test-lane="60" data-test-name="Blood Oni Shogun">
+          <span class="bt-item-title">👺 Blood Oni Shogun</span>
+          <span class="bt-item-sub">Ch.2 • Crimson Sanctum</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_archfiend" data-test-lane="110" data-test-name="Eclipse Archfiend">
+          <span class="bt-item-title">🌑 Eclipse Archfiend</span>
+          <span class="bt-item-sub">Ch.3 • Abyssal Spire</span>
+        </button>
+        <button class="bt-item" data-test-boss="minotaur" data-test-lane="160" data-test-name="Lava Minotaur">
+          <span class="bt-item-title">🐂 Lava Minotaur</span>
+          <span class="bt-item-sub">Ch.4 • Magma Citadel</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_lizard" data-test-lane="210" data-test-name="Thunder Lizard King">
+          <span class="bt-item-title">⚡ Thunder Lizard King</span>
+          <span class="bt-item-sub">Ch.5 • Storm Cavern</span>
+        </button>
+        <button class="bt-item" data-test-boss="boss_frost" data-test-lane="260" data-test-name="Frost Giant Warlord">
+          <span class="bt-item-title">❄️ Frost Giant Warlord</span>
+          <span class="bt-item-sub">Ch.6 • Glacier Sanctum</span>
+        </button>
+      </div>
+      <div class="gm-actions" style="gap:6px">
+        <button class="btn-sm" id="btnExitBossTest" style="display:none;background:#7f1d1d;border-color:#fca5a5;box-shadow:0 3px 0 #450a0a;">🔒 Selesai Uji (Kunci Kembali)</button>
+        <button class="btn-sm" id="btnCloseBossTest" style="background:#334155;border-color:#64748b;box-shadow:0 3px 0 #0f172a;">Tutup</button>
       </div>
     </div>
   </div>
@@ -3227,6 +3374,9 @@
     bossUnlocked: false,
     miniBossDone: false,
     bossStage: 'none', // 'none' | 'mini' | 'main' | 'twin'
+    isBossTestMode: false,
+    bossTestGodMode: true,
+    savedBeforeTest: null,
     isDefeated: false,
     bossActive: false,
     equippedSkillId: 'impact_wave',
@@ -3766,19 +3916,21 @@
             { id:'void_veil', name:'🌑 Void Veil', desc:'dodge + crit resist tinggi', dodgeBonus:12, critResist:40 },
             { id:'soul_drain', name:'👻 Soul Drain', desc:'regen + thorns void', regenPct:0.0032, thornsPct:0.014 },
           ]},
-        minotaur: { // Lava Minotaur — charge, stun, kulit magma
+        minotaur: { // Lava Minotaur — charge, stun, memanggil Pasukan Banteng
           actives: [
             { id:'charge', name:'🌪️ Magma Cyclone', mult:3.6, pctHp:0.02, cd:5.2, cdLeft:2.2, telegraph:0.8, color:'#f97316', effect:'heavy', stun:0.8, spinWhirl:true },
             { id:'eruption', name:'💥 Eruption Slam', mult:4.5, pctHp:0.037, cd:8.2, cdLeft:4.6, telegraph:1.0, color:'#ea580c', effect:'slam', bleed:true },
+            { id:'summon_bulls', name:'🐂 Pasukan Banteng', mult:0, pctHp:0, cd:11.5, cdLeft:3.8, telegraph:0.85, color:'#fb923c', effect:'summon_bulls', summonCount:3 },
             { id:'hide', name:'🛡️ Inferno Hide', mult:0, pctHp:0, cd:12, cdLeft:7.5, telegraph:0.8, color:'#fdba74', effect:'bulwark', shieldPct:0.06, healPct:0.02 },
           ],
           passives: [
             { id:'magma_skin', name:'🌋 Magma Skin', desc:'thorns besar + phase armor', thornsPct:0.018, phaseDr:0.8, critResist:20 },
             { id:'bull_rage', name:'🐂 Bull Rage', desc:'ATK naik saat sekarat + regen', enrage:0.45, regenPct:0.0024 },
           ]},
-        boss_lizard: { // Thunder Lizard King — petir multi-hit, cepat
+        boss_lizard: { // Thunder Lizard King — petir multi-hit & memanggil Kroco Kadal Listrik
           actives: [
             { id:'trident', name:'⚡ Thunder Trident', mult:3.3, pctHp:0.018, cd:4.4, cdLeft:2.0, telegraph:0.55, color:'#38bdf8', effect:'pierce', stun:0.45 },
+            { id:'summon_lizards', name:'🦎 Kroco Listrik', mult:0, pctHp:0, cd:11.0, cdLeft:3.6, telegraph:0.75, color:'#38bdf8', effect:'summon_lizards', summonCount:3 },
             { id:'tempest', name:'🌩️ Tempest Nova', mult:4.8, pctHp:0.03, cd:8.0, cdLeft:4.6, telegraph:0.9, color:'#0ea5e9', effect:'slam', multi:3 },
             { id:'stormscale', name:'🛡️ Stormscale Aegis', mult:0, pctHp:0, cd:11, cdLeft:7.0, telegraph:0.7, color:'#bae6fd', effect:'bulwark', shieldPct:0.055, healPct:0.02, haste:true },
           ],
@@ -3786,10 +3938,10 @@
             { id:'storm_reflex', name:'⚡ Storm Reflex', desc:'dodge tinggi + crit resist', dodgeBonus:15, critResist:25 },
             { id:'static', name:'🔌 Static Charge', desc:'counter petir + regen', counterChance:0.22, regenPct:0.0026, thornsPct:0.008 },
           ]},
-        boss_frost: { // Frost Giant Warlord — slow/freeze, armor es
+        boss_frost: { // Frost Giant Warlord (Bos Terakhir) — Area Es Membeku & stun aktif
           actives: [
-            { id:'glacial', name:'🌪️ Glacial Cyclone', mult:3.0, pctHp:0.017, cd:5.0, cdLeft:2.2, telegraph:0.7, color:'#7dd3fc', effect:'heavy', slowDur:4.0, spinWhirl:true },
-            { id:'avalanche', name:'💥 Avalanche Slam', mult:4.2, pctHp:0.034, cd:8.4, cdLeft:4.8, telegraph:1.1, color:'#38bdf8', effect:'slam', stun:0.9, slowDur:3.0 },
+            { id:'glacial', name:'❄️ Es Membeku', mult:3.1, pctHp:0.018, cd:5.2, cdLeft:2.0, telegraph:0.7, color:'#7dd3fc', effect:'freeze_area', slowDur:4.5, stun:1.2, freezeDur:2.4, spinWhirl:true },
+            { id:'avalanche', name:'🧊 Badai Es Beku', mult:4.3, pctHp:0.035, cd:8.2, cdLeft:4.6, telegraph:1.0, color:'#38bdf8', effect:'slam', stun:1.5, slowDur:4.2, freezeDur:2.8 },
             { id:'frozen', name:'🛡️ Frozen Bulwark', mult:0, pctHp:0, cd:12, cdLeft:7.5, telegraph:0.8, color:'#e0f2fe', effect:'bulwark', shieldPct:0.08, healPct:0.03 },
           ],
           passives: [
@@ -3806,19 +3958,21 @@
             { id:'gob_crown', name:'👑 Jagged Crown', desc:'ATK naik saat HP turun', enrage:0.35, critResist:12 },
             { id:'gob_greedy', name:'🩸 Greedy Blood', desc:'regen & counter cepat', regenPct:0.0028, counterChance:0.16 },
           ]},
-        boss_spiky_lizard: { // Kadal Berduri (Lane 11-15 Mini Boss) — duri tajam, thorns tinggi
+        boss_spiky_lizard: { // Kadal Berduri (Lane 11-15 Mini Boss) — tanah berduri AOE, pasif stun & akar berduri
           actives: [
-            { id:'spike_barrage', name:'🌵 Spike Barrage', mult:2.8, pctHp:0.017, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#10b981', effect:'pierce', bleed:true },
-            { id:'tail_slam', name:'💥 Spiked Tail Slam', mult:3.6, pctHp:0.028, cd:7.8, cdLeft:4.4, telegraph:0.9, color:'#84cc16', effect:'slam', stun:0.6 },
-            { id:'carapace', name:'🛡️ Carapace Guard', mult:0, pctHp:0, cd:11, cdLeft:7.0, telegraph:0.75, color:'#6ee7b7', effect:'bulwark', shieldPct:0.075, healPct:0.02 },
+            { id:'thorn_field', name:'🌿 Tanah Berduri', mult:2.9, pctHp:0.018, cd:5.6, cdLeft:1.8, telegraph:0.68, color:'#10b981', effect:'slam', slowDur:2.6, stun:0.55 },
+            { id:'spike_barrage', name:'🌵 Spike Barrage', mult:2.7, pctHp:0.016, cd:4.8, cdLeft:3.0, telegraph:0.58, color:'#34d399', effect:'pierce', bleed:true },
+            { id:'tail_slam', name:'💥 Spiked Tail Slam', mult:3.6, pctHp:0.028, cd:7.8, cdLeft:4.8, telegraph:0.9, color:'#84cc16', effect:'slam', stun:0.75 },
+            { id:'carapace', name:'🛡️ Carapace Guard', mult:0, pctHp:0, cd:11.5, cdLeft:7.4, telegraph:0.75, color:'#6ee7b7', effect:'bulwark', shieldPct:0.075, healPct:0.02 },
           ],
           passives: [
-            { id:'razor_spines', name:'🌵 Razor Spines', desc:'thorns tajam menyakiti hero', thornsPct:0.022, critResist:20 },
-            { id:'iron_scales', name:'🦎 Iron Scales', desc:'phase armor & regen', phaseDr:0.9, regenPct:0.003 },
+            { id:'stun_duri', name:'💫 Stun Duri', desc:'peluang stun saat serangan kena hero', stunChance:0.24, stunDur:0.7 },
+            { id:'akar_berduri', name:'🌿 Akar Berduri', desc:'pantul duri, ikat & slow hero saat menyerang', rootThorns:true, thornsPct:0.024, critResist:20, phaseDr:0.9, regenPct:0.003 },
           ]},
-        boss_electric_lizard: { // Kadal Listrik (Lane 50 Twin Boss #1) — cepat, petir beruntun
+        boss_electric_lizard: { // Kadal Listrik (Lane 50 Twin Boss #1) — cepat, petir beruntun & memanggil Kroco Kadal Listrik
           actives: [
             { id:'volt_halberd', name:'⚡ Lightning Halberd', mult:2.9, pctHp:0.016, cd:4.2, cdLeft:1.8, telegraph:0.55, color:'#38bdf8', effect:'pierce', stun:0.45 },
+            { id:'summon_lizards', name:'🦎 Kroco Listrik', mult:0, pctHp:0, cd:11.0, cdLeft:3.5, telegraph:0.7, color:'#7dd3fc', effect:'summon_lizards', summonCount:3 },
             { id:'volt_tempest', name:'🌩️ Volt Tempest', mult:3.9, pctHp:0.026, cd:7.4, cdLeft:4.2, telegraph:0.85, color:'#fde047', effect:'slam', multi:3 },
             { id:'storm_surge', name:'🔋 Storm Surge', mult:0, pctHp:0, cd:11, cdLeft:6.8, telegraph:0.65, color:'#7dd3fc', effect:'bulwark', shieldPct:0.055, healPct:0.02, haste:true },
           ],
@@ -3906,13 +4060,18 @@
     e.atkBuffTimer = 0;
     e.thornsCd = 0;
     e.counterCd = 0;
+    e.stunCd = 0;
     e.regenPct = 0; e.thornsPct = 0; e.guardChance = 0; e.counterChance = 0;
+    e.stunChance = 0; e.stunDur = 0; e.rootThorns = false;
     e.phaseDr = 0; e.critResist = 0; e.enrage = 0; e.chillAura = false;
     e.passives.forEach(ps => {
       if (ps.regenPct) e.regenPct += ps.regenPct;
       if (ps.thornsPct) e.thornsPct += ps.thornsPct;
       if (ps.guardChance) e.guardChance += ps.guardChance;
       if (ps.counterChance) e.counterChance += ps.counterChance;
+      if (ps.stunChance) e.stunChance = Math.max(e.stunChance, ps.stunChance);
+      if (ps.stunDur) e.stunDur = Math.max(e.stunDur, ps.stunDur);
+      if (ps.rootThorns) e.rootThorns = true;
       if (ps.phaseDr) e.phaseDr = Math.max(e.phaseDr, ps.phaseDr);
       if (ps.critResist) e.critResist += ps.critResist;
       if (ps.enrage) e.enrage += ps.enrage;
@@ -4229,12 +4388,19 @@
       if (absorbed > 0 && Math.random() < 0.5) addFloat(enemy.x, canvasHeight * 0.50, `🛡️ -${fmt(absorbed)}`, '#fbbf24', 11);
     }
     enemy.hp -= dmg;
-    // Pasif boss Thornblood: thorns % max HP hero (proc dibatasi 0,8 dtk).
+    // Pasif boss Thornblood / Akar Berduri: thorns % max HP hero (proc dibatasi 0,8 dtk).
     if ((enemy.thornsPct || 0) > 0 && enemy.hp > 0 && (enemy.thornsCd || 0) <= 0) {
-      enemy.thornsCd = 0.8;
+      enemy.thornsCd = 0.85;
       const thorn = Math.max(1, Math.round(state.hero.maxHp * enemy.thornsPct * (state.stageNum <= 10 ? 0.6 : 1)));
       state.hero.hp -= thorn;
-      addFloat(state.hero.x, canvasHeight * 0.42, `🌵 -${fmt(thorn)}`, '#a3e635', 12);
+      if (enemy.rootThorns) {
+        state.hero.slowTimer = Math.max(state.hero.slowTimer || 0, 1.8);
+        state.vfx.push({ type: 'thorn_root', x: state.hero.x, y: canvasHeight * 0.84, life: 1.15, maxLife: 1.15, seed: Math.random() * 100 });
+        addBurst(state.hero.x, canvasHeight * 0.80, '#10b981', 7);
+        addFloat(state.hero.x, canvasHeight * 0.41, `🌿 Akar Berduri -${fmt(thorn)}!`, '#34d399', 12);
+      } else {
+        addFloat(state.hero.x, canvasHeight * 0.42, `🌵 -${fmt(thorn)}`, '#a3e635', 12);
+      }
     }
     // Pasif prajurit Counter Regen: peluang counter saat kena hit.
     if ((enemy.counterChance || 0) > 0 && enemy.hp > 0 && (enemy.counterCd || 0) <= 0 && Math.random() < enemy.counterChance) {
@@ -5074,6 +5240,11 @@
       : `W${Math.min(state.wave, state.maxWaves)}/${state.maxWaves} • ${state.waveKilled}/${state.waveTotal} Orc`;
     document.getElementById('uiWaveText').textContent = waveLabel;
     const bTop = document.getElementById('btnBossTop');
+    const bTest = document.getElementById('btnBossTest');
+    if (bTest) {
+      bTest.classList.toggle('active', !!state.isBossTestMode);
+      bTest.textContent = state.isBossTestMode ? '🧪 Ganti Bos' : '🧪 Uji Bos';
+    }
     if (bTop) {
       const canBoss = state.bossUnlocked || state.pendingPortalMode === 'red' || state.bossActive;
       bTop.classList.toggle('locked', !canBoss);
@@ -5743,11 +5914,15 @@
     // Draw real 2D anime monster sprite with squash/stretch & lunge tilt
     const spriteKey = isBoss
       ? (e.bossKey || 'boss')
-      : (e.kind === 'goblin_shield' || e.kind === 'orc_archer' || e.kind === 'orc_brute' || e.kind === 'knight' || e.kind === 'slime')
-        ? e.kind
-        : 'goblin';
+      : e.kind === 'bull_minion'
+        ? 'minotaur'
+        : e.kind === 'electric_minion'
+          ? 'boss_electric_lizard'
+          : (e.kind === 'goblin_shield' || e.kind === 'orc_archer' || e.kind === 'orc_brute' || e.kind === 'knight' || e.kind === 'slime')
+            ? e.kind
+            : 'goblin';
     const img = isHit && FLASH_CANVASES[spriteKey] ? FLASH_CANVASES[spriteKey] : SPRITES[spriteKey];
-    const drawH = isBoss ? (e.isMiniBoss ? 124 : e.isTwinBoss ? 136 : 142) : e.kind === 'orc_brute' ? 104 : e.kind === 'orc_archer' ? 92 : e.kind === 'knight' ? 88 : e.kind === 'goblin_shield' ? 82 : 76;
+    const drawH = isBoss ? (e.isMiniBoss ? 124 : e.isTwinBoss ? 136 : 142) : e.kind === 'bull_minion' ? 76 : e.kind === 'electric_minion' ? 70 : e.kind === 'orc_brute' ? 104 : e.kind === 'orc_archer' ? 92 : e.kind === 'knight' ? 88 : e.kind === 'goblin_shield' ? 82 : 76;
     if (img && (img.naturalWidth || img.width)) {
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
@@ -6082,7 +6257,7 @@
     ctx.fillRect(-barW / 2 - 2, barY - 2, barW + 4, 9);
     ctx.fillStyle = '#fde68a';
     ctx.fillRect(-barW / 2, barY, barW * chipPct, 5);
-    ctx.fillStyle = isBoss ? (e.bossKey === 'boss_electric_lizard' ? '#38bdf8' : e.bossKey === 'boss_lava_lizard' ? '#f97316' : e.isMiniBoss ? '#f59e0b' : '#a855f7') : '#ef4444';
+    ctx.fillStyle = isBoss ? (e.bossKey === 'boss_electric_lizard' ? '#38bdf8' : e.bossKey === 'boss_lava_lizard' ? '#f97316' : e.isMiniBoss ? '#f59e0b' : '#a855f7') : e.kind === 'bull_minion' ? '#fb923c' : e.kind === 'electric_minion' ? '#38bdf8' : '#ef4444';
     ctx.fillRect(-barW / 2, barY, barW * pct, 5);
     ctx.fillStyle = 'rgba(255,255,255,0.28)';
     ctx.fillRect(-barW / 2, barY, barW * pct, 1.8);
@@ -6204,6 +6379,7 @@
     if (state.hero.hurtFlash > 0) state.hero.hurtFlash = Math.max(0, state.hero.hurtFlash - dt);
     if (state.hero.slowTimer > 0) state.hero.slowTimer = Math.max(0, state.hero.slowTimer - dt);
     if (state.hero.stunTimer > 0) state.hero.stunTimer = Math.max(0, state.hero.stunTimer - dt);
+    if (state.hero.freezeTimer > 0) state.hero.freezeTimer = Math.max(0, state.hero.freezeTimer - dt);
     if (state.hero.stunImmuneTimer > 0) state.hero.stunImmuneTimer = Math.max(0, state.hero.stunImmuneTimer - dt);
     if (state.hero.defShredTimer > 0) state.hero.defShredTimer = Math.max(0, state.hero.defShredTimer - dt);
     if (state.hero.bleedTimer > 0 && state.gameStarted) {
@@ -6450,7 +6626,13 @@
           if (opts.mpDrain) { state.hero.mp = Math.max(0, state.hero.mp - opts.mpDrain); addFloat(heroX, canvasHeight * 0.40, `🌑 -${opts.mpDrain} MP!`, '#c084fc', 13); }
           if (opts.defShred) { state.hero.defShredTimer = 4.0; addFloat(heroX, canvasHeight * 0.40, '🧪 DEF -30%!', '#38bdf8', 13); }
           if (opts.slowDur) state.hero.slowTimer = Math.max(state.hero.slowTimer, opts.slowDur);
-          if (opts.stun && state.hero.stunImmuneTimer <= 0) { state.hero.stunTimer = Math.max(state.hero.stunTimer, opts.stun); state.hero.stunImmuneTimer = 3.0; addFloat(heroX, canvasHeight * 0.40, '💫 STUN!', '#fbbf24', 13); }
+          if (opts.freezeDur) {
+            state.hero.freezeTimer = Math.max(state.hero.freezeTimer || 0, opts.freezeDur);
+            state.hero.slowTimer = Math.max(state.hero.slowTimer || 0, opts.freezeDur + 1.2);
+            state.vfx.push({ type: 'ice_block', x: heroX, y: canvasHeight * 0.84, life: opts.freezeDur, maxLife: opts.freezeDur, seed: Math.random() * 100 });
+            addFloat(heroX, canvasHeight * 0.36, '❄️ ES MEMBEKU!', '#7dd3fc', 15);
+          }
+          if (opts.stun && (state.hero.stunImmuneTimer <= 0 || opts.freezeDur)) { state.hero.stunTimer = Math.max(state.hero.stunTimer, opts.stun); state.hero.stunImmuneTimer = opts.freezeDur ? 1.8 : 3.0; addFloat(heroX, canvasHeight * 0.40, opts.freezeDur ? '💫 BEKU & STUN!' : '💫 STUN!', opts.freezeDur ? '#38bdf8' : '#fbbf24', 13); }
           if (opts.bleed) { state.hero.bleedTimer = 3.0; state.hero.bleedDps = Math.max(1, e.atk * 0.32); addFloat(heroX, canvasHeight * 0.43, '🩸 BLEED!', '#fb7185', 12); }
           if (opts.effect === 'bash') {
             state.hero.slowTimer = Math.max(state.hero.slowTimer, 2.5);
@@ -6464,6 +6646,13 @@
             state.hero.bleedDps = Math.max(1, e.atk * 0.32);
             addFloat(heroX, canvasHeight * 0.40, '🩸 BLEED!', '#fb7185', 13);
           }
+          if ((e.stunChance || 0) > 0 && (e.stunCd || 0) <= 0 && Math.random() < e.stunChance) {
+            e.stunCd = 3.6;
+            state.hero.stunTimer = Math.max(state.hero.stunTimer || 0, e.stunDur || 0.7);
+            state.shake = Math.max(state.shake, 5.5);
+            state.vfx.push({ type: 'thorn_root', x: heroX + 4, y: canvasHeight * 0.84, life: 0.9, maxLife: 0.9, seed: Math.random() * 100 });
+            addFloat(heroX, canvasHeight * 0.35, '💫 STUN DURI!', '#a3e635', 14);
+          }
           if (isEnemyCrit) state.shake = Math.max(state.shake, 4.5);
           SFX.hurt();
           addBurst(heroX + 6, canvasHeight * 0.67, fxColor || '#f87171', skMult > 1 ? 12 : 6);
@@ -6471,6 +6660,9 @@
           const dmgColor = isEnemyCrit ? '#fb923c' : (skMult > 1 ? '#fb7185' : '#f87171');
           const dmgSize = isEnemyCrit ? 17 : (skMult > 1 ? 16 : 14);
           addFloat(heroX - 6, canvasHeight * 0.48, dmgLabel, dmgColor, dmgSize);
+          if (state.isBossTestMode && state.bossTestGodMode && state.hero.hp < Math.round(state.hero.maxHp * 0.35)) {
+            state.hero.hp = state.hero.maxHp;
+          }
           if (state.hero.hp <= 0) {
             triggerHeroDeath('Hero tumbang! Bangkit dengan 50% HP.');
           }
@@ -6479,6 +6671,7 @@
         alive.forEach(e => {
           if (e.atkAnim > 0) e.atkAnim = Math.max(0, e.atkAnim - dt);
           if (e.spinTimer > 0) e.spinTimer = Math.max(0, e.spinTimer - dt);
+          if (e.stunCd > 0) e.stunCd = Math.max(0, e.stunCd - dt);
           // ===== BOSS POLISH (Tatang 23:14): entrance + fase 70/40% =====
           if (e.kind === 'boss' && e.hp > 0) {
             if (e.entranceTimer > 0) e.entranceTimer = Math.max(0, e.entranceTimer - dt);
@@ -6521,7 +6714,16 @@
                   if (sk.haste) e.actives.forEach(a => { a.cdLeft = Math.min(a.cdLeft, 1.2); });
                   addFloat(e.x, canvasHeight * 0.36, `${sk.name}! 🛡️+${fmt(e.shield)}`, sk.color, 14);
                   state.vfx.push({ type: 'impact_ring', x: e.x, y: canvasHeight * 0.84 - 10, life: 0.5, maxLife: 0.5, color: sk.color });
-                  addBurst(e.x, canvasHeight * 0.62, sk.color, 14);
+                  if (e.bossKey === 'boss_electric_lizard') {
+                    state.vfx.push({ type: 'lightning_strike', x: e.x, y: canvasHeight * 0.84 - 4, life: 0.55, maxLife: 0.55, color: '#38bdf8', seed: Math.random() * 100 });
+                    state.vfx.push({ type: 'lightning_strike', x: e.x - 26, y: canvasHeight * 0.84 - 4, life: 0.42, maxLife: 0.42, color: '#fde047', seed: Math.random() * 100 });
+                    addBurst(e.x, canvasHeight * 0.60, '#7dd3fc', 20);
+                  } else if (e.bossKey === 'boss_lava_lizard') {
+                    state.vfx.push({ type: 'lava_pool', x: e.x, y: canvasHeight * 0.84 + 2, radius: 66, life: 3.4, maxLife: 3.4, tickTimer: 0.6, dmg: 0, visualOnly: true });
+                    addBurst(e.x, canvasHeight * 0.66, '#f97316', 20);
+                  } else {
+                    addBurst(e.x, canvasHeight * 0.62, sk.color, 14);
+                  }
                 } else {
                   addFloat(e.x, canvasHeight * 0.36, `${sk.name}!`, sk.color, e.kind === 'boss' ? 15 : 12);
                   const isSpin = Boolean(sk.spinWhirl && e.kind === 'boss');
@@ -6537,10 +6739,175 @@
                   } else {
                     state.shake = Math.max(state.shake, sk.effect === 'slam' ? 9 : 5);
                   }
-                  state.vfx.push({ type: sk.effect === 'slam' || sk.effect === 'bash' ? 'impact_ring' : 'cross', x: heroX + 6, y: canvasHeight * 0.84 - (sk.effect === 'slam' ? 8 : 44), life: e.kind==='boss'?0.6:0.42, maxLife: e.kind==='boss'?0.6:0.42, color: sk.color });
-                  if (e.kind==='boss') addBurst(heroX+6, canvasHeight*0.66, sk.color, 18);
-                  const hits = sk.multi || 1;
-                  for (let mh = 0; mh < hits; mh++) applyHeroHit(e, (sk.mult * (e.kind==='boss' && (e.bossPhase||1)===3 ? (state.stageNum<=10?1.08:1.18) : e.kind==='boss' && (e.bossPhase||1)===2 ? (state.stageNum<=10?1.04:1.08) : 1)) / hits, sk.color, { pctHp: ((sk.pctHp || 0) * (e.kind==='boss' && (e.bossPhase||1)===3 ? 1.2 : 1)) / hits, slam: sk.effect === 'slam', pierce: sk.effect === 'pierce', effect: sk.effect, bleed: sk.bleed, stun: sk.stun, slowDur: sk.slowDur, mpDrain: sk.mpDrain, defShred: sk.defShred, bossHeal: sk.bossHeal });
+                  if (e.bossKey === 'boss_electric_lizard') {
+                    // Kadal Listrik: sambaran petir langit + busur listrik ke hero!
+                    state.skyFlash = { color: '#38bdf8', alpha: 0.24, life: 0.22, maxLife: 0.22 };
+                    state.shake = Math.max(state.shake, sk.id === 'volt_tempest' ? 10 : 7);
+                    const boltCount = sk.id === 'volt_tempest' ? 3 : 1;
+                    for (let bi = 0; bi < boltCount; bi++) {
+                      const bx = heroX + 6 + (bi - (boltCount - 1) / 2) * 34;
+                      state.vfx.push({
+                        type: 'lightning_strike',
+                        x: bx,
+                        y: canvasHeight * 0.84 - 4,
+                        fromX: bi === 0 ? e.x - 24 : bx + (Math.random() - 0.5) * 32,
+                        life: 0.48 + bi * 0.14,
+                        maxLife: 0.48 + bi * 0.14,
+                        color: bi % 2 === 0 ? '#38bdf8' : '#fde047',
+                        seed: Math.random() * 100
+                      });
+                    }
+                    addBurst(heroX + 6, canvasHeight * 0.64, '#7dd3fc', 22);
+                    addBurst(heroX + 6, canvasHeight * 0.72, '#fde047', 12);
+                  } else if (e.bossKey === 'boss_spiky_lizard') {
+                    // Kadal Berduri: area tanah berduri (akar & duri tajam mencuat dari tanah!)
+                    const isField = sk.id === 'thorn_field';
+                    const isSlam = sk.id === 'tail_slam';
+                    state.skyFlash = { color: '#10b981', alpha: isField ? 0.16 : 0.10, life: 0.22, maxLife: 0.22 };
+                    state.shake = Math.max(state.shake, isField || isSlam ? 9 : 5.5);
+                    if (isField || isSlam) {
+                      state.vfx.push({
+                        type: 'thorn_ground',
+                        x: heroX + 10,
+                        y: canvasHeight * 0.84 + 2,
+                        radius: isField ? 96 : 72,
+                        life: isField ? 4.8 : 2.8,
+                        maxLife: isField ? 4.8 : 2.8,
+                        tickTimer: 0.55,
+                        dmg: Math.max(7, Math.round(e.atk * (isField ? 0.52 : 0.36))),
+                        seed: Math.random() * 100
+                      });
+                    }
+                    state.vfx.push({ type: 'thorn_root', x: heroX + 8, y: canvasHeight * 0.84, life: 1.25, maxLife: 1.25, seed: Math.random() * 100 });
+                    state.vfx.push({ type: 'impact_ring', x: heroX + 10, y: canvasHeight * 0.84 - 4, life: 0.6, maxLife: 0.6, color: '#10b981' });
+                    addBurst(heroX + 10, canvasHeight * 0.78, '#34d399', isField ? 24 : 14);
+                    addBurst(heroX + 10, canvasHeight * 0.82, '#bef264', isField ? 12 : 7);
+                  } else if (sk.effect === 'summon_bulls') {
+                    // Lava Minotaur memanggil Pasukan Banteng ke arena!
+                    state.skyFlash = { color: '#f97316', alpha: 0.24, life: 0.28, maxLife: 0.28 };
+                    state.shake = Math.max(state.shake, 9.5);
+                    addFloat(e.x, canvasHeight * 0.30, '🐂 PASUKAN BANTENG!', '#fb923c', 17);
+                    addBurst(e.x, canvasHeight * 0.68, '#f97316', 22);
+                    state.vfx.push({ type: 'impact_ring', x: e.x, y: canvasHeight * 0.84 - 6, life: 0.7, maxLife: 0.7, color: '#f97316' });
+                    const existingBulls = state.enemies.filter(en => en.kind === 'bull_minion' && en.hp > 0).length;
+                    const toSummon = Math.max(0, Math.min(sk.summonCount || 3, 4 - existingBulls));
+                    const wBull = canvasWidth || 400;
+                    for (let bi = 0; bi < toSummon; bi++) {
+                      const bHp = Math.max(600, Math.round(e.maxHp * 0.13));
+                      state.enemies.push({
+                        kind: 'bull_minion',
+                        isBullMinion: true,
+                        name: 'Banteng Magma',
+                        spriteKey: 'minotaur',
+                        bossGlow: 'rgba(249, 115, 22, 0.42)',
+                        x: wBull + 26 + bi * 54,
+                        hp: bHp,
+                        maxHp: bHp,
+                        atk: Math.max(12, Math.round(e.atk * 0.48)),
+                        def: Math.max(6, Math.round(e.def * 0.55)),
+                        crit: 14,
+                        critDmg: 165,
+                        dodge: 3,
+                        radius: 24,
+                        speed: 112 + bi * 8,
+                        atkCd: 0.8 + bi * 0.25,
+                        atkAnim: 0,
+                        walkPhase: Math.random() * 3,
+                        displayHp: bHp,
+                        flash: 0,
+                        phase: Math.random() * Math.PI * 2,
+                        stunChance: 0.28,
+                        stunDur: 0.45,
+                        stunCd: 1.5,
+                      });
+                    }
+                    if (toSummon > 0) SFX.boss();
+                  } else if (sk.effect === 'summon_lizards') {
+                    // Kadal Listrik / Thunder Lizard King memanggil Kroco Kadal Listrik!
+                    state.skyFlash = { color: '#38bdf8', alpha: 0.22, life: 0.26, maxLife: 0.26 };
+                    state.shake = Math.max(state.shake, 7.5);
+                    addFloat(e.x, canvasHeight * 0.30, '⚡ KROCO KADAL LISTRIK!', '#7dd3fc', 16);
+                    addBurst(e.x, canvasHeight * 0.68, '#38bdf8', 22);
+                    state.vfx.push({ type: 'impact_ring', x: e.x, y: canvasHeight * 0.84 - 6, life: 0.65, maxLife: 0.65, color: '#38bdf8' });
+                    const existingLiz = state.enemies.filter(en => en.kind === 'electric_minion' && en.hp > 0).length;
+                    const toSummonL = Math.max(0, Math.min(sk.summonCount || 3, 4 - existingLiz));
+                    const wLiz = canvasWidth || 400;
+                    for (let li = 0; li < toSummonL; li++) {
+                      const lHp = Math.max(500, Math.round(e.maxHp * 0.11));
+                      state.enemies.push({
+                        kind: 'electric_minion',
+                        isElectricMinion: true,
+                        name: 'Kroco Listrik',
+                        spriteKey: 'boss_electric_lizard',
+                        bossGlow: 'rgba(56, 189, 248, 0.48)',
+                        x: wLiz + 24 + li * 48,
+                        hp: lHp,
+                        maxHp: lHp,
+                        atk: Math.max(11, Math.round(e.atk * 0.42)),
+                        def: Math.max(5, Math.round(e.def * 0.45)),
+                        crit: 18,
+                        critDmg: 170,
+                        dodge: 9,
+                        radius: 20,
+                        speed: 126 + li * 10,
+                        atkCd: 0.72 + li * 0.2,
+                        atkAnim: 0,
+                        walkPhase: Math.random() * 3,
+                        displayHp: lHp,
+                        flash: 0,
+                        phase: Math.random() * Math.PI * 2,
+                        stunChance: 0.24,
+                        stunDur: 0.4,
+                        stunCd: 2.0,
+                      });
+                    }
+                    if (toSummonL > 0) SFX.boss();
+                  } else if (e.bossKey === 'boss_frost' && (sk.id === 'glacial' || sk.id === 'avalanche')) {
+                    // Bos Terakhir (Frost Giant Warlord): Area Es Membeku + Stun aktif!
+                    const isStorm = sk.id === 'avalanche';
+                    state.skyFlash = { color: '#7dd3fc', alpha: isStorm ? 0.28 : 0.20, life: 0.30, maxLife: 0.30 };
+                    state.shake = Math.max(state.shake, isStorm ? 11.5 : 8.0);
+                    state.vfx.push({
+                      type: 'ice_pool',
+                      x: heroX + 10,
+                      y: canvasHeight * 0.84 + 2,
+                      radius: isStorm ? 118 : 96,
+                      life: isStorm ? 6.2 : 4.8,
+                      maxLife: isStorm ? 6.2 : 4.8,
+                      tickTimer: 0.58,
+                      dmg: Math.max(10, Math.round(e.atk * (isStorm ? 0.56 : 0.40))),
+                      seed: Math.random() * 100
+                    });
+                    state.vfx.push({ type: 'impact_ring', x: heroX + 10, y: canvasHeight * 0.84 - 4, life: 0.72, maxLife: 0.72, color: '#38bdf8' });
+                    addBurst(heroX + 10, canvasHeight * 0.72, '#7dd3fc', isStorm ? 28 : 18);
+                    addBurst(heroX + 10, canvasHeight * 0.80, '#e0f2fe', isStorm ? 16 : 10);
+                  } else if (e.bossKey === 'boss_lava_lizard') {
+                    // Kadal Lava: area lahar mendidih di tanah yang membakar hero berkala!
+                    const isErupt = sk.id === 'eruption_nova';
+                    state.skyFlash = { color: '#f97316', alpha: isErupt ? 0.24 : 0.16, life: 0.26, maxLife: 0.26 };
+                    state.shake = Math.max(state.shake, isErupt ? 11 : 7.5);
+                    state.vfx.push({
+                      type: 'lava_pool',
+                      x: heroX + 10,
+                      y: canvasHeight * 0.84 + 2,
+                      radius: isErupt ? 96 : 74,
+                      life: isErupt ? 5.6 : 4.0,
+                      maxLife: isErupt ? 5.6 : 4.0,
+                      tickTimer: 0.55,
+                      dmg: Math.max(8, Math.round(e.atk * (isErupt ? 0.62 : 0.42))),
+                      seed: Math.random() * 100
+                    });
+                    state.vfx.push({ type: 'impact_ring', x: heroX + 10, y: canvasHeight * 0.84 - 4, life: 0.65, maxLife: 0.65, color: '#ef4444' });
+                    addBurst(heroX + 10, canvasHeight * 0.78, '#fb923c', isErupt ? 26 : 16);
+                    addBurst(heroX + 10, canvasHeight * 0.82, '#fef08a', isErupt ? 14 : 8);
+                  } else {
+                    state.vfx.push({ type: sk.effect === 'slam' || sk.effect === 'bash' ? 'impact_ring' : 'cross', x: heroX + 6, y: canvasHeight * 0.84 - (sk.effect === 'slam' ? 8 : 44), life: e.kind==='boss'?0.6:0.42, maxLife: e.kind==='boss'?0.6:0.42, color: sk.color });
+                    if (e.kind==='boss') addBurst(heroX+6, canvasHeight*0.66, sk.color, 18);
+                  }
+                  if (sk.effect !== 'summon_bulls' && sk.effect !== 'summon_lizards') {
+                    const hits = sk.multi || 1;
+                    for (let mh = 0; mh < hits; mh++) applyHeroHit(e, (sk.mult * (e.kind==='boss' && (e.bossPhase||1)===3 ? (state.stageNum<=10?1.08:1.18) : e.kind==='boss' && (e.bossPhase||1)===2 ? (state.stageNum<=10?1.04:1.08) : 1)) / hits, sk.color, { pctHp: ((sk.pctHp || 0) * (e.kind==='boss' && (e.bossPhase||1)===3 ? 1.2 : 1)) / hits, slam: sk.effect === 'slam', pierce: sk.effect === 'pierce', effect: sk.effect, bleed: sk.bleed, stun: sk.stun, freezeDur: sk.freezeDur, slowDur: sk.slowDur, mpDrain: sk.mpDrain, defShred: sk.defShred, bossHeal: sk.bossHeal });
+                  }
                 }
                 SFX.boss();
               }
@@ -6668,9 +7035,27 @@
       // Remove already-processed corpses so array stays clean & fast
       state.enemies = state.enemies.filter(e => e.hp > 0 || (e.deadTimer || 0) > 0);
 
+      const aliveBossCheck = state.enemies.filter(e => e.kind === 'boss' && e.hp > 0);
+      if (state.bossActive && aliveBossCheck.length === 0) {
+        state.enemies.forEach(en => {
+          if ((en.kind === 'bull_minion' || en.kind === 'electric_minion') && en.hp > 0) {
+            addBurst(en.x, canvasHeight * 0.72, en.kind === 'electric_minion' ? '#38bdf8' : '#fb923c', 12);
+            en.hp = 0; en.deadTimer = 0.25;
+          }
+        });
+      }
       const stillAlive = state.enemies.filter(e => e.hp > 0);
       if (stillAlive.length === 0) {
         if (state.bossActive && !state.pendingPortalMode) {
+          if (state.isBossTestMode) {
+            state.bossActive = false;
+            state.bossStage = 'none';
+            SFX.victory();
+            toast('Uji bos selesai! Pilih bos lain atau klik 🔒 Selesai Uji.');
+            document.getElementById('btnExitBossTest').style.display = 'inline-flex';
+            document.getElementById('bossTestModal').classList.add('open');
+            return;
+          }
           const ch = CHAPTERS[state.chapterIdx];
           if (state.bossStage === 'mini') {
             state.miniBossDone = true;
@@ -6729,7 +7114,55 @@
       state.skyFlash.life -= rawDt;
       if (state.skyFlash.life <= 0) state.skyFlash = null;
     }
-    state.vfx.forEach(v => { v.life -= rawDt; });
+    state.vfx.forEach(v => {
+      v.life -= rawDt;
+      if (v.type === 'lava_pool' && !v.visualOnly && v.dmg > 0 && state.gameStarted && state.isMarching && state.hero.hp > 0) {
+        v.tickTimer = (v.tickTimer || 0) - rawDt;
+        if (v.tickTimer <= 0) {
+          v.tickTimer = 0.68;
+          if (Math.abs((state.hero.x || heroX) - v.x) <= (v.radius || 76) + 16) {
+            state.hero.hp = Math.max(1, state.hero.hp - v.dmg);
+            state.hero.hurtFlash = 0.12;
+            addFloat(state.hero.x || heroX, canvasHeight * 0.50, `🔥 Lahar -${v.dmg}`, '#fb923c', 13);
+            addBurst(state.hero.x || heroX, canvasHeight * 0.82, '#f97316', 6);
+          }
+        }
+      } else if (v.type === 'thorn_ground' && !v.visualOnly && v.dmg > 0 && state.gameStarted && state.isMarching && state.hero.hp > 0) {
+        v.tickTimer = (v.tickTimer || 0) - rawDt;
+        if (v.tickTimer <= 0) {
+          v.tickTimer = 0.65;
+          if (Math.abs((state.hero.x || heroX) - v.x) <= (v.radius || 84) + 16) {
+            state.hero.hp = Math.max(1, state.hero.hp - v.dmg);
+            state.hero.hurtFlash = 0.12;
+            state.hero.slowTimer = Math.max(state.hero.slowTimer || 0, 1.5);
+            if (Math.random() < 0.22) {
+              state.hero.stunTimer = Math.max(state.hero.stunTimer || 0, 0.5);
+              addFloat(state.hero.x || heroX, canvasHeight * 0.42, '💫 STUN!', '#bef264', 12);
+            }
+            addFloat(state.hero.x || heroX, canvasHeight * 0.50, `🌿 Tanah Berduri -${v.dmg}`, '#34d399', 13);
+            addBurst(state.hero.x || heroX, canvasHeight * 0.82, '#10b981', 7);
+          }
+        }
+      } else if (v.type === 'ice_pool' && !v.visualOnly && v.dmg > 0 && state.gameStarted && state.isMarching && state.hero.hp > 0) {
+        v.tickTimer = (v.tickTimer || 0) - rawDt;
+        if (v.tickTimer <= 0) {
+          v.tickTimer = 0.62;
+          if (Math.abs((state.hero.x || heroX) - v.x) <= (v.radius || 96) + 18) {
+            state.hero.hp = Math.max(1, state.hero.hp - v.dmg);
+            state.hero.hurtFlash = 0.12;
+            state.hero.slowTimer = Math.max(state.hero.slowTimer || 0, 1.8);
+            if (Math.random() < 0.38) {
+              state.hero.stunTimer = Math.max(state.hero.stunTimer || 0, 0.78);
+              state.hero.freezeTimer = Math.max(state.hero.freezeTimer || 0, 1.0);
+              state.vfx.push({ type: 'ice_block', x: state.hero.x || heroX, y: canvasHeight * 0.84, life: 0.95, maxLife: 0.95, seed: Math.random() * 100 });
+              addFloat(state.hero.x || heroX, canvasHeight * 0.40, '💫 BEKU & STUN!', '#38bdf8', 13);
+            }
+            addFloat(state.hero.x || heroX, canvasHeight * 0.50, `❄️ Es Membeku -${v.dmg}`, '#7dd3fc', 13);
+            addBurst(state.hero.x || heroX, canvasHeight * 0.82, '#7dd3fc', 8);
+          }
+        }
+      }
+    });
     state.vfx = state.vfx.filter(v => v.life > 0);
 
     // Particles & floating texts
@@ -7271,6 +7704,292 @@
           ctx.stroke();
         }
         ctx.restore();
+      } else if (v.type === 'lightning_strike') {
+        const p = 1 - Math.max(0, v.life / v.maxLife);
+        const alpha = Math.max(0, 1 - Math.pow(p, 1.35));
+        const tx = v.x;
+        const ty = v.y;
+        const topY = -10;
+        const segs = 9;
+        const jitter = (k) => Math.sin(t * 70 + k * 4.3 + (v.seed || 0)) * (18 - k * 1.1);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = alpha;
+        // Main jagged sky bolt
+        const pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          pts.push([tx + (i === 0 || i === segs ? 0 : jitter(i)), topY + (ty - topY) * u]);
+        }
+        // Outer electric glow
+        ctx.strokeStyle = v.color || '#38bdf8';
+        ctx.lineWidth = 10 * (1 - p * 0.5);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.stroke();
+        // Hot white-yellow core
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3.2 * (1 - p * 0.4);
+        ctx.beginPath();
+        pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.stroke();
+        // Branch arcs splitting off mid-bolt
+        [2, 4, 6].forEach((bi, idx) => {
+          const bp = pts[bi];
+          if (!bp) return;
+          const dir = idx % 2 === 0 ? -1 : 1;
+          ctx.strokeStyle = idx % 2 === 0 ? '#7dd3fc' : '#fde047';
+          ctx.lineWidth = 2.2 * (1 - p * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(bp[0], bp[1]);
+          ctx.lineTo(bp[0] + dir * (18 + Math.abs(jitter(bi))), bp[1] + 22);
+          ctx.lineTo(bp[0] + dir * (32 + Math.abs(jitter(bi + 1)) * 0.7), bp[1] + 46);
+          ctx.stroke();
+        });
+        // Ground electric shock ring
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3.0 * (1 - p);
+        ctx.beginPath();
+        ctx.ellipse(tx, ty, 16 + p * 62, 6 + p * 18, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        const eg = ctx.createRadialGradient(tx, ty, 2, tx, ty, 44 * (1 - p * 0.3));
+        eg.addColorStop(0, 'rgba(255,255,255,0.85)');
+        eg.addColorStop(0.4, 'rgba(56,189,248,0.45)');
+        eg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = eg;
+        ctx.beginPath();
+        ctx.ellipse(tx, ty, 44, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (v.type === 'lava_pool') {
+        const lifeRatio = Math.max(0, v.life / v.maxLife);
+        const fadeIn = Math.min(1, (v.maxLife - v.life) / 0.28);
+        const fadeOut = Math.min(1, v.life / 0.65);
+        const alpha = Math.min(fadeIn, fadeOut);
+        const rx = (v.radius || 76) * (0.65 + 0.35 * fadeIn);
+        const ry = Math.max(11, rx * 0.22);
+        const pulse = 1 + Math.sin(t * 7.5 + (v.seed || 0)) * 0.05;
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        ctx.globalAlpha = alpha;
+        // Dark volcanic crust rim
+        ctx.fillStyle = 'rgba(28, 12, 8, 0.88)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, (rx + 8) * pulse, (ry + 4) * pulse, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Glowing molten orange-red lahar fill
+        const lg = ctx.createRadialGradient(0, -1, 4, 0, 0, rx * pulse);
+        lg.addColorStop(0, 'rgba(254, 240, 138, 0.96)');
+        lg.addColorStop(0.38, 'rgba(249, 115, 22, 0.92)');
+        lg.addColorStop(0.75, 'rgba(220, 38, 38, 0.85)');
+        lg.addColorStop(1, 'rgba(127, 29, 29, 0.15)');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * pulse, ry * pulse, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Jagged lava cracks pulsing outward
+        ctx.strokeStyle = 'rgba(254, 249, 195, 0.78)';
+        ctx.lineWidth = 2.0;
+        for (let ci = 0; ci < 5; ci++) {
+          const ang = (ci / 5) * Math.PI * 2 + (v.seed || 0) * 0.1;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * rx * 0.18, Math.sin(ang) * ry * 0.18);
+          ctx.lineTo(Math.cos(ang + 0.18) * rx * 0.56, Math.sin(ang + 0.18) * ry * 0.56);
+          ctx.lineTo(Math.cos(ang - 0.10) * rx * 0.86, Math.sin(ang - 0.10) * ry * 0.86);
+          ctx.stroke();
+        }
+        // Bubbling molten blisters rising slightly
+        for (let bi = 0; bi < 6; bi++) {
+          const bPhase = (t * 2.1 + bi * 1.17 + (v.seed || 0)) % 1;
+          const bx = Math.sin(bi * 2.4 + (v.seed || 0)) * rx * 0.62;
+          const by = -bPhase * 22 + Math.cos(bi * 3.1) * ry * 0.35;
+          const br = Math.max(1.2, (1 - bPhase) * 5.2);
+          ctx.fillStyle = bPhase < 0.5 ? '#fef08a' : '#f97316';
+          ctx.globalAlpha = alpha * (1 - bPhase) * 0.9;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = alpha * 0.65;
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * pulse, ry * pulse, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (v.type === 'thorn_ground') {
+        const age = v.maxLife - v.life;
+        const grow = Math.min(1, age / 0.24);
+        const fade = Math.min(1, v.life / 0.45);
+        const alpha = grow * fade;
+        const rx = (v.radius || 84) * (0.85 + 0.15 * grow);
+        const ry = rx * 0.20;
+        const pulse = 0.94 + Math.sin(t * 7.5 + (v.seed || 0)) * 0.06;
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        // Dark cracked earth & moss ground base
+        const gr = ctx.createRadialGradient(0, 0, 6, 0, 0, rx);
+        gr.addColorStop(0, `rgba(16, 185, 129, ${0.42 * alpha})`);
+        gr.addColorStop(0.55, `rgba(20, 83, 45, ${0.68 * alpha})`);
+        gr.addColorStop(1, 'rgba(6, 40, 22, 0)');
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * pulse, ry * pulse, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Glowing fissure outline
+        ctx.strokeStyle = `rgba(163, 230, 53, ${0.62 * alpha})`;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * 0.92 * pulse, ry * 0.92 * pulse, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        // Jagged stone/bone spikes erupting upward across the zone
+        const spikeCount = 9;
+        for (let si = 0; si < spikeCount; si++) {
+          const frac = (si / (spikeCount - 1)) * 2 - 1;
+          const sx = frac * rx * 0.82;
+          const jitter = Math.sin((v.seed || 1) + si * 2.7);
+          const sh = (24 + Math.abs(jitter) * 28 + (1 - Math.abs(frac)) * 18) * grow * (0.92 + 0.08 * Math.sin(t * 9 + si));
+          const sw = 7 + (1 - Math.abs(frac)) * 4;
+          const lean = frac * 0.22 + jitter * 0.14;
+          ctx.save();
+          ctx.translate(sx, 2 + Math.abs(frac) * 2);
+          ctx.rotate(lean);
+          ctx.globalAlpha = alpha;
+          // Dark ink outline + olive/bone gradient spike
+          const sg = ctx.createLinearGradient(0, -sh, 0, 4);
+          sg.addColorStop(0, '#ecfccb');
+          sg.addColorStop(0.35, '#84cc16');
+          sg.addColorStop(1, '#14532d');
+          ctx.fillStyle = sg;
+          ctx.strokeStyle = '#052e16';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-sw * 0.55, 2);
+          ctx.lineTo(-sw * 0.22, -sh * 0.55);
+          ctx.lineTo(0, -sh);
+          ctx.lineTo(sw * 0.3, -sh * 0.45);
+          ctx.lineTo(sw * 0.55, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      } else if (v.type === 'ice_pool') {
+        const age = v.maxLife - v.life;
+        const grow = Math.min(1, age / 0.22);
+        const fade = Math.min(1, v.life / 0.55);
+        const r = (v.radius || 96) * grow;
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        ctx.globalAlpha = fade;
+        const ig = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+        ig.addColorStop(0, 'rgba(224,242,254,0.62)');
+        ig.addColorStop(0.55, 'rgba(56,189,248,0.44)');
+        ig.addColorStop(1, 'rgba(14,165,233,0)');
+        ctx.fillStyle = ig;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, 19 * grow, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(186,230,253,0.92)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.88, 15 * grow, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let ci = -3; ci <= 3; ci++) {
+          const cx = ci * (r * 0.22);
+          const ch = (12 + Math.abs(Math.sin((v.seed || 1) + ci * 2.1)) * 16) * grow;
+          ctx.fillStyle = ci % 2 === 0 ? 'rgba(186,230,253,0.86)' : 'rgba(56,189,248,0.78)';
+          ctx.strokeStyle = '#0c4a6e';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx - 5, 2);
+          ctx.lineTo(cx, -ch);
+          ctx.lineTo(cx + 5, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (v.type === 'ice_block') {
+        const age = v.maxLife - v.life;
+        const grow = Math.min(1, age / 0.14);
+        const fade = Math.min(1, v.life / 0.35);
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        ctx.globalAlpha = 0.72 * grow * fade;
+        ctx.fillStyle = 'rgba(125,211,252,0.52)';
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-26 * grow, 2);
+        ctx.lineTo(-32 * grow, -46 * grow);
+        ctx.lineTo(-10 * grow, -78 * grow);
+        ctx.lineTo(14 * grow, -74 * grow);
+        ctx.lineTo(30 * grow, -40 * grow);
+        ctx.lineTo(26 * grow, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(240,249,255,0.68)';
+        ctx.beginPath();
+        ctx.moveTo(-18 * grow, -14 * grow);
+        ctx.lineTo(-10 * grow, -68 * grow);
+        ctx.lineTo(0, -64 * grow);
+        ctx.lineTo(-6 * grow, -12 * grow);
+        ctx.closePath();
+        ctx.fill();
+        const st = age * 6.5;
+        ctx.globalAlpha = grow * fade;
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText('✦', Math.cos(st) * 20, -86 * grow + Math.sin(st) * 4);
+        ctx.fillText('✦', Math.cos(st + Math.PI) * 20, -86 * grow + Math.sin(st + Math.PI) * 4);
+        ctx.restore();
+      } else if (v.type === 'thorn_root') {
+        const age = v.maxLife - v.life;
+        const grow = Math.min(1, age / 0.16);
+        const fade = Math.min(1, v.life / 0.30);
+        const alpha = grow * fade;
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        ctx.globalAlpha = alpha;
+        // Coiled thorny vine roots binding hero's ankles
+        for (let ri = 0; ri < 3; ri++) {
+          const dir = ri % 2 === 0 ? 1 : -1;
+          ctx.strokeStyle = ri === 0 ? '#052e16' : '#166534';
+          ctx.lineWidth = ri === 0 ? 6.5 : 4.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(dir * 26, 2);
+          ctx.quadraticCurveTo(dir * 6, -12 * grow - ri * 6, -dir * 20, -18 * grow - ri * 9);
+          ctx.stroke();
+          ctx.strokeStyle = '#84cc16';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(dir * 24, 0);
+          ctx.quadraticCurveTo(dir * 5, -12 * grow - ri * 6, -dir * 18, -18 * grow - ri * 9);
+          ctx.stroke();
+        }
+        // Small sharp thorns protruding from roots
+        for (let ti = -2; ti <= 2; ti++) {
+          const tx = ti * 9;
+          const ty = -8 * grow - Math.abs(ti) * 2;
+          ctx.fillStyle = '#bef264';
+          ctx.strokeStyle = '#052e16';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(tx - 3, ty + 4);
+          ctx.lineTo(tx, ty - 11 * grow);
+          ctx.lineTo(tx + 3, ty + 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
       } else if (v.type === 'impact_ring') {
         const p = 1 - Math.max(0, v.life / v.maxLife);
         ctx.save();
@@ -7652,6 +8371,141 @@
   });
 
   document.getElementById('victoryOverlay').addEventListener('click', () => document.getElementById('victoryOverlay').classList.remove('show'));
+
+  function launchBossTest(bossKey, lane, name, isMini = false) {
+    ensureAudio();
+    if (!state.isBossTestMode) {
+      state.savedBeforeTest = {
+        chapterIdx: state.chapterIdx,
+        stageNum: state.stageNum,
+        wave: state.wave,
+        miniBossDone: state.miniBossDone,
+        bossUnlocked: state.bossUnlocked,
+      };
+    }
+    state.isBossTestMode = true;
+    state.bossTestGodMode = document.getElementById('chkTestGodMode').checked;
+    state.gameStarted = true;
+    state.isMarching = true;
+    state.pendingPortalMode = null;
+    state.portal = null;
+    state.hero.hp = state.hero.maxHp;
+    state.hero.mp = state.hero.maxMp;
+    state.hero.bleedTimer = 0;
+    state.hero.stunTimer = 0;
+    state.bossActive = true;
+    const w = canvasWidth || 400;
+    const testLane = Math.max(1, Number(lane) || 10);
+    const baseHp = bossHpFor(testLane);
+    const glowMap = {
+      boss_goblin: 'rgba(132, 204, 22, 0.48)',
+      boss_spiky_lizard: 'rgba(16, 185, 129, 0.48)',
+      boss_electric_lizard: 'rgba(56, 189, 248, 0.56)',
+      boss_lava_lizard: 'rgba(249, 115, 22, 0.58)',
+      boss: 'rgba(245, 158, 11, 0.36)',
+      boss_oni: 'rgba(239, 68, 68, 0.42)',
+      boss_archfiend: 'rgba(168, 85, 247, 0.46)',
+      minotaur: 'rgba(249, 115, 22, 0.50)',
+      boss_lizard: 'rgba(56, 189, 248, 0.52)',
+      boss_frost: 'rgba(125, 211, 252, 0.50)',
+    };
+    const makeBoss = (key, label, hp, xOffset, extra = {}) => attachEnemySkills({
+      kind: 'boss',
+      name: label,
+      bossKey: key,
+      bossGlow: glowMap[key] || glowMap.boss,
+      x: w + xOffset,
+      hp,
+      maxHp: hp,
+      atk: Math.round(enemyAtkFor('boss', testLane, state.maxWaves) * (extra.atkMult || 1)),
+      def: Math.round(enemyDefFor('boss', testLane, state.maxWaves) * (extra.defMult || 1)),
+      crit: 22,
+      critDmg: 200,
+      dodge: extra.dodge ?? 5,
+      radius: extra.radius || (isMini ? 30 : 34),
+      speed: extra.speed || (isMini ? 42 : 38),
+      atkCd: extra.atkCd || 1.1,
+      skillCd: extra.skillCd || 3.2,
+      atkAnim: 0,
+      walkPhase: extra.walkPhase || 0,
+      displayHp: hp,
+      flash: 0,
+      phase: Math.random() * Math.PI * 2,
+      bossPhase: 1,
+      entranceTimer: 1.0,
+      phaseFlash: 0,
+      isMiniBoss: !!extra.isMiniBoss,
+      isTwinBoss: !!extra.isTwinBoss,
+    });
+    if (bossKey === 'twin_lane_50') {
+      state.bossStage = 'twin';
+      state.enemies = [
+        makeBoss('boss_electric_lizard', 'Kadal Listrik', Math.round(baseHp * 0.68), 38, { isTwinBoss: true, atkMult: 0.78, defMult: 0.85, dodge: 8, speed: 44, atkCd: 1.0, skillCd: 3.0 }),
+        makeBoss('boss_lava_lizard', 'Kadal Lava', Math.round(baseHp * 0.76), 148, { isTwinBoss: true, atkMult: 0.82, defMult: 0.95, dodge: 4, speed: 36, atkCd: 1.35, skillCd: 3.6, walkPhase: 0.7 }),
+      ];
+      document.getElementById('bossWarningName').textContent = 'UJI BOSS KEMBAR: Kadal Listrik & Kadal Lava';
+    } else {
+      state.bossStage = isMini ? 'mini' : 'main';
+      const hp = isMini ? Math.round(baseHp * 0.58) : baseHp;
+      state.enemies = [makeBoss(bossKey, name, hp, 40, { isMiniBoss: isMini })];
+      document.getElementById('bossWarningName').textContent = `UJI BOS: ${name}`;
+    }
+    document.getElementById('bossWarning').classList.add('show');
+    SFX.boss();
+    setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 1600);
+    document.getElementById('btnExitBossTest').style.display = 'inline-flex';
+    document.getElementById('bossTestModal').classList.remove('open');
+    const sp = document.getElementById('titleSplash');
+    if (sp) sp.classList.add('hidden');
+    toast(`🧪 Mode Uji: ${name} (HP/MP Hero penuh)`);
+    updateUI();
+  }
+
+  function exitBossTest() {
+    state.isBossTestMode = false;
+    state.bossActive = false;
+    state.bossStage = 'none';
+    state.pendingPortalMode = null;
+    state.portal = null;
+    if (state.savedBeforeTest) {
+      state.chapterIdx = state.savedBeforeTest.chapterIdx;
+      state.stageNum = state.savedBeforeTest.stageNum;
+      state.wave = state.savedBeforeTest.wave;
+      state.miniBossDone = false;
+      state.savedBeforeTest = null;
+    }
+    // Always return Boss button to locked initial state after testing
+    state.bossUnlocked = false;
+    document.getElementById('btnExitBossTest').style.display = 'none';
+    document.getElementById('bossTestModal').classList.remove('open');
+    spawnWave(false);
+    toast('🔒 Kembali ke awal terkunci! Progres Lane asli aman.');
+    updateUI();
+  }
+
+  document.getElementById('btnBossTest').addEventListener('click', () => {
+    ensureAudio();
+    document.getElementById('btnExitBossTest').style.display = state.isBossTestMode ? 'inline-flex' : 'none';
+    document.getElementById('bossTestModal').classList.add('open');
+  });
+  document.getElementById('btnCloseBossTest').addEventListener('click', () => {
+    document.getElementById('bossTestModal').classList.remove('open');
+  });
+  document.getElementById('btnExitBossTest').addEventListener('click', exitBossTest);
+  document.getElementById('chkTestGodMode').addEventListener('change', (ev) => {
+    state.bossTestGodMode = !!ev.target.checked;
+  });
+  document.querySelectorAll('#bossTestModal .bt-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      launchBossTest(
+        btn.getAttribute('data-test-boss'),
+        btn.getAttribute('data-test-lane'),
+        btn.getAttribute('data-test-name'),
+        btn.getAttribute('data-test-mini') === '1'
+      );
+    });
+  });
+
 
   function triggerHeroDeath(reason) {
     if (state.bossActive) {
