@@ -2772,6 +2772,57 @@
       playNoise(0.42, 1600, 140, 1.0, 0.48, 'lowpass');
       playTone(86, 26, 0.48, 'sine', 0.40, 0.05);
     },
+    fire: () => {
+      if (muted || !audioCtx) return;
+      // Api: semburan + crackle + dentuman rendah
+      playNoise(0.55, 900, 180, 0.9, 0.50, 'lowpass');
+      playNoise(0.35, 2600, 700, 1.4, 0.28, 'bandpass', masterSfx, 0.03);
+      [0.05,0.13,0.22,0.31].forEach(d=>playNoise(0.05, 3800, 1200, 2.5, 0.16, 'highpass', masterSfx, d));
+      playTone(140, 38, 0.45, 'sine', 0.38);
+    },
+    lightning: () => {
+      if (muted || !audioCtx) return;
+      // Petir: crack tajam + zap turun + guntur
+      playNoise(0.10, 8000, 2000, 1.2, 0.55, 'highpass');
+      playTone(3200, 420, 0.22, 'sawtooth', 0.22);
+      playTone(2400, 300, 0.18, 'square', 0.10, 0.04);
+      playNoise(0.45, 500, 70, 0.8, 0.42, 'lowpass', masterSfx, 0.06);
+      playTone(90, 30, 0.5, 'sine', 0.36, 0.06);
+    },
+    freeze: () => {
+      if (muted || !audioCtx) return;
+      // Beku: kristal es berdenting + desis dingin
+      [2093,2637,3136,4186].forEach((f,i)=>playTone(f, f*0.98, 0.35, 'sine', 0.14, i*0.06));
+      playNoise(0.5, 6000, 2400, 2.0, 0.20, 'highpass');
+      playTone(523, 262, 0.5, 'triangle', 0.12, 0.05);
+    },
+    whirlwind: () => {
+      if (muted || !audioCtx) return;
+      // Gangsing: angin muter naik-turun 2 putaran
+      playNoise(0.45, 500, 2800, 2.2, 0.42, 'bandpass');
+      playNoise(0.45, 2800, 600, 2.2, 0.42, 'bandpass', masterSfx, 0.42);
+      playTone(300, 900, 0.4, 'sawtooth', 0.10);
+      playTone(900, 280, 0.4, 'sawtooth', 0.10, 0.42);
+      [0.15,0.4,0.65].forEach(d=>playTone(180,45,0.14,'sine',0.26,d));
+    },
+    hit: () => {
+      if (muted || !audioCtx) return;
+      const v = 0.9 + Math.random()*0.2;
+      playNoise(0.09, 1400*v, 300*v, 1.3, 0.34, 'bandpass');
+      playTone(220*v, 60, 0.10, 'sine', 0.28);
+    },
+    levelUp: () => {
+      if (muted || !audioCtx) return;
+      [523,659,784,1046,1318].forEach((f,i)=>playTone(f, f*1.01, 0.35, 'triangle', 0.16, i*0.09));
+      playNoise(0.6, 1200, 4800, 2.0, 0.14, 'bandpass');
+      playTone(262, 262, 0.7, 'sine', 0.14, 0.36);
+    },
+    summon: () => {
+      if (muted || !audioCtx) return;
+      playTone(196, 392, 0.35, 'sawtooth', 0.16);
+      playTone(147, 294, 0.35, 'triangle', 0.14, 0.08);
+      playNoise(0.4, 300, 900, 1.5, 0.26, 'bandpass');
+    },
     enemyDie: () => {
       if (muted || !audioCtx) return;
       playNoise(0.18, 1050, 140, 1.3, 0.30, 'lowpass');
@@ -4325,7 +4376,7 @@
       state.levelUpTimer = 1.85;
       addFloat(state.hero.x, canvasHeight * 0.40, `LEVEL UP! Lv.${state.level}`, '#fde047', 19);
       addBurst(state.hero.x, canvasHeight * 0.6, '#4ade80', 16);
-      SFX.equip();
+      SFX.levelUp();
       renderSkills();
     }
   }
@@ -4406,6 +4457,7 @@
     addBurst(enemy.x, canvasHeight * 0.68 - 10, isCrit ? '#fde047' : color, isSkill ? 12 : 6);
     if (isCrit) SFX.crit();
     else if (!isSkill) SFX.slash();
+    else SFX.hit();
   }
 
   function castActiveSkill(skillId) {
@@ -4443,17 +4495,17 @@
         state.vfx.push({ type: 'burn_zone', x: targetX, y: groundY - 2, w: 120, life: 1.6, maxLife: 1.6, tick: 0.4, seed: Math.random() * 100 });
       }
     } else if (vt === 'fire_heavy_slash') {
-      SFX.cross(); SFX.eclipse();
+      SFX.fire(); SFX.slash();
       state.vfx.push({ type: 'fire_heavy_slash', x: targetX, y: groundY - 46, life: 0.66, maxLife: 0.66, color: '#f97316', seed: Math.random() * 100 });
       state.vfx.push({ type: 'burn_zone', x: targetX + 10, y: groundY - 2, w: 165, life: 2.2, maxLife: 2.2, tick: 0.35, seed: Math.random() * 100 });
     } else if (vt === 'fire_rising') {
-      SFX.tempest(); SFX.slash();
+      SFX.fire();
       alive.forEach((e) => {
         state.vfx.push({ type: 'fire_rising', x: e.x, y: groundY - 6, life: 0.60, maxLife: 0.60, color: '#fb923c', seed: Math.random() * 100 });
       });
       state.vfx.push({ type: 'burn_zone', x: targetX, y: groundY - 2, w: 135, life: 1.8, maxLife: 1.8, tick: 0.38, seed: Math.random() * 100 });
     } else if (vt === 'lightning') {
-      SFX.tempest();
+      SFX.lightning();
       alive.forEach((e) => {
         state.vfx.push({ type: 'lightning', x: e.x, y: groundY - 10, life: 0.48, maxLife: 0.48, color: sk.color });
       });
@@ -4476,7 +4528,7 @@
       SFX.cross(); SFX.eclipse();
       state.vfx.push({ type: 'beam_slash', x: state.hero.x + 12, y: groundY - 42, life: 0.55, maxLife: 0.55, color: sk.color });
     } else {
-      SFX.spin();
+      SFX.whirlwind(); if (sk.cls === 'Warrior') SFX.fire();
       state.vfx.push({ type: 'vortex', x: state.hero.x + 38, y: groundY - 42, life: 0.72, maxLife: 0.72, color: sk.cls === 'Warrior' ? '#f97316' : sk.color, isFire: sk.cls === 'Warrior', seed: Math.random() * 100 });
       if (sk.cls === 'Warrior') {
         state.vfx.push({ type: 'burn_zone', x: targetX, y: groundY - 2, w: 175, life: 2.0, maxLife: 2.0, tick: 0.36, seed: Math.random() * 100 });
@@ -6687,7 +6739,7 @@
             addFloat(heroX, canvasHeight * 0.35, '💫 STUN DURI!', '#a3e635', 14);
           }
           if (isEnemyCrit) state.shake = Math.max(state.shake, 4.5);
-          SFX.hurt();
+          SFX.orcWeapon(); SFX.hurt();
           addBurst(heroX + 6, canvasHeight * 0.67, fxColor || '#f87171', skMult > 1 ? 12 : 6);
           const dmgLabel = isEnemyCrit ? `CRIT -${dmg}!` : (skMult > 1 ? `-${dmg}!` : `-${dmg}`);
           const dmgColor = isEnemyCrit ? '#fb923c' : (skMult > 1 ? '#fb7185' : '#f87171');
@@ -6939,7 +6991,13 @@
                     for (let mh = 0; mh < hits; mh++) applyHeroHit(e, (sk.mult * (e.kind==='boss' && (e.bossPhase||1)===3 ? (state.stageNum<=10?1.08:1.18) : e.kind==='boss' && (e.bossPhase||1)===2 ? (state.stageNum<=10?1.04:1.08) : 1)) / hits, sk.color, { pctHp: ((sk.pctHp || 0) * (e.kind==='boss' && (e.bossPhase||1)===3 ? 1.2 : 1)) / hits, slam: sk.effect === 'slam', pierce: sk.effect === 'pierce', effect: sk.effect, bleed: sk.bleed, stun: sk.stun, freezeDur: sk.freezeDur, slowDur: sk.slowDur, mpDrain: sk.mpDrain, defShred: sk.defShred, bossHeal: sk.bossHeal });
                   }
                 }
-                SFX.boss();
+                // Suara skill boss sesuai elemennya (Tatang 28 Des)
+                if (sk.spinWhirl) SFX.whirlwind();
+                if (e.bossKey === 'boss_electric_lizard' || sk.effect === 'summon_lizards') SFX.lightning();
+                else if (e.bossKey === 'boss_frost' || sk.freezeDur) SFX.freeze();
+                else if (e.bossKey === 'boss_lava_lizard' || sk.effect === 'summon_bulls' || /lava|magma|inferno|molten|crimson/i.test(sk.name||'')) SFX.fire();
+                else if (!sk.spinWhirl) SFX.monsterSkill();
+                if (sk.effect === 'summon_bulls' || sk.effect === 'summon_lizards') SFX.summon();
               }
             } else {
               let ready = null;
