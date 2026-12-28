@@ -4002,7 +4002,7 @@
         maxUnlockedLane: state.maxUnlockedLane,
         training: state.training,
         honorIdx: state.honorIdx,
-        buildPath: state.buildPath||'seimbang', dailyChallenge: state.dailyChallenge||{date:'',done:false}, duel4: state.duel4||{tier:1,wins:0},
+        buildPath: state.buildPath||'seimbang', dailyChallenge: state.dailyChallenge||{date:'',done:false}, duel4: state.duel4||{tier:1,wins:0,races:['Dark','Human','Elf','Light']},
         honorClaimed: state.honorClaimed,
         potions: state.potions,
         shopDaily: state.shopDaily,
@@ -4062,7 +4062,7 @@
       if (typeof p.honorIdx === 'number') state.honorIdx = Math.max(0, Math.min(HONOR_TITLES.length-1, p.honorIdx));
       if (['seimbang','api','benteng','kilat'].includes(p.buildPath)) state.buildPath = p.buildPath;
       if (p.dailyChallenge && typeof p.dailyChallenge==='object') state.dailyChallenge = { date: p.dailyChallenge.date||'', done: !!p.dailyChallenge.done };
-      if (p.duel4 && typeof p.duel4==='object') state.duel4 = { tier: Math.max(1,p.duel4.tier|0||1), wins: Math.max(0,p.duel4.wins|0) };
+      if (p.duel4 && typeof p.duel4==='object') state.duel4 = { tier: Math.max(1,p.duel4.tier|0||1), wins: Math.max(0,p.duel4.wins|0), races: Array.isArray(p.duel4.races)?p.duel4.races.slice(0,4):['Dark','Human','Elf','Light'] };
       if (Array.isArray(p.honorClaimed)) state.honorClaimed = p.honorClaimed.filter(x => typeof x === 'string');
       if (typeof p.potions === 'number') state.potions = Math.max(0, p.potions);
       if (p.shopDaily && typeof p.shopDaily === 'object') state.shopDaily = { date: p.shopDaily.date || '', counts: p.shopDaily.counts || {} };
@@ -9915,23 +9915,33 @@
 
 
   // ===== IDLE 4VS4 DUEL ARENA (Castle) =====
+  const DUEL4_RACES = {
+    Light:{icon:'✨',color:'#fde68a',hp:1.05,atk:0.95,spd:0,passive:'Cahaya Suci: heal/perisai +25%, damage ke Dark +20%'},
+    Demon:{icon:'👹',color:'#ef4444',hp:1.10,atk:1.15,spd:0,passive:'Darah Iblis: ATK +15%, HP di bawah 50% damage +25%'},
+    Orc:{icon:'🪓',color:'#84cc16',hp:1.25,atk:1.05,spd:-1,passive:'Kulit Orc: HP +25%, terima damage -10%'},
+    Elf:{icon:'🧝',color:'#4ade80',hp:0.90,atk:1.10,spd:2,passive:'Mata Elf: SPD +2, crit 20% damage 1,6x'},
+    Human:{icon:'🧑',color:'#fbbf24',hp:1.05,atk:1.05,spd:1,passive:'Semangat Manusia: HP/ATK +5%, SPD +1'},
+    Dark:{icon:'🌑',color:'#a78bfa',hp:0.95,atk:1.12,spd:0,passive:'Bayangan: lifesteal 12%, damage ke Light +20%'},
+  };
   const DUEL4_HEROES = [
-    {icon:'⚔️',sprite:'hero',name:'Kagekiri',role:'DPS Api',color:'#f97316',hp:1.0,atk:1.0,spd:10,skill:'Tebasan Api',kind:'aoe'},
-    {icon:'🛡️',sprite:'knight',name:'Aiko',role:'Tank Sakura',color:'#ec4899',hp:1.9,atk:0.55,spd:6,skill:'Perisai Sakura',kind:'shield'},
-    {icon:'🔮',sprite:'myth_kitsune',name:'Renji',role:'Mage Petir',color:'#38bdf8',hp:0.8,atk:1.15,spd:8,skill:'Petir Berantai',kind:'chain'},
-    {icon:'🌸',sprite:'myth_phoenix',name:'Hana',role:'Healer',color:'#4ade80',hp:0.9,atk:0.5,spd:9,skill:'Penyembuhan Sakura',kind:'heal'},
+    {icon:'⚔️',sprite:'hero',race:'Dark',name:'Kagekiri',role:'DPS Api',color:'#f97316',hp:1.0,atk:1.0,spd:10,skill:'Tebasan Api',kind:'aoe'},
+    {icon:'🛡️',sprite:'knight',race:'Human',name:'Aiko',role:'Tank Sakura',color:'#ec4899',hp:1.9,atk:0.55,spd:6,skill:'Perisai Sakura',kind:'shield'},
+    {icon:'🔮',sprite:'myth_kitsune',race:'Elf',name:'Renji',role:'Mage Petir',color:'#38bdf8',hp:0.8,atk:1.15,spd:8,skill:'Petir Berantai',kind:'chain'},
+    {icon:'🌸',sprite:'myth_phoenix',race:'Light',name:'Hana',role:'Healer',color:'#4ade80',hp:0.9,atk:0.5,spd:9,skill:'Penyembuhan Sakura',kind:'heal'},
   ];
   const DUEL4_ENEMIES = [
-    {icon:'👹',sprite:'boss_oni',name:'Oni Merah',role:'Brute',color:'#ef4444',hp:2.0,atk:0.75,spd:5,skill:'Hantaman Oni',kind:'slam'},
-    {icon:'🦎',sprite:'boss_electric_lizard',name:'Kadal Listrik',role:'Petir',color:'#facc15',hp:1.0,atk:1.0,spd:11,skill:'Petir Berantai',kind:'chain'},
-    {icon:'🦖',sprite:'boss_lava_lizard',name:'Kadal Lava',role:'Magma',color:'#fb923c',hp:1.3,atk:1.05,spd:7,skill:'Semburan Magma',kind:'aoe'},
-    {icon:'💣',sprite:'boss_goblin',name:'Goblin Bomber',role:'Bom',color:'#a3e635',hp:0.75,atk:1.2,spd:9,skill:'Bom Koin',kind:'aoe'},
+    {icon:'👹',sprite:'boss_oni',race:'Demon',name:'Oni Merah',role:'Brute',color:'#ef4444',hp:2.0,atk:0.75,spd:5,skill:'Hantaman Oni',kind:'slam'},
+    {icon:'🦎',sprite:'boss_electric_lizard',race:'Dark',name:'Kadal Listrik',role:'Petir',color:'#facc15',hp:1.0,atk:1.0,spd:11,skill:'Petir Berantai',kind:'chain'},
+    {icon:'🦖',sprite:'boss_lava_lizard',race:'Demon',name:'Kadal Lava',role:'Magma',color:'#fb923c',hp:1.3,atk:1.05,spd:7,skill:'Semburan Magma',kind:'aoe'},
+    {icon:'💣',sprite:'boss_goblin',race:'Orc',name:'Goblin Bomber',role:'Bom',color:'#a3e635',hp:0.75,atk:1.2,spd:9,skill:'Bom Koin',kind:'aoe'},
   ];
   let duel4 = null, duel4Timer = null, duel4Speed = 1;
   function duel4Ensure(){
-    if (!state.duel4 || typeof state.duel4!=='object') state.duel4 = {tier:1,wins:0};
+    if (!state.duel4 || typeof state.duel4!=='object') state.duel4 = {tier:1,wins:0,races:['Dark','Human','Elf','Light']};
     state.duel4.tier = Math.max(1, state.duel4.tier|0 || 1);
     state.duel4.wins = Math.max(0, state.duel4.wins|0);
+    if (!Array.isArray(state.duel4.races)) state.duel4.races = ['Dark','Human','Elf','Light'];
+    state.duel4.races = DUEL4_HEROES.map((h,i)=> DUEL4_RACES[state.duel4.races[i]] ? state.duel4.races[i] : h.race);
     let m = document.getElementById('duel4Modal');
     if (m) return m;
     const st = document.createElement('style');
@@ -9945,13 +9955,30 @@
     .d4-team{display:flex;flex-direction:column;gap:8px}
     .d4-vs{font-weight:900;color:#f87171;font-size:18px}
     .d4-unit{background:rgba(15,23,42,.85);border:1.5px solid var(--c);border-radius:12px;padding:6px;text-align:center;transition:transform .18s,opacity .3s}
-    .d4-unit.acting{transform:scale(1.07);box-shadow:0 0 14px var(--c)}
+    .d4-unit.acting{transform:scale(1.07);box-shadow:0 0 14px var(--c);z-index:3;position:relative}
+    .d4-unit.lunge-r{animation:d4lungeR .72s ease-in-out}
+    .d4-unit.lunge-l{animation:d4lungeL .72s ease-in-out}
+    @keyframes d4lungeR{0%{transform:translateX(0) scale(1)}35%{transform:translateX(34px) scale(1.12) rotate(3deg)}55%{transform:translateX(40px) scale(1.08)}100%{transform:translateX(0) scale(1)}}
+    @keyframes d4lungeL{0%{transform:translateX(0) scale(1)}35%{transform:translateX(-34px) scale(1.12) rotate(-3deg)}55%{transform:translateX(-40px) scale(1.08)}100%{transform:translateX(0) scale(1)}}
+    .d4-unit.hit{animation:d4hit .72s ease-in-out}
+    @keyframes d4hit{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px);filter:brightness(2.2) sepia(1) hue-rotate(-45deg)}40%{transform:translateX(6px)}60%{transform:translateX(-4px);filter:brightness(1.7)}80%{transform:translateX(3px)}}
+    .d4-unit.healed{animation:d4heal .72s ease-in-out}
+    @keyframes d4heal{0%,100%{filter:none}50%{filter:brightness(1.8) drop-shadow(0 0 12px #4ade80);transform:scale(1.06)}}
+    .d4-fxnum{position:absolute;top:-4px;right:2px;font-size:15px;font-weight:900;color:#fca5a5;text-shadow:0 2px 4px #000;animation:d4float .95s ease-out forwards;pointer-events:none;z-index:5}
+    .d4-fxnum.heal{color:#86efac}
+    @keyframes d4float{from{opacity:0;transform:translateY(8px) scale(.8)}25%{opacity:1}to{opacity:0;transform:translateY(-26px) scale(1.15)}}
+    .d4-skillbanner{text-align:center;font-weight:900;color:#fde68a;min-height:20px;font-size:14px;text-shadow:0 2px 6px #000}
+    .d4-unit{position:relative}
     .d4-unit.dead{opacity:.28;filter:grayscale(1)}
     .d4-icon{font-size:34px;line-height:1.1;animation:d4bob 1.1s ease-in-out infinite alternate}
     .d4-img{height:68px;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));animation:d4bob 1.1s ease-in-out infinite alternate}
     @keyframes d4bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
     .d4-name{font-size:12px;font-weight:800}
     .d4-role{font-size:10px;color:#cbd5e1}
+    .d4-race{display:inline-block;margin:2px 0;padding:1px 7px;border-radius:99px;border:1px solid var(--rc);color:var(--rc);font-size:10px;font-weight:900;background:rgba(2,6,23,.65)}
+    .d4-races{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+    .d4-races label{font-size:11px;font-weight:800;color:#e2e8f0;display:flex;align-items:center;gap:5px}
+    .d4-races select{flex:1;min-width:0;background:#1e293b;color:#fff;border:1px solid #f5c962;border-radius:8px;padding:6px;font-weight:800}
     .d4-hpbar{height:8px;background:#334155;border-radius:99px;overflow:hidden;margin-top:4px}
     .d4-hpfill{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s}
     .d4-hpnum{font-size:10px;color:#e2e8f0}
@@ -9966,6 +9993,8 @@
     m.innerHTML = `<div class="d4-card">
       <div class="d4-title">⚔️ Idle Duel Arena 4 vs 4</div>
       <div class="d4-sub" id="duel4Sub"></div>
+      <div class="d4-races" id="duel4Races"></div>
+      <div class="d4-skillbanner" id="duel4Banner"></div>
       <div class="d4-arena"><div class="d4-team" id="duel4Heroes"></div><div class="d4-vs">VS</div><div class="d4-team" id="duel4Enemies"></div></div>
       <div class="d4-log" id="duel4Log"></div>
       <div class="d4-actions">
@@ -9974,11 +10003,18 @@
         <button class="d4-btn alt" id="duel4Close">Tutup</button>
       </div></div>`;
     document.body.appendChild(m);
+    document.getElementById('duel4Races').innerHTML = DUEL4_HEROES.map((h,i)=>
+      `<label>${h.name}<select data-duel4-race="${i}">${Object.keys(DUEL4_RACES).map(r=>`<option value="${r}">${DUEL4_RACES[r].icon} ${r}</option>`).join('')}</select></label>`).join('');
+    document.querySelectorAll('[data-duel4-race]').forEach(sel=>sel.addEventListener('change',()=>{
+      state.duel4.races[+sel.dataset.duel4Race] = sel.value;
+      if (typeof saveGame==='function') saveGame();
+      if (!duel4 || !duel4.running) duel4Build();
+    }));
     document.getElementById('duel4Close').addEventListener('click', closeDuel4);
     document.getElementById('duel4Start').addEventListener('click', startDuel4);
     document.getElementById('duel4SpeedBtn').addEventListener('click', e=>{
       duel4Speed = duel4Speed===1?2:1; e.target.textContent='⏩ x'+duel4Speed;
-      if (duel4 && duel4.running){ clearInterval(duel4Timer); duel4Timer=setInterval(duel4Tick, 750/duel4Speed); }
+      if (duel4 && duel4.running){ clearInterval(duel4Timer); duel4Timer=setInterval(duel4Tick, 1150/duel4Speed); }
     });
     return m;
   }
@@ -9988,19 +10024,26 @@
     const baseAtk = Math.max(20, cs.atk||100), baseHp = Math.max(500, cs.maxHp||1500);
     const tier = state.duel4.tier, lane = Math.max(1, state.maxUnlockedLane||state.stageNum||1);
     const eScale = (0.55 + tier*0.16) * (1 + Math.min(lane,300)*0.004);
-    const mk = (d,side,scale)=>({icon:d.icon,sprite:d.sprite,name:d.name,role:d.role,color:d.color,skill:d.skill,kind:d.kind,side,
-      maxHp:Math.round(baseHp*d.hp*(side==='hero'?0.85:scale)), hp:0,
-      atk:Math.round(baseAtk*d.atk*(side==='hero'?1.9:scale*2.2)), spd:d.spd, turn:0, shield:0});
-    const heroes = DUEL4_HEROES.map(d=>mk(d,'hero',1));
-    const enemies = DUEL4_ENEMIES.map(d=>mk(d,'enemy',eScale));
+    const mk = (d,side,scale,race)=>{
+      const R = DUEL4_RACES[race] || DUEL4_RACES.Human;
+      return {icon:d.icon,sprite:d.sprite,name:d.name,role:d.role,color:d.color,skill:d.skill,kind:d.kind,side,race,raceIcon:R.icon,raceColor:R.color,passive:R.passive,
+      maxHp:Math.round(baseHp*d.hp*R.hp*(side==='hero'?0.85:scale)), hp:0,
+      atk:Math.round(baseAtk*d.atk*R.atk*(side==='hero'?1.9:scale*2.2)), spd:Math.max(1,d.spd+R.spd), turn:0, shield:0};
+    };
+    const heroes = DUEL4_HEROES.map((d,i)=>mk(d,'hero',1,state.duel4.races[i]));
+    const enemies = DUEL4_ENEMIES.map(d=>mk(d,'enemy',eScale,d.race));
     [...heroes,...enemies].forEach(u=>u.hp=u.maxHp);
     duel4 = {heroes,enemies,running:false,round:0,queue:[],done:false};
-    duel4Render('Tim kamu: DPS, Tank, Mage, Healer — semua beda karakter & skill. Menang dapat Gold, Diamond, peluang Relic!');
+    duel4Render('Ras: ✨Light 👹Demon 🪓Orc 🧝Elf 🧑Human 🌑Dark — ganti ras hero di atas, tiap ras passive beda. Menang dapat Gold, Diamond, peluang Relic!');
   }
   function duel4UnitHtml(u,acting){
     const pct = Math.max(0, Math.min(100, u.hp/u.maxHp*100));
-    return `<div class="d4-unit ${u.hp<=0?'dead':''} ${acting?'acting':''}" style="--c:${u.color}">
+    const fx = duel4 && duel4.fx;
+    const isSrc = fx && fx.src===u, hitFx = fx && fx.hits.find(h=>h.t===u);
+    const cls = [u.hp<=0?'dead':'', acting?'acting':'', isSrc?(u.side==='hero'?'lunge-r':'lunge-l'):'', hitFx?(hitFx.heal?'healed':'hit'):''].join(' ');
+    return `<div class="d4-unit ${cls}" style="--c:${u.color}">${hitFx?`<span class="d4-fxnum ${hitFx.heal?'heal':''}">${hitFx.heal?'+':'-'}${fmt(hitFx.amt)}</span>`:''}
       ${(typeof SPRITE_URIS!=='undefined'&&SPRITE_URIS[u.sprite])?`<img class="d4-img" src="${SPRITE_URIS[u.sprite]}" alt="${u.name} anime">`:`<div class="d4-icon">${u.icon}</div>`}<div class="d4-name">${u.name}</div>
+      <div><span class="d4-race" style="--rc:${u.raceColor}">${u.raceIcon} ${u.race}</span></div>
       <div class="d4-role">${u.role} • ${u.skill}${u.shield>0?' • 🛡️'+fmt(u.shield):''}</div>
       <div class="d4-hpbar"><div class="d4-hpfill" style="width:${pct}%"></div></div>
       <div class="d4-hpnum">${fmt(Math.max(0,u.hp))} / ${fmt(u.maxHp)}</div></div>`;
@@ -10008,7 +10051,10 @@
   function duel4Render(logLine, acting){
     const sub=document.getElementById('duel4Sub'), log=document.getElementById('duel4Log');
     if (!sub||!duel4) return;
-    sub.textContent = `Tier ${state.duel4.tier} • Menang ${state.duel4.wins}x • Idle auto-battle, tanpa server`;
+    sub.textContent = `Tier ${state.duel4.tier} • Menang ${state.duel4.wins}x • Bertarung bergiliran, tanpa server`;
+    const banner=document.getElementById('duel4Banner');
+    if (banner) banner.textContent = (duel4.fx && duel4.fx.banner) ? duel4.fx.banner : '';
+    document.querySelectorAll('[data-duel4-race]').forEach(sel=>{ sel.value = state.duel4.races[+sel.dataset.duel4Race]; sel.disabled = !!(duel4 && duel4.running); });
     document.getElementById('duel4Heroes').innerHTML = duel4.heroes.map(u=>duel4UnitHtml(u,u===acting)).join('');
     document.getElementById('duel4Enemies').innerHTML = duel4.enemies.map(u=>duel4UnitHtml(u,u===acting)).join('');
     if (logLine){ log.innerHTML += logLine+'<br>'; log.scrollTop = log.scrollHeight; }
@@ -10023,12 +10069,19 @@
     const b=document.getElementById('duel4Start'); b.disabled=true; b.textContent='⚔️ BERTARUNG...';
     duel4Render('⚔️ Duel Tier '+state.duel4.tier+' dimulai!');
     if(duel4Timer) clearInterval(duel4Timer);
-    duel4Timer=setInterval(duel4Tick, 750/duel4Speed);
+    duel4Timer=setInterval(duel4Tick, 1150/duel4Speed);
   }
   function duel4Damage(src,tgt,mult){
-    let dmg = Math.round(src.atk*mult*(0.85+Math.random()*0.3));
+    let m = mult;
+    if (src.race==='Elf' && Math.random()<0.20) m *= 1.6;
+    if (src.race==='Demon' && src.hp < src.maxHp*0.5) m *= 1.25;
+    if ((src.race==='Light' && tgt.race==='Dark') || (src.race==='Dark' && tgt.race==='Light')) m *= 1.20;
+    if (tgt.race==='Orc') m *= 0.90;
+    let dmg = Math.round(src.atk*m*(0.85+Math.random()*0.3));
     if (tgt.shield>0){ const absorbed=Math.min(tgt.shield,dmg); tgt.shield-=absorbed; dmg-=absorbed; }
-    tgt.hp -= dmg; return dmg;
+    tgt.hp -= dmg;
+    if (src.race==='Dark' && dmg>0 && src.hp>0) src.hp = Math.min(src.maxHp, src.hp + Math.round(dmg*0.12));
+    return dmg;
   }
   function duel4Tick(){
     if (!duel4 || !duel4.running) return;
@@ -10043,26 +10096,29 @@
     const foes = (u.side==='hero'?duel4.enemies:duel4.heroes).filter(x=>x.hp>0);
     if (!foes.length || !allies.length){ duel4End(); return; }
     let msg='';
+    const fxHits=[]; const dmgFx=(t,mult)=>{ const d=duel4Damage(u,t,mult); fxHits.push({t,amt:d}); return d; };
+    duel4.fx={src:u,hits:fxHits,banner:''};
     if (u.turn%4===0){
+      duel4.fx.banner = `${u.icon} ${u.name} — ${u.skill}!`;
       if (u.kind==='heal'){
         const t=[...allies].sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];
-        const amt=Math.round(t.maxHp*0.28); t.hp=Math.min(t.maxHp,t.hp+amt);
-        msg=`${u.icon} ${u.name} ${u.skill} → ${t.name} +${fmt(amt)} HP`;
+        const amt=Math.round(t.maxHp*0.28*(u.race==='Light'?1.25:1)); t.hp=Math.min(t.maxHp,t.hp+amt);
+        fxHits.push({t,amt,heal:true}); msg=`${u.icon} ${u.name} ${u.skill} → ${t.name} +${fmt(amt)} HP`;
       } else if (u.kind==='shield'){
-        allies.forEach(a=>a.shield+=Math.round(a.maxHp*0.18));
+        allies.forEach(a=>{ const sh=Math.round(a.maxHp*0.18*(u.race==='Light'?1.25:1)); a.shield+=sh; fxHits.push({t:a,amt:sh,heal:true}); });
         msg=`${u.icon} ${u.name} ${u.skill} → perisai untuk semua tim!`;
       } else if (u.kind==='chain'){
-        const hits=foes.slice(0,3).map(t=>t.name+' -'+fmt(duel4Damage(u,t,1.15))).join(', ');
+        const hits=foes.slice(0,3).map(t=>t.name+' -'+fmt(dmgFx(t,1.15))).join(', ');
         msg=`${u.icon} ${u.name} ${u.skill} ⚡ ${hits}`;
       } else if (u.kind==='slam'){
-        const t=foes[0]; msg=`${u.icon} ${u.name} ${u.skill} → ${t.name} -${fmt(duel4Damage(u,t,2.1))}`;
+        const t=foes[0]; msg=`${u.icon} ${u.name} ${u.skill} → ${t.name} -${fmt(dmgFx(t,2.1))}`;
       } else {
-        const hits=foes.map(t=>t.name+' -'+fmt(duel4Damage(u,t,0.85))).join(', ');
+        const hits=foes.map(t=>t.name+' -'+fmt(dmgFx(t,0.85))).join(', ');
         msg=`${u.icon} ${u.name} ${u.skill} 🔥 ${hits}`;
       }
     } else {
       const t = foes[0];
-      msg=`${u.icon} ${u.name} menyerang ${t.name} -${fmt(duel4Damage(u,t,1))}${t.hp<=0?' 💀 tumbang!':''}`;
+      msg=`${u.icon} ${u.name} menyerang ${t.name} -${fmt(dmgFx(t,1))}${t.hp<=0?' 💀 tumbang!':''}`;
     }
     duel4Render(msg,u);
     if (!duel4.heroes.some(x=>x.hp>0) || !duel4.enemies.some(x=>x.hp>0)) duel4End();
