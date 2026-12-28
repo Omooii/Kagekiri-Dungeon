@@ -2171,10 +2171,10 @@
     .hub-aura-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.35)}
     .hub-aura-swatch{height:16px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
 /* ===== KAGEKIRI CHARACTER SELECT & DUEL MODE ===== */
-.ts-char-picker{width:min(92vw,370px);margin:8px auto 6px;background:rgba(15,23,42,.86);border:1.5px solid rgba(251,191,36,.48);border-radius:12px;padding:8px}
+.ts-char-picker{position:relative;z-index:95;pointer-events:auto;width:min(92vw,370px);margin:8px auto 6px;background:rgba(15,23,42,.86);border:1.5px solid rgba(251,191,36,.48);border-radius:12px;padding:8px}
 .ts-char-title{font-size:10px;font-weight:900;color:#fde68a;letter-spacing:.8px;text-align:center;margin-bottom:6px;text-transform:uppercase}
 .ts-char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.ts-char-btn{background:rgba(30,41,59,.88);border:1.5px solid rgba(148,163,184,.3);border-radius:9px;padding:6px 3px;color:#e2e8f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:800;transition:transform .12s,border-color .15s,box-shadow .15s}
+.ts-char-btn{position:relative;z-index:96;pointer-events:auto;touch-action:manipulation;background:rgba(30,41,59,.88);border:1.5px solid rgba(148,163,184,.3);border-radius:9px;padding:6px 3px;color:#e2e8f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:800;transition:transform .12s,border-color .15s,box-shadow .15s}
 .ts-char-btn.active{border-color:#fbbf24;background:linear-gradient(180deg,rgba(120,53,15,.65),rgba(30,41,59,.95));color:#fef08a;box-shadow:0 0 12px rgba(251,191,36,.4);transform:translateY(-1px)}
 .ts-char-btn .c-ico{font-size:18px;line-height:1}
 .cd-modal-card{width:min(96vw,430px);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f172a 0%,#1a132c 60%,#0b101d 100%);border:1.5px solid rgba(56,189,248,.55);border-radius:16px;padding:12px;color:#f8fafc;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.8);overflow:hidden}
@@ -12007,9 +12007,39 @@
   if (charModalEl) charModalEl.addEventListener('click', (e) => { if (e.target === charModalEl) closeCharDuelModal(); });
 
   // Apply selected character on load
-  applyPlayableChar(activeCharId, false);
+  window._kagekiriApplyChar = applyPlayableChar;
+  applyPlayableChar(window._kagekiriPendingChar || activeCharId, false);
   window._kagekiriOpenCharDuel = openCharDuelModal;
 
+</script>
+
+<script>
+// Independent start-screen character picker: must work even if another game module errors.
+(function(){
+  var KEY='kagekiri_selected_char_v1';
+  function sync(id){
+    document.querySelectorAll('.ts-char-btn').forEach(function(b){
+      var on=b.dataset.char===id;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  function pick(id){
+    if(!id) return;
+    try{localStorage.setItem(KEY,id);}catch(_){}
+    window._kagekiriPendingChar=id;
+    sync(id);
+    if(typeof window._kagekiriApplyChar==='function'){
+      try{window._kagekiriApplyChar(id,true);}catch(_){sync(id);}
+    }
+  }
+  document.querySelectorAll('.ts-char-btn').forEach(function(btn){
+    btn.style.pointerEvents='auto';
+    btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();pick(btn.dataset.char);},true);
+  });
+  try{var saved=localStorage.getItem(KEY); if(saved) sync(saved);}catch(_){}
+  window._kagekiriPickStartChar=pick;
+})();
 </script>
 </body>
 </html>
