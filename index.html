@@ -3701,6 +3701,7 @@
     shake: 0,
     bossBannerTimer: 0,
     honorIdx: 0,
+    prestige: 0, buildPath: 'seimbang', dailyChallenge: { date:'', done:false }, // PRESTIGE_V1
     honorClaimed: [],
     potions: 1,
     companion: { owned: false, active: false, claimedDays: [] },
@@ -3964,6 +3965,19 @@
     { const _fa = equippedFootAura(); if (_fa) { const _st = { atk, def, maxHp, crit, aspd }; _fa.apply(_st); atk=_st.atk; def=_st.def; maxHp=_st.maxHp; crit=_st.crit; aspd=_st.aspd; } }
     if (state.guild && state.guild.id) atk = Math.round(atk * (1 + (state.guild.level||1)/100)); // Buff Guild ATK +level%
     if (state.premium) { atk=Math.round(atk*1.2); def=Math.round(def*1.2); maxHp=Math.round(maxHp*1.2); crit+=5; aspd+=5; } // Paket Premium atribut +20%
+    { // PRESTIGE_V1: set bonus + build path + prestige permanen
+      const counts={}; SLOTS.forEach(sl=>{const g=state.gear[sl.key]; if(g&&g.rarity) counts[g.rarity]=(counts[g.rarity]||0)+1;});
+      const bestSet=Math.max(0,...Object.values(counts));
+      const setMult = bestSet>=8?1.35:bestSet>=6?1.20:bestSet>=4?1.10:1;
+      atk=Math.round(atk*setMult); def=Math.round(def*setMult); maxHp=Math.round(maxHp*setMult);
+      if(bestSet>=6) crit+=5; if(bestSet>=8){crit+=5; aspd+=5;}
+      state._setBest=bestSet;
+      if(state.buildPath==='api'){atk=Math.round(atk*1.15); crit+=5;}
+      else if(state.buildPath==='benteng'){def=Math.round(def*1.20); maxHp=Math.round(maxHp*1.20); block+=5;}
+      else if(state.buildPath==='kilat'){aspd+=10; crit+=8; dodge+=5;}
+      const pr=state.prestige||0;
+      if(pr>0){const pm=1+pr*0.25; atk=Math.round(atk*pm); def=Math.round(def*pm); maxHp=Math.round(maxHp*pm); crit+=pr*2;}
+    }
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -3990,6 +4004,7 @@
         maxUnlockedLane: state.maxUnlockedLane,
         training: state.training,
         honorIdx: state.honorIdx,
+        prestige: state.prestige||0, buildPath: state.buildPath||'seimbang', dailyChallenge: state.dailyChallenge||{date:'',done:false},
         honorClaimed: state.honorClaimed,
         potions: state.potions,
         shopDaily: state.shopDaily,
@@ -4047,6 +4062,9 @@
       }
       if (p.training) state.training = { ...state.training, ...p.training };
       if (typeof p.honorIdx === 'number') state.honorIdx = Math.max(0, Math.min(HONOR_TITLES.length-1, p.honorIdx));
+      if (typeof p.prestige === 'number') state.prestige = Math.max(0, Math.floor(p.prestige));
+      if (['seimbang','api','benteng','kilat'].includes(p.buildPath)) state.buildPath = p.buildPath;
+      if (p.dailyChallenge && typeof p.dailyChallenge==='object') state.dailyChallenge = { date: p.dailyChallenge.date||'', done: !!p.dailyChallenge.done };
       if (Array.isArray(p.honorClaimed)) state.honorClaimed = p.honorClaimed.filter(x => typeof x === 'string');
       if (typeof p.potions === 'number') state.potions = Math.max(0, p.potions);
       if (p.shopDaily && typeof p.shopDaily === 'object') state.shopDaily = { date: p.shopDaily.date || '', counts: p.shopDaily.counts || {} };
@@ -4123,13 +4141,14 @@
     // Tatang 26 Des 23:09: wave1 diperingan (Prajurit lane1=500),
     // wave2=1000, wave3/4 naik berurutan. Berlaku semua jenis Orc.
     const waveFactor = [0.5, 1, 1.08, 1.12][Math.min(4, Math.max(1, wave)) - 1];
-    return Math.round(knightHp * rel * waveFactor);
+    return Math.round(knightHp * rel * waveFactor * (1 + (state.prestige||0) * 0.5)); // PRESTIGE_V1 musuh lebih ganas
   }
   function bossHpFor(lane) {
     // Berurutan (Tatang 26 Des v3): lane1=10000, +10000/lane ->
     // lane10=100000 persis, sesudahnya tumbuh 5,2%/lane.
-    if (lane <= 10) return 10000 * lane;
-    return Math.round(100000 * Math.pow(1.052, lane - 10));
+    const pm = 1 + (state.prestige||0) * 0.5;
+    if (lane <= 10) return Math.round(10000 * lane * pm);
+    return Math.round(100000 * Math.pow(1.052, lane - 10) * pm);
   }
   function miniBossForLane(lane) {
     // Selang-seling Mini Boss sebelum Bos Besar di SEMUA lane
@@ -4158,7 +4177,9 @@
     // Attack monster meningkat berurutan tiap lane: +5,2%/lane.
     // Tatang 28 Des: serangan Orc prajurit 2x lipat, boss damage 5x lipat.
     const dmgMult = kind === 'boss' ? 5 : 2;
-    return Math.round(base * dmgMult * Math.pow(1.052, lane - 1) * (1 + (wave - 1) * 0.05));
+    // Tatang 28 Des Lane 161: serangan prajurit +5%, boss +10% mulai Lane 161.
+    const lane161Mult = lane >= 161 ? (kind === 'boss' ? 1.10 : 1.05) : 1;
+    return Math.round(base * dmgMult * lane161Mult * Math.pow(1.052, lane - 1) * (1 + (wave - 1) * 0.05) * (1 + (state.prestige||0) * 0.4));
   }
   function enemyDefFor(kind, lane, wave) {
     const base = { goblin: 6, slime: 5, orc_archer: 8, goblin_shield: 11, knight: 14, orc_brute: 12, boss: 22 }[kind] ?? 8;
@@ -4409,23 +4430,35 @@
     const crit = Math.min(35, 8 + (Math.max(1, state.wave) - 1) * 2 + state.chapterIdx * 2);
     const critDmg = 155 + (Math.max(1, state.wave) - 1) * 10 + state.chapterIdx * 8;
     const dodge = (kind === 'goblin' || kind === 'orc_archer') ? 5 : kind === 'orc_brute' ? 2 : 3;
+    // PRESTIGE_V1 musuh baru per chapter: elite khas chapter (sprite lama, mekanik/angka baru)
+    const CH_ELITE = [
+      {name:'Obsidian Golem Orc', hp:1.7, atk:1.25, glow:'rgba(245,158,11,0.55)'},
+      {name:'Oni Merah Crimson', hp:1.55, atk:1.4, glow:'rgba(239,68,68,0.55)'},
+      {name:'Abyss Wraith Orc', hp:1.45, atk:1.35, glow:'rgba(168,85,247,0.55)'},
+      {name:'Magma Brute', hp:1.8, atk:1.45, glow:'rgba(249,115,22,0.6)'},
+      {name:'Storm Revenant', hp:1.5, atk:1.5, glow:'rgba(56,189,248,0.6)'},
+      {name:'Frost Revenant', hp:1.65, atk:1.45, glow:'rgba(125,211,252,0.6)'},
+    ];
+    const elite = (state.chapterIdx>0 || state.stageNum>=25) && Math.random()<0.30 ? CH_ELITE[state.chapterIdx] : null;
+    const eHp = elite ? Math.round(maxHp*elite.hp) : maxHp;
     return attachEnemySkills({
+      name: elite ? elite.name : undefined, isChapterElite: !!elite, bossGlow: elite ? elite.glow : undefined,
       kind,
       x: Math.max(w + 22 + i * 56, (state.enemies.filter(en => en.hp > 0).reduce((mx, en) => Math.max(mx, en.x), w - 40)) + 56),
-      hp: maxHp,
-      maxHp,
-      atk: enemyAtkFor(kind, state.stageNum, state.wave),
+      hp: eHp,
+      maxHp: eHp,
+      atk: Math.round(enemyAtkFor(kind, state.stageNum, state.wave) * (elite?elite.atk:1)),
       def: enemyDefFor(kind, state.stageNum, state.wave),
       crit,
       critDmg,
       dodge,
-      radius: kind === 'orc_brute' ? 28 : kind === 'knight' ? 22 : 19,
+      radius: (kind === 'orc_brute' ? 28 : kind === 'knight' ? 22 : 19) + (elite?4:0),
       speed: kind === 'orc_brute' ? 50 : kind === 'orc_archer' ? 58 : kind === 'knight' ? 60 : kind === 'goblin_shield' ? 60 : kind === 'slime' ? 58 : 66,
       atkCd: 0.65 + (i % 3) * 0.25,
       skillCd: 3.4 + (i % 4) * 1.0,
       atkAnim: 0,
       walkPhase: Math.random() * 4,
-      displayHp: maxHp,
+      displayHp: eHp,
       flash: 0,
       phase: Math.random() * Math.PI * 2,
     });
@@ -4669,6 +4702,7 @@
 
   function grantRewards(goldAmt, expAmt, gemAmt = 0) {
     if (state.premium) { goldAmt*=2; expAmt*=2; } // Paket Premium Double XP & Gold
+    if (state.prestige) { const pb=1+state.prestige*0.10; goldAmt=Math.round(goldAmt*pb); expAmt=Math.round(expAmt*pb); }
     state.gold += goldAmt;
     state.gems += gemAmt;
     state.exp += expAmt;
@@ -5496,7 +5530,28 @@
 
   function renderChapters() {
     const el = document.getElementById('chapterList');
-    el.innerHTML = CHAPTERS.map((ch, i) => {
+    const _today = new Date().toISOString().slice(0,10);
+    const _dailyDone = state.dailyChallenge && state.dailyChallenge.date===_today && state.dailyChallenge.done;
+    const _setBest = state._setBest||0;
+    const _paths = [['seimbang','⚖️ Seimbang','tanpa bonus'],['api','🔥 Jalur Api','ATK +15% CRIT +5%'],['benteng','🛡️ Jalur Benteng','DEF/HP +20% BLOCK +5%'],['kilat','⚡ Jalur Kilat','ASPD +10% CRIT +8% DODGE +5%']];
+    const _panel = `
+      <div class="chapter-card current"><div>
+        <div class="chapter-title">♻️ Prestige / Rebirth <span style="color:#f5b942">Lv.${state.prestige||0}</span></div>
+        <div class="chapter-meta">Syarat Lane 200+. Reset Level/Lane/Gear ke awal, simpan Diamond/Relic/Pet/Guild/Premium. Bonus permanen per Prestige: ATK/DEF/HP +25%, CRIT +2%, Gold/EXP +10%. Musuh +50% HP +40% ATK per Prestige — jauh lebih ganas.</div>
+      </div><button class="btn-sm gold" id="btnPrestige">${(state.maxUnlockedLane>=200)?'REBIRTH':'🔒 Lane 200'}</button></div>
+      <div class="chapter-card"><div>
+        <div class="chapter-title">🏆 Tantangan Harian — Boss Relic</div>
+        <div class="chapter-meta">${_dailyDone?'Selesai hari ini. Kembali besok.':'Boss syarat hari ini (HP 1,5x boss lane tertinggimu). Menang: +1 Relic acak +50💎.'}</div>
+      </div><button class="btn-sm gold" id="btnDaily" ${_dailyDone?'disabled':''}>${_dailyDone?'✅ Selesai':'⚔️ Lawan'}</button></div>
+      <div class="chapter-card"><div>
+        <div class="chapter-title">🧩 Set Bonus Equipment — terbaik ${_setBest}/8</div>
+        <div class="chapter-meta">4 gear rarity sama: ATK/DEF/HP +10% • 6 sama: +20% CRIT +5% • 8 sama: +35% CRIT +10% ASPD +5%. Musuh elite baru tiap chapter muncul 30% (Oni Merah, Abyss Wraith, Magma Brute, Storm/Frost Revenant).</div>
+      </div></div>
+      <div class="chapter-card"><div>
+        <div class="chapter-title">🎯 Pilihan Build Skill</div>
+        <div class="chapter-meta">${_paths.map(x=>`<button class="btn-sm ${state.buildPath===x[0]?'gold':''}" data-path="${x[0]}" style="margin:2px">${x[1]}<br><small>${x[2]}</small></button>`).join('')}</div>
+      </div></div>`;
+    el.innerHTML = _panel + CHAPTERS.map((ch, i) => {
       const unlocked = state.maxUnlockedLane >= ch.laneStart;
       const isCur = i === state.chapterIdx;
       const lockLabel = `🔒 Lane ${ch.laneStart}`;
@@ -5536,6 +5591,41 @@
     });
   }
 
+  // PRESTIGE_V1 wiring (dipanggil ulang tiap renderChapters via delegasi sekali)
+  document.addEventListener('click', (ev) => {
+    const bp = ev.target.closest && ev.target.closest('[data-path]');
+    if (bp) { state.buildPath = bp.dataset.path; saveGame(); renderChapters(); updateUI(); toast('🎯 Build: ' + bp.textContent.trim().split('\n')[0]); return; }
+    if (ev.target.id === 'btnPrestige') {
+      if ((state.maxUnlockedLane||1) < 200) { toast('🔒 Prestige terbuka di Lane 200.'); return; }
+      if (!confirm('REBIRTH? Level, Lane, dan Gear reset ke awal. Diamond, Relic, Pet, Guild, Premium tersimpan. Bonus permanen +25% stat, musuh jauh lebih ganas.')) return;
+      state.prestige = (state.prestige||0) + 1;
+      state.level = 1; state.exp = 0; state.expNext = 120; state.honorIdx = 0; state.honorClaimed = [];
+      state.chapterIdx = 0; state.stageNum = 1; state.maxUnlockedLane = 1; state.wave = 1;
+      state.miniBossDone = false; state.bossStage = 'none'; state.bossActive = false; state.portal = null; state.pendingPortalMode = null;
+      state.gear = {}; SLOTS.forEach(sl => { state.gear[sl.key] = makeGear(sl, 1, RARITIES[0]); });
+      state.gems += 200;
+      const st = calcStats(); state.hero.maxHp = st.maxHp; state.hero.hp = st.maxHp; state.hero.mp = state.hero.maxMp;
+      saveGame(); spawnWave(false); renderChapters(); updateUI();
+      toast('♻️ PRESTIGE ' + state.prestige + '! +200💎 Bonus permanen aktif, musuh lebih ganas!');
+      return;
+    }
+    if (ev.target.id === 'btnDaily') {
+      const today = new Date().toISOString().slice(0,10);
+      if (state.dailyChallenge && state.dailyChallenge.date===today && state.dailyChallenge.done) { toast('✅ Tantangan hari ini sudah selesai.'); return; }
+      const ch = CHAPTERS[state.chapterIdx];
+      const hp = Math.round(bossHpFor(Math.max(state.stageNum, state.maxUnlockedLane||1)) * 1.5);
+      state.bossActive = true; state.bossStage = 'daily'; state.isDefeated = false;
+      state.enemies = [attachEnemySkills({ kind:'boss', name:'Tantangan Harian: ' + ch.bossName, bossKey: ch.bossKey, bossGlow:'rgba(250,204,21,0.6)',
+        x:(canvasWidth||400)+40, hp, maxHp:hp, atk: Math.round(enemyAtkFor('boss', state.stageNum, state.maxWaves)*1.2),
+        def: enemyDefFor('boss', state.stageNum, state.maxWaves), crit:25, critDmg:210, dodge:5, radius:36, speed:38,
+        atkCd:1.1, skillCd:3.2, atkAnim:0, walkPhase:0, displayHp:hp, flash:0, phase:0, bossPhase:1, entranceTimer:1.6, phaseFlash:0 })];
+      document.getElementById('bossWarningName').textContent = '🏆 TANTANGAN HARIAN: ' + ch.bossName;
+      document.getElementById('bossWarning').classList.add('show');
+      setTimeout(()=>document.getElementById('bossWarning').classList.remove('show'), 1900);
+      toast('🏆 Menang dapat +1 Relic +50💎!');
+      updateUI();
+    }
+  });
   function renderTraining() {
     const defs = [
       { key: 'atk', title: 'ATK Training', desc: '+6 ATK per level', baseCost: 80 },
@@ -7538,7 +7628,23 @@
       if (stillAlive.length === 0) {
         if (state.bossActive && !state.pendingPortalMode) {
           const ch = CHAPTERS[state.chapterIdx];
-          if (state.bossStage === 'myth' && state.mythBossId) {
+          if (state.bossStage === 'daily') {
+            // PRESTIGE_V1 Tantangan Harian: hadiah Relic acak + diamond
+            const rk = ['kitsune','phoenix','dragon'][Math.floor(Math.random()*3)];
+            state.mythRelics = state.mythRelics || { kitsune:0, phoenix:0, dragon:0 };
+            state.mythRelics[rk] = (state.mythRelics[rk]||0) + 1;
+            state.gems += 50;
+            state.dailyChallenge = { date: new Date().toISOString().slice(0,10), done: true };
+            state.bossActive = false; state.bossStage = 'none';
+            document.getElementById('vrGold').textContent = '+50💎';
+            document.getElementById('vrGems').textContent = '+1 ' + skillRelicLabel(rk);
+            document.getElementById('victoryOverlay').classList.add('show');
+            SFX.victory();
+            toast('🏆 Tantangan Harian selesai! +1 ' + skillRelicLabel(rk) + ' +50💎');
+            saveGame(); renderChapters();
+            clearTimeout(state._vicTimer);
+            state._vicTimer = setTimeout(() => { document.getElementById('victoryOverlay').classList.remove('show'); spawnWave(false); }, 1900);
+          } else if (state.bossStage === 'myth' && state.mythBossId) {
             const mb = MYTH_BOSSES.find(x => x.id === state.mythBossId) || MYTH_BOSSES[0];
             state.mythRelics = state.mythRelics || { kitsune: 0, phoenix: 0, dragon: 0 };
             state.mythClears = state.mythClears || { kitsune: 0, phoenix: 0, dragon: 0 };
