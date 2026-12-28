@@ -3399,7 +3399,6 @@
 
   // ===== FULL SKILL & EQUIP UPDATE (ZIP Tatang 29 Des) =====
   const FULL_EQUIP_SETS = {"celestial": {"weapon": {"id": "celestial_weapon", "name": "Celestial Crimson Fang", "stats": {"atkPct": 45, "critDmgPct": 28}, "passive": "Astral Slash: 25% chance deals +120% radiant bonus DMG"}, "helm": {"id": "celestial_helm", "name": "Celestial Seraph Helm", "stats": {"hpPct": 22, "defPct": 16, "critDmgPct": 18}, "passive": "Starlight Focus: +10% Crit DMG above 70% HP"}, "armor": {"id": "celestial_armor", "name": "Celestial Aegis Plate", "stats": {"defPct": 30, "hpPct": 28}, "passive": "Radiant Regen: Restore 2.5% HP every 3s"}, "gauntlets": {"id": "celestial_gaunt", "name": "Celestial Star Grips", "stats": {"atkSpdPct": 18, "critRatePct": 14}, "passive": "Astral Tempo: Every 5th hit guarantees Crit"}, "boots": {"id": "celestial_boots", "name": "Celestial Wing Greaves", "stats": {"moveSpdPct": 20, "dodgePct": 12}, "passive": "Sky Step: Brief speed boost after Dodge"}, "ring": {"id": "celestial_ring", "name": "Celestial Nova Ring", "stats": {"allStatsPct": 10}, "passive": "Nova Surge: +8% ATK/HP/DEF in Boss rooms"}, "charm": {"id": "celestial_charm", "name": "Celestial Astral Seal", "stats": {"cdrPct": 15, "mpRegenPct": 20}, "passive": "Star Conduit: Active skills cost 15% less MP"}, "cloak": {"id": "celestial_cloak", "name": "Celestial Starlight Cloak", "stats": {"elemResPct": 22, "hpPct": 14}, "passive": "Dawn Shield: Gain 15% Max HP shield at wave start"}, "aura": {"id": "celestial_aura", "name": "Celestial Halo Circle", "stats": {"atkPct": 12, "critRatePct": 8}, "passive": "Visual golden-cyan rune halo under hero feet"}}, "voidborn": {"weapon": {"id": "voidborn_weapon", "name": "Voidborn Crimson Fang", "stats": {"atkPct": 58, "armorPenPct": 20}, "passive": "Void Bleed: Hits apply stacking Abyss Bleed (3x)"}, "helm": {"id": "voidborn_helm", "name": "Voidborn Horned Helm", "stats": {"hpPct": 26, "defPct": 18, "skillDmgPct": 22}, "passive": "Rift Gaze: +15% Skill DMG vs enemies below 50% HP"}, "armor": {"id": "voidborn_armor", "name": "Voidborn Eclipse Plate", "stats": {"defPct": 34, "hpPct": 32}, "passive": "Abyss Thorns: Reflect 18% incoming DMG as Void"}, "gauntlets": {"id": "voidborn_gaunt", "name": "Voidborn Rift Claws", "stats": {"atkSpdPct": 20, "armorPenPct": 24}, "passive": "Rift Rend: Shred enemy DEF by 15% for 4s"}, "boots": {"id": "voidborn_boots", "name": "Voidborn Shade Striders", "stats": {"moveSpdPct": 22, "cdrPct": 10}, "passive": "Void Step: Dodge reduces all skill CD by 0.5s"}, "ring": {"id": "voidborn_ring", "name": "Voidborn Singularity Ring", "stats": {"atkPct": 16, "lifestealPct": 8}, "passive": "Event Horizon: Heal 8% of skill DMG dealt"}, "charm": {"id": "voidborn_charm", "name": "Voidborn Abyss Talisman", "stats": {"bossDmgPct": 28, "skillDmgPct": 15}, "passive": "Void Judgment: Bonus +25% DMG to Mini Boss & Boss"}, "cloak": {"id": "voidborn_cloak", "name": "Voidborn Nebula Shroud", "stats": {"elemResPct": 25, "critDmgPct": 20}, "passive": "Abyss Execute: Instant finish non-boss under 12% HP"}, "aura": {"id": "voidborn_aura", "name": "Voidborn Eclipse Rift", "stats": {"atkPct": 16, "skillDmgPct": 10}, "passive": "Visual violet-magenta eclipse rift aura under hero feet"}}};
-  const FULL_SKILL_DATA = {"categories": [{"id": "basic", "label": "BASIC", "slots": [{"id": "basic_katana", "name": "Kage Slash", "unlockLv": 1, "equipped": false, "desc": "Fast single-target katana strike"}, {"id": "basic_flame", "name": "Ember Cut", "unlockLv": 5, "equipped": false, "desc": "Katana slash with small fire burn"}, {"id": "basic_dual", "name": "Gale Twin Slash", "unlockLv": 10, "equipped": true, "desc": "Double sweeping wind-steel strike"}]}, {"id": "core", "label": "CORE", "slots": [{"id": "core_impact_wave", "name": "Impact Wave", "unlockLv": 5, "equipped": false, "desc": "2320% ATK • 1x hit • CD 3s • MP 14"}, {"id": "core_triple_slash", "name": "Triple Slash", "unlockLv": 10, "equipped": true, "desc": "2300% ATK • 3x hit • CD 3.4s • MP 16"}, {"id": "core_spin_slash", "name": "Spin Slash", "unlockLv": 18, "equipped": false, "desc": "Wide 360° whirlwind katana cleave"}]}, {"id": "control", "label": "CONTROL", "slots": [{"id": "ctrl_shadow_grip", "name": "Shadow Grip", "unlockLv": 12, "equipped": false, "desc": "Pull nearby enemies and slow 35%"}, {"id": "ctrl_void_bind", "name": "Void Bind", "unlockLv": 16, "equipped": true, "desc": "Root enemies inside a violet rift 2s"}, {"id": "ctrl_frost_seal", "name": "Frost Seal", "unlockLv": 20, "equipped": false, "desc": "Freeze enemies briefly and lower DEF"}]}, {"id": "awakening", "label": "AWAKENING", "slots": [{"id": "awk_crimson_aura", "name": "Crimson Awakening", "unlockLv": 15, "equipped": true, "desc": "+25% ATK & Crit Rate for 8s"}, {"id": "awk_celestial_grace", "name": "Celestial Grace", "unlockLv": 23, "equipped": false, "desc": "Radiant shield + CDR surge for 8s"}, {"id": "awk_void_ascend", "name": "Void Ascendancy", "unlockLv": 28, "equipped": false, "desc": "Void aura converting DMG to Lifesteal"}]}, {"id": "ultimate", "label": "ULTIMATE", "slots": [{"id": "ult_blazing_heavy", "name": "Blazing Heavy Slash", "unlockLv": 25, "equipped": false, "desc": "2875% ATK • Eclipse AoE finisher"}, {"id": "ult_shadow_tempest", "name": "Shadow Tempest", "unlockLv": 30, "equipped": false, "desc": "Multi-hit anime dash storm"}, {"id": "ult_abyssal_eclipse", "name": "Abyssal Eclipse", "unlockLv": 35, "equipped": false, "desc": "Full-screen void eclipse nuke"}]}], "passives": [{"id": "passive_astral_edge", "name": "Astral Edge", "unlockLv": 20, "unlocked": true, "effect": "+12% ATK & +2% Crit per consecutive hit (max 5 stacks)"}, {"id": "passive_void_fang", "name": "Void Fang", "unlockLv": 30, "unlocked": true, "effect": "+8% Lifesteal and +15% DMG vs bleeding targets"}, {"id": "passive_kagekiri_mastery", "name": "Kagekiri Mastery", "unlockLv": 45, "unlocked": false, "effect": "-18% Skill Cooldown & +20% Ultimate DMG"}], "runeRelicBonus": {"atkPct": 12.5, "hpPct": 8.0, "defPct": 6.5}};
   function fullEquipFor(g){ return g && FULL_EQUIP_SETS[g.rarity] ? (FULL_EQUIP_SETS[g.rarity][g.slot] || null) : null; }
   function applyFullEquipData(g){ const d=fullEquipFor(g); if(d){ g.setId=d.id; g.name=(g.rarity==='celestial'?'🌟 ':'🌌 ')+d.name; g.setStats={...d.stats}; g.setPassive=d.passive; } return g; }
   function fullEquipTotals(){ const t={}; SLOTS.forEach(sl=>{ const g=state.gear[sl.key]; const d=g&&(g.setStats||(fullEquipFor(g)||{}).stats); if(d) Object.entries(d).forEach(([k,v])=>t[k]=(t[k]||0)+v); }); return t; }
@@ -3888,9 +3887,9 @@
 
   const SKILLS = [
     // WARRIOR (Base: Lv.5 – Lv.35)
-    { id: 'impact_wave', short: 'Wave', key: '1', name: 'Impact Wave', cls: 'Core', slot: 'Core', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 14, mult: 16, hits: 1, color: '#f97316', desc: 'Bulan sabit api tipis Warrior yang membelah musuh dan membakar area di tanah.' },
-    { id: 'triple_slash', short: 'Triple', key: '2', name: 'Triple Slash', cls: 'Core', slot: 'Core', icon: '⚔️', vfx: 'cross', unlockLv: 10, cd: 3.4, mp: 16, mult: 20, hits: 3, color: '#fbbf24', desc: 'Kombo 3 tebasan cepat khas Warrior beruntun.' },
-    { id: 'heavy_slash', short: 'Heavy', key: '3', name: 'Blazing Heavy Slash', cls: 'Ultimate', slot: 'Ultimate', icon: '🔥', vfx: 'fire_heavy_slash', unlockLv: 25, cd: 4.0, mp: 18, mult: 25, hits: 1, color: '#f97316', desc: 'Tebasan pedang berat berefek api hidup yang membakar musuh dan tanah.' },
+    { id: 'impact_wave', short: 'Wave', key: '1', name: 'Impact Wave', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 14, mult: 16, hits: 1, color: '#f97316', desc: 'Bulan sabit api tipis Warrior yang membelah musuh dan membakar area di tanah.' },
+    { id: 'triple_slash', short: 'Triple', key: '2', name: 'Triple Slash', cls: 'Warrior', slot: 'Warrior', icon: '⚔️', vfx: 'cross', unlockLv: 10, cd: 3.4, mp: 16, mult: 20, hits: 3, color: '#fbbf24', desc: 'Kombo 3 tebasan cepat khas Warrior beruntun.' },
+    { id: 'heavy_slash', short: 'Heavy', key: '3', name: 'Blazing Heavy Slash', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'fire_heavy_slash', unlockLv: 25, cd: 4.0, mp: 18, mult: 25, hits: 1, color: '#f97316', desc: 'Tebasan pedang berat berefek api hidup yang membakar musuh dan tanah.' },
     { id: 'rising_slash', short: 'Rising', key: '4', name: 'Rising Slash', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'fire_rising', unlockLv: 28, cd: 4.2, mp: 20, mult: 28, hits: 2, color: '#fb923c', desc: 'Tebasan api ke atas yang menyemburkan pilar lidah api hidup.' },
     { id: 'cyclone_slash', short: 'Cyclone', key: '1', name: 'Cyclone Slash', cls: 'Warrior', slot: 'Warrior', icon: '🌀', vfx: 'vortex', unlockLv: 35, cd: 4.8, mp: 22, mult: 34, hits: 4, color: '#fb923c', desc: 'Pusaran angin pedang Warrior yang menyedot seluruh gelombang.' },
 
@@ -3906,25 +3905,12 @@
     { id: 'moon_blade_dance', short: 'Dance', key: '4', name: 'Moon Blade Dance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '✨', vfx: 'vortex', unlockLv: 85, cd: 6.2, mp: 36, mult: 90, hits: 6, color: '#818cf8', desc: 'Tarian pedang cahaya bulan 6 hit super cepat.' },
     { id: 'flash_stance', short: 'Eclipse', key: '1', name: 'Flash Stance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '💫', vfx: 'eclipse', unlockLv: 100, cd: 7.2, mp: 42, mult: 115, hits: 5, color: '#c084fc', desc: 'Ultimate legendaris Lunar Knight yang menghancurkan seluruh ruang.' },
 
-    // FULL SKILL UPDATE (ZIP Tatang): kategori Basic/Core/Control/Awakening/Ultimate
-    { id: 'kage_slash', short: 'Kage', key: '1', name: 'Kage Slash', cls: 'Basic', slot: 'Basic', icon: '🗡️', vfx: 'cross', unlockLv: 1, cd: 2.6, mp: 8, mult: 10, hits: 1, color: '#38bdf8', desc: 'Fast single-target katana strike.' },
-    { id: 'ember_cut', short: 'Ember', key: '2', name: 'Ember Cut', cls: 'Basic', slot: 'Basic', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 10, mult: 13, hits: 1, color: '#f97316', desc: 'Katana slash with small fire burn.' },
-    { id: 'gale_twin_slash', short: 'Gale', key: '3', name: 'Gale Twin Slash', cls: 'Basic', slot: 'Basic', icon: '⚔️', vfx: 'cross', unlockLv: 10, cd: 3.2, mp: 12, mult: 18, hits: 2, color: '#4ade80', desc: 'Double sweeping wind-steel strike.' },
-    { id: 'spin_slash', short: 'Spin', key: '4', name: 'Spin Slash', cls: 'Core', slot: 'Core', icon: '🌀', vfx: 'vortex', unlockLv: 18, cd: 4.2, mp: 18, mult: 26, hits: 4, color: '#fbbf24', desc: 'Wide 360° whirlwind katana cleave.' },
-    { id: 'shadow_grip', short: 'Grip', key: '1', name: 'Shadow Grip', cls: 'Control', slot: 'Control', icon: '🌑', vfx: 'vortex', unlockLv: 12, cd: 4.6, mp: 18, mult: 20, hits: 2, color: '#a855f7', desc: 'Pull nearby enemies and slow 35%.', slowPct: 35 },
-    { id: 'void_bind', short: 'Bind', key: '2', name: 'Void Bind', cls: 'Control', slot: 'Control', icon: '🕳️', vfx: 'eclipse', unlockLv: 16, cd: 5.2, mp: 20, mult: 24, hits: 2, color: '#c084fc', desc: 'Root enemies inside a violet rift 2s.', rootSec: 2 },
-    { id: 'frost_seal', short: 'Frost', key: '3', name: 'Frost Seal', cls: 'Control', slot: 'Control', icon: '❄️', vfx: 'lightning', unlockLv: 20, cd: 5.4, mp: 20, mult: 26, hits: 2, color: '#7dd3fc', desc: 'Freeze enemies briefly and lower DEF.', freezeSec: 1.2 },
-    { id: 'crimson_awakening', short: 'Crimson', key: '4', name: 'Crimson Awakening', cls: 'Awakening', slot: 'Awakening', icon: '🔥', vfx: 'eclipse', unlockLv: 15, cd: 8.0, mp: 24, mult: 30, hits: 3, color: '#ef4444', desc: '+25% ATK & Crit Rate for 8s.', buffAtkPct: 25, buffSec: 8 },
-    { id: 'celestial_grace', short: 'Grace', key: '1', name: 'Celestial Grace', cls: 'Awakening', slot: 'Awakening', icon: '🌟', vfx: 'eclipse', unlockLv: 23, cd: 8.5, mp: 24, mult: 34, hits: 3, color: '#67e8f9', desc: 'Radiant shield + CDR surge for 8s.', healPct: 0.12 },
-    { id: 'void_ascendancy', short: 'Ascend', key: '2', name: 'Void Ascendancy', cls: 'Awakening', slot: 'Awakening', icon: '🌌', vfx: 'eclipse', unlockLv: 28, cd: 9.0, mp: 26, mult: 40, hits: 4, color: '#a78bfa', desc: 'Void aura converting DMG to Lifesteal.', healPct: 0.08 },
-    { id: 'shadow_tempest', short: 'Tempest', key: '3', name: 'Shadow Tempest', cls: 'Ultimate', slot: 'Ultimate', icon: '🌪️', vfx: 'vortex', unlockLv: 30, cd: 7.0, mp: 34, mult: 55, hits: 6, color: '#818cf8', desc: 'Multi-hit anime dash storm.' },
-    { id: 'abyssal_eclipse', short: 'Abyss', key: '4', name: 'Abyssal Eclipse', cls: 'Ultimate', slot: 'Ultimate', icon: '🌑', vfx: 'eclipse', unlockLv: 35, cd: 8.0, mp: 40, mult: 72, hits: 5, color: '#c084fc', desc: 'Full-screen void eclipse nuke.' },
   ];
 
   const PASSIVE_SKILLS = [
-    { id: 'passive_astral_edge', name: 'Astral Edge', ico: '🌟', unlockLv: 20, desc: '+12% ATK & +2% Crit per consecutive hit (max 5 stacks)', atk: 12.5, hp: 0, def: 0, crit: 2 },
-    { id: 'passive_void_fang', name: 'Void Fang', ico: '🌌', unlockLv: 30, desc: '+8% Lifesteal and +15% DMG vs bleeding targets', atk: 0, hp: 8, def: 0, lifesteal: 8 },
-    { id: 'passive_kagekiri_mastery', name: 'Kagekiri Mastery', ico: '🗡️', unlockLv: 45, desc: '-18% Skill Cooldown & +20% Ultimate DMG', atk: 0, hp: 0, def: 6.5, cdr: 18, ultDmg: 20 },
+    { id: 'rune_api', name: 'Rune Api', ico: '🔥', unlockLv: 20, desc: 'ATK +6%', atk: 6, hp: 0, def: 0 },
+    { id: 'rune_jiwa', name: 'Rune Jiwa', ico: '💚', unlockLv: 30, desc: 'HP +8%', atk: 0, hp: 8, def: 0 },
+    { id: 'rune_baja', name: 'Rune Baja', ico: '🛡️', unlockLv: 45, desc: 'DEF +8%', atk: 0, hp: 0, def: 8 },
   ];
   function passiveBonus() { const b = { atk: 0, hp: 0, def: 0, crit: 0, lifesteal: 0, cdr: 0, ultDmg: 0 }; PASSIVE_SKILLS.forEach(p => { if ((state.passiveEquipped || []).includes(p.id) && state.level >= p.unlockLv) { b.atk += p.atk||0; b.hp += p.hp||0; b.def += p.def||0; b.crit += p.crit||0; b.lifesteal += p.lifesteal||0; b.cdr += p.cdr||0; b.ultDmg += p.ultDmg||0; } }); return b; }
   const SKILL_ICON_URIS = {
@@ -4110,7 +4096,7 @@
     dropQueue: [],
     training: { atk: 0, hp: 0, def: 0, luck: 0 },
     gulungan: 12, blessingUpgrade: null, // Blessing cooldown + scroll (29 Des)
-    passiveEquipped: ['passive_astral_edge', 'passive_void_fang', 'passive_kagekiri_mastery'],
+    passiveEquipped: ['rune_api', 'rune_jiwa', 'rune_baja'],
     autoBattle: { advance: true, hematMp: false, autoPotion: true },
     wardrobe: {}, wardrobeUnlocked: {}, profileAvatar: 'hero', // 'hero' | 'pet:fox|tiger|wolf'
     battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, // Battle Stone: maju lane -1, check-in harian +20
@@ -4578,7 +4564,7 @@
       if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
       if (typeof p.gulungan === 'number') state.gulungan = Math.max(0, p.gulungan|0);
       if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0 };
-      if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.map(x => ({rune_api:'passive_astral_edge',rune_jiwa:'passive_void_fang',rune_baja:'passive_kagekiri_mastery'}[x] || x)).filter(x => ['passive_astral_edge','passive_void_fang','passive_kagekiri_mastery'].includes(x));
+      if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.map(x => ({passive_astral_edge:'rune_api',passive_void_fang:'rune_jiwa',passive_kagekiri_mastery:'rune_baja'}[x] || x)).filter(x => ['rune_api','rune_jiwa','rune_baja'].includes(x));
       if (p.wardrobe && typeof p.wardrobe === 'object') state.wardrobe = p.wardrobe;
       if (p.wardrobeUnlocked && typeof p.wardrobeUnlocked === 'object') state.wardrobeUnlocked = p.wardrobeUnlocked;
       if (p.autoBattle && typeof p.autoBattle === 'object') state.autoBattle = { advance: p.autoBattle.advance !== false, hematMp: !!p.autoBattle.hematMp, autoPotion: !!p.autoBattle.autoPotion };
@@ -5870,12 +5856,11 @@
   });
 
   const SKILL_DRAFT = [
-    { cat: 'BASIC', ico: '⚔️', ids: ['kage_slash', 'ember_cut', 'gale_twin_slash'] },
-    { cat: 'CORE', ico: '🌀', ids: ['impact_wave', 'triple_slash', 'spin_slash'] },
-    { cat: 'CONTROL', ico: '🎯', ids: ['shadow_grip', 'void_bind', 'frost_seal'] },
-    { cat: 'AWAKENING', ico: '🔥', ids: ['crimson_awakening', 'celestial_grace', 'void_ascendancy'] },
-    { cat: 'ULTIMATE', ico: '👑', ids: ['heavy_slash', 'shadow_tempest', 'abyssal_eclipse'] },
-    { cat: 'LANJUTAN', ico: '🌙', ids: ['rising_slash', 'cyclone_slash', 'line_drive', 'coup_de_grace', 'finish_attack', 'infinity_edge', 'moonlight_splitter', 'half_moon_slash', 'moon_blade_dance', 'flash_stance'] },
+    { cat: 'BASIC', ico: '⚔️', ids: ['impact_wave', 'triple_slash', 'heavy_slash'] },
+    { cat: 'CORE', ico: '🌀', ids: ['rising_slash', 'cyclone_slash', 'line_drive'] },
+    { cat: 'CONTROL', ico: '🎯', ids: ['coup_de_grace', 'finish_attack', 'infinity_edge'] },
+    { cat: 'AWAKENING', ico: '🔥', ids: ['moonlight_splitter', 'half_moon_slash', 'moon_blade_dance'] },
+    { cat: 'ULTIMATE', ico: '👑', ids: ['flash_stance'] },
   ];
   function renderSkills() {
     sanitizeEquippedBar();
@@ -5895,7 +5880,7 @@
     const relicBarHtml = `<div class="relic-bar" style="margin:6px 0 0">${MYTH_BOSSES.map(mb => `
       <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})"><img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
       <div class="rp-txt">${mb.relicName.replace('Relic ', '')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div></div>`).join('')}</div>`;
-    list.innerHTML = `<div class="draft-wrap skills-fs-overlay">
+    list.innerHTML = `<div class="draft-wrap">
       <div class="draft-head" style="background-image:linear-gradient(180deg,transparent 30%,rgba(13,17,38,.92)),url('${SKILLS_BG_URI}')"><div class="draft-title">Skills <span style="font-size:13px;color:#7dd3fc">ⓘ</span></div>
       <div class="draft-power">⚔️ ${fmt(st.power)} <span class="up">▲ Bar ${state.equippedBar.length}/4</span></div>
       <button type="button" class="btn-sm gold" id="btnAutoBattleMenu" style="margin-top:6px">🤖 Auto Battle</button></div>
