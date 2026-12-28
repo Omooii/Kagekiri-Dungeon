@@ -4060,7 +4060,7 @@
       if (typeof p.autoSkill === 'boolean') state.autoSkill = p.autoSkill;
       if (p.gameSpeed === 1 || p.gameSpeed === 2) state.gameSpeed = p.gameSpeed;
       if (typeof p.autoSellWeak === 'boolean') state.autoSellWeak = p.autoSellWeak;
-      if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const ownedFox = !!p.companion.owned || !!p.companion.active || cd.includes(1); state.companion = { owned: ownedFox, active: ownedFox && !!p.companion.active, claimedDays: cd }; }
+      if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const pets = {}; ['fox','tiger','wolf'].forEach(id => { const src = (p.companion.pets && typeof p.companion.pets[id] === 'object') ? p.companion.pets[id] : {}; const sk = (src.skills && typeof src.skills === 'object') ? src.skills : {}; pets[id] = { owned: !!src.owned, level: Math.max(1, Math.min(30, Math.floor(src.level) || 1)), skills: { a1: Math.max(1, Math.min(10, Math.floor(sk.a1) || 1)), a2: Math.max(1, Math.min(10, Math.floor(sk.a2) || 1)), p1: Math.max(1, Math.min(10, Math.floor(sk.p1) || 1)), p2: Math.max(1, Math.min(10, Math.floor(sk.p2) || 1)) } }; }); if (!!p.companion.owned || !!p.companion.active || cd.includes(1)) pets.fox.owned = true; let activeId = (typeof p.companion.activeId === 'string' && pets[p.companion.activeId] && pets[p.companion.activeId].owned) ? p.companion.activeId : null; if (!activeId && p.companion.active && pets.fox.owned) activeId = 'fox'; state.companion = { owned: Object.values(pets).some(x => x.owned), active: !!activeId, activeId, claimedDays: cd, pets }; }
       if (typeof p.cosmeticAura === 'string') state.cosmeticAura = p.cosmeticAura;
       if (p.footAuras && typeof p.footAuras === 'object') { const ow={}; ['api','cahaya','petir'].forEach(k=>{ if(p.footAuras.owned && p.footAuras.owned[k]) ow[k]=true; }); state.footAuras = { owned:ow, equipped:(p.footAuras.equipped && ow[p.footAuras.equipped]) ? p.footAuras.equipped : null }; }
       if (p.guild && typeof p.guild === 'object') state.guild = p.guild;
@@ -5093,7 +5093,7 @@
 
 
   // ===== TEMPA & ENCHANT GEAR SYSTEM (Weapon & Semua Accessories/Armor) =====
-  const MAX_ENHANCE = 15;
+  const MAX_ENHANCE = 30; // +1..+15 Gold, +16..+30 Diamond
   const ENCHANT_GEM_COST = 12;
   const ENCHANT_TIERS = [
     { key: 'common', label: 'Biasa', color: '#cbd5e1', weight: 48, mult: 1.0 },
@@ -5130,14 +5130,19 @@
     if (enh < 5) return 100;
     if (enh < 8) return 85;
     if (enh < 11) return 70;
-    return 55;
+    if (enh < 15) return 55;
+    if (enh < 20) return 45;
+    if (enh < 25) return 35;
+    return 25;
   }
 
   function enhanceCostFor(g) {
     const rIdx = Math.max(0, RARITIES.findIndex(r => r.key === g.rarity));
     const enh = g.enh || 0;
-    return Math.round((80 + enh * 95) * (1 + rIdx * 0.45));
+    if (enh >= 15) return Math.round((20 + (enh - 15) * 8) * (1 + rIdx * 0.25)); // Diamond +16..+30
+    return Math.round((80 + enh * 95) * (1 + rIdx * 0.45)); // Gold +1..+15
   }
+  function enhanceUsesDiamond(g) { return (g.enh || 0) >= 15; }
 
   function rollEnchantTier() {
     const total = ENCHANT_TIERS.reduce((s, t) => s + t.weight, 0);
@@ -5194,14 +5199,14 @@
       rateEl.textContent = 'MAKS';
       rateEl.style.color = '#fde047';
       btnEnh.disabled = true;
-      btnEnh.textContent = '🔨 Sudah Maksimal (+15)';
+      btnEnh.textContent = '🔨 Sudah Maksimal (+30)';
     } else {
       const rate = enhanceRateFor(enh);
       const cost = enhanceCostFor(g);
       rateEl.textContent = `Sukses ${rate}%`;
       rateEl.style.color = rate >= 85 ? '#4ade80' : rate >= 70 ? '#fde047' : '#fb923c';
       btnEnh.disabled = false;
-      btnEnh.textContent = `🔨 Tempa ke +${enh + 1} (🪙 ${cost.toLocaleString()})`;
+      btnEnh.textContent = `🔨 Tempa ke +${enh + 1} (${enh >= 15 ? '💎' : '🪙'} ${cost.toLocaleString()}${enh >= 15 ? ' Diamond' : ' Gold'})`;
     }
 
     const tierEl = document.getElementById('ecEnchTier');
@@ -5229,16 +5234,17 @@
     if (!g) return;
     const enh = g.enh || 0;
     if (enh >= MAX_ENHANCE) {
-      toast('Item sudah mencapai batas tempa maksimal (+15)!');
+      toast('Item sudah mencapai batas tempa maksimal (+30)!');
       return;
     }
     const cost = enhanceCostFor(g);
-    if (state.gold < cost) {
-      toast(`Gold kurang! Butuh ${cost.toLocaleString()} Gold.`);
+    const useDiamond = enhanceUsesDiamond(g);
+    if (useDiamond ? state.gems < cost : state.gold < cost) {
+      toast(useDiamond ? `Diamond kurang! Butuh ${cost.toLocaleString()} 💎 untuk tempa +16..+30.` : `Gold kurang! Butuh ${cost.toLocaleString()} Gold.`);
       flashEnchantCard(false);
       return;
     }
-    state.gold -= cost;
+    if (useDiamond) state.gems -= cost; else state.gold -= cost;
     const rate = enhanceRateFor(enh);
     if (Math.random() * 100 <= rate) {
       const oldP = calcStats().power;
