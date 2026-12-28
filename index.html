@@ -771,7 +771,7 @@
   }
   .title-splash.hidden { display: none; }
   .ts-copyright { position:absolute; left:0; right:0; bottom:14px; text-align:center; font-size:12px; font-weight:800; letter-spacing:.4px; color:#fde68a; text-shadow:0 2px 6px #000; }
-  .ts-avatar {
+  .ts-avatar { position:relative; display:flex; align-items:center; justify-content:center;
     width: 96px;
     height: 96px;
     border-radius: 20px;
@@ -2254,7 +2254,7 @@
 
   <div class="title-splash" id="titleSplash">
     <div class="ts-avatar">
-      <img src="assets/img-81c442ef9b1f.jpg" alt="Kagekiri" />
+      <span style="font-size:64px;line-height:1">⚔️</span><img src="assets/img-81c442ef9b1f.jpg" alt="Kagekiri" onerror="this.remove()" style="position:absolute;inset:0" />
     </div>
     <div class="ts-title">KAGEKIRI<br />DUNGEON</div>
     <div class="ts-sub">2D Anime Idle RPG • 6 Arena • 300 Lane • 8 Rarity Tier</div>
@@ -2279,6 +2279,7 @@
       </button>
     </div>
     <button class="ts-btn" id="btnEnterGame" disabled>⏳ TUNGGU LOADING 100%</button>
+    <button class="ts-btn" id="btnRetryLoad" type="button" style="display:none;background:#334155">🔄 COBA LAGI / RETRY</button>
     <div class="ts-copyright">Copyright By @AbiTatang</div>
   </div>
 
@@ -8665,7 +8666,64 @@
     });
   }
   // ===== INIT =====
-  window.addEventListener('load', () => {
+  let _initDone=false; function initGameOnce(){ if(_initDone) return; _initDone=true; try{
+    // LOADING GATE v2 (28 Des 11:06 stuck 0% fix): per-asset timeout,
+    // no-progress retry, hard cap. Never stuck at 0%.
+    try { ensureUid(); applyLang(); } catch(e) {}
+    const lpFill = document.getElementById('tsLoadingFill');
+    const lpTxt = document.getElementById('tsLoadingTxt');
+    const btnEnt = document.getElementById('btnEnterGame');
+    const btnRetry = document.getElementById('btnRetryLoad');
+    const serverBox = document.getElementById('tsServerBox');
+    if (btnRetry) btnRetry.addEventListener('click', () => location.reload());
+    let loadUris = [];
+    try { loadUris = [...new Set([
+      ...Object.values(SPRITE_URIS), ...BG_URIS,
+      ...(typeof TIER_HERO_URIS !== 'undefined' ? TIER_HERO_URIS : []),
+      HERO_RIG_BODY.src, HERO_RIG_ARM.src,
+      ...Array.from(document.images).map(i => i.getAttribute('src'))
+    ].filter(u => u && !u.includes('${')))]; } catch(e) { loadUris = []; }
+    const total = loadUris.length;
+    let loadDone = 0, loadSkipped = 0, lastProgress = Date.now(), gateDone = false;
+    function renderLoad() {
+      const done = Math.min(total, loadDone);
+      const pct = total ? Math.floor((done / total) * 100) : 100;
+      if (lpFill) lpFill.style.width = pct + '%';
+      if (lpTxt) lpTxt.textContent = pct >= 100
+        ? `${T('loadingDone')} 100% (${done}/${total})` + (loadSkipped ? ` • ${loadSkipped} dilewati (jaringan lambat)` : '')
+        : `${T('loading')}... ${pct}% (${done}/${total})`;
+      return pct;
+    }
+    function finishLoad() {
+      if (gateDone) return; gateDone = true;
+      loadDone = total; renderLoad();
+      if (lpFill) lpFill.style.width = '100%';
+      if (serverBox) serverBox.classList.add('show');
+      if (btnEnt) { btnEnt.disabled = false; btnEnt.textContent = T('enter'); }
+      if (btnRetry) btnRetry.style.display = 'none';
+    }
+    renderLoad();
+    if (!total) finishLoad();
+    loadUris.forEach(u => {
+      let settled = false;
+      const settle = (skipped) => { if (settled) return; settled = true;
+        if (skipped) loadSkipped += 1;
+        loadDone += 1; lastProgress = Date.now(); renderLoad();
+        if (loadDone >= total) finishLoad(); };
+      const im = new Image();
+      const to = setTimeout(() => settle(true), 6000);
+      im.onload = () => { clearTimeout(to); settle(false); };
+      im.onerror = () => { clearTimeout(to); settle(true); };
+      im.src = u;
+      if (im.complete && im.naturalWidth) { clearTimeout(to); settle(false); }
+    });
+    const gateStart = Date.now();
+    const lpWatch = setInterval(() => {
+      if (gateDone) { clearInterval(lpWatch); return; }
+      renderLoad();
+      if (Date.now() - lastProgress > 8000 && btnRetry) btnRetry.style.display = '';
+      if (Date.now() - gateStart > 25000) { clearInterval(lpWatch); finishLoad(); }
+    }, 500);
     loadGame();
     (() => {
       const d = new Date(); const key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -8686,45 +8744,11 @@
     updateMissionUI();
     spawnWave(false);
     updateUI();
-    // LOADING GATE (Tatang 28 Des 10:03): progress = aset ASLI yang selesai
-    // dimuat. Tidak ada kenaikan paksa; tombol masuk hanya aktif di 100%.
-    ensureUid(); applyLang();
-    const lpFill = document.getElementById('tsLoadingFill');
-    const lpTxt = document.getElementById('tsLoadingTxt');
-    const btnEnt = document.getElementById('btnEnterGame');
-    const serverBox = document.getElementById('tsServerBox');
-    const loadUris = [...new Set([
-      ...Object.values(SPRITE_URIS), ...BG_URIS,
-      ...(typeof TIER_HERO_URIS !== 'undefined' ? TIER_HERO_URIS : []),
-      HERO_RIG_BODY.src, HERO_RIG_ARM.src,
-      ...Array.from(document.images).map(i => i.getAttribute('src'))
-    ].filter(u => u && !u.includes('${')))];
-    let loadDone = 0;
-    loadUris.forEach(u => {
-      const im = new Image();
-      im.onload = im.onerror = () => { loadDone += 1; };
-      im.src = u;
-      if (im.complete) { im.onload = im.onerror = null; loadDone += 1; }
-    });
-    let lpShown = 0;
-    const lpTimer = setInterval(() => {
-      const total = loadUris.length;
-      const done = Math.min(total, loadDone);
-      const real = total ? Math.floor((done / total) * 100) : 100;
-      lpShown = Math.max(lpShown, Math.min(100, real));
-      if (lpFill) lpFill.style.width = lpShown + '%';
-      if (lpTxt) lpTxt.textContent = lpShown >= 100
-        ? `${T('loadingDone')} 100% (${done}/${total})`
-        : `${T('loading')}... ${lpShown}% (${done}/${total})`;
-      if (done >= total) {
-        clearInterval(lpTimer);
-        if (lpFill) lpFill.style.width = '100%';
-        if (serverBox) serverBox.classList.add('show');
-        if (btnEnt) { btnEnt.disabled = false; btnEnt.textContent = T('enter'); }
-      }
-    }, 90);
+    }catch(e){ console.error('init',e); try{renderLoad&&renderLoad()}catch(_){} }
     requestAnimationFrame(tick);
-  });
+  }
+  if(document.readyState!=='loading') setTimeout(initGameOnce,0); else document.addEventListener('DOMContentLoaded',initGameOnce);
+  window.addEventListener('load',initGameOnce); setTimeout(initGameOnce,4000);
   // Bridge for the embedded OST player below (outside this IIFE):
   // without these globals syncKagekiriOst throws ReferenceError and
   // blocks the Golden Hexagon advance handler (bug 27 Dec 06:44).
