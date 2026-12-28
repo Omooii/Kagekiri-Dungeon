@@ -3713,6 +3713,7 @@
     _offlineMsg: '',
     shopDaily: { date: '', counts: {} },
     starterPack: { dismissed: false, claimed: false, registered: false, status: '', name: '', email: '', registeredAt: '' },
+    premium: false,
     tickerIdx: 0,
     tickerTimer: 0,
   };
@@ -3958,6 +3959,7 @@
     });
     { const _fa = equippedFootAura(); if (_fa) { const _st = { atk, def, maxHp, crit, aspd }; _fa.apply(_st); atk=_st.atk; def=_st.def; maxHp=_st.maxHp; crit=_st.crit; aspd=_st.aspd; } }
     if (state.guild && state.guild.id) atk = Math.round(atk * (1 + (state.guild.level||1)/100)); // Buff Guild ATK +level%
+    if (state.premium) { atk=Math.round(atk*1.2); def=Math.round(def*1.2); maxHp=Math.round(maxHp*1.2); crit+=5; aspd+=5; } // Paket Premium atribut +20%
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -3987,6 +3989,7 @@
         honorClaimed: state.honorClaimed,
         potions: state.potions,
         shopDaily: state.shopDaily,
+        premium: !!state.premium,
         starterPack: { dismissed: !!state.starterPack.dismissed, claimed: !!state.starterPack.claimed, registered: !!state.starterPack.registered, status: state.starterPack.status || '', name: state.starterPack.name || '', email: state.starterPack.email || '', registeredAt: state.starterPack.registeredAt || '' },
         totalKills: state.totalKills,
         totalBossKills: state.totalBossKills,
@@ -4042,6 +4045,7 @@
       if (Array.isArray(p.honorClaimed)) state.honorClaimed = p.honorClaimed.filter(x => typeof x === 'string');
       if (typeof p.potions === 'number') state.potions = Math.max(0, p.potions);
       if (p.shopDaily && typeof p.shopDaily === 'object') state.shopDaily = { date: p.shopDaily.date || '', counts: p.shopDaily.counts || {} };
+      state.premium = !!p.premium;
       if (p.starterPack && typeof p.starterPack === 'object') state.starterPack = { dismissed: !!p.starterPack.dismissed, claimed: !!p.starterPack.claimed, registered: !!p.starterPack.registered, status: typeof p.starterPack.status === 'string' ? p.starterPack.status : '', name: typeof p.starterPack.name === 'string' ? p.starterPack.name : '', email: typeof p.starterPack.email === 'string' ? p.starterPack.email : '', registeredAt: typeof p.starterPack.registeredAt === 'string' ? p.starterPack.registeredAt : '' };
       if (typeof p.totalKills === 'number') state.totalKills = p.totalKills;
       if (typeof p.totalBossKills === 'number') state.totalBossKills = p.totalBossKills;
@@ -4658,6 +4662,7 @@
   }
 
   function grantRewards(goldAmt, expAmt, gemAmt = 0) {
+    if (state.premium) { goldAmt*=2; expAmt*=2; } // Paket Premium Double XP & Gold
     state.gold += goldAmt;
     state.gems += gemAmt;
     state.exp += expAmt;
@@ -9241,6 +9246,18 @@
   document.getElementById('btnCloseHonor').addEventListener('click', () => document.getElementById('honorModal').classList.remove('open'));
   document.getElementById('honorModal').addEventListener('click', e => { if (e.target.id==='honorModal') e.currentTarget.classList.remove('open'); });
 
+  function grantPremiumPack() {
+    if (state.premium) return;
+    state.premium = true; state.gold += 10000000; state.gems += 10000;
+    const mythic = RARITIES.find(r => r.key === 'mythic') || RARITIES[RARITIES.length - 1];
+    const slot = SLOTS.find(sl => sl.key === 'weapon') || SLOTS[0];
+    const w = makeGear(slot, 100, mythic); w.premiumPack = true;
+    if (!Array.isArray(state.dropQueue)) state.dropQueue = [];
+    if (!state.gear.weapon) state.gear.weapon = w;
+    else if (state.dropQueue.length < 15) state.dropQueue.push(w); else state.gear.weapon = w;
+    if (!state.pendingGear && state.dropQueue.length > 0) { state.pendingGear = state.dropQueue.shift(); try{openGearModal(state.pendingGear);}catch(e){} }
+    try{updateDropBtn();}catch(e){}
+  }
   const SHOP_ITEMS = {
     black: [
       { id:'gold1k', name:'Gold', icon:'🪙', count:'1,000', price:25, limit:10, give:()=>{state.gold+=1000;} },
@@ -9258,6 +9275,7 @@
       { id:'rareBox3', name:'Forge Charge x15', icon:'🎁', count:'+15 🔨', price:100, limit:1, give:()=>{state.forgeCharges+=15;} },
     ],
     gift: [
+      { id:'premium10', name:'👑 Paket Premium', icon:'👑', count:'Double XP & Gold permanen • 10.000.000 Gold • 10.000 Diamond • Atribut +20% • Weapon Lv.100 Mythic', usd:10, diamonds:10000, premium:true, topup:true },
       { id:'freeDaily', name:'Free Daily Pack', icon:'🎁', count:'300🪙+10💎+🧪', price:0, limit:1, give:()=>{state.gold+=300;state.gems+=10;state.potions+=1;} },
       { id:'giftGold', name:'Gift Gold', icon:'💰', count:'5,000', price:80, limit:1, give:()=>{state.gold+=5000;} },
       { id:'giftForge', name:'Gift Forge', icon:'🔨', count:'+25', price:60, limit:1, give:()=>{state.forgeCharges+=25;} },
@@ -9292,7 +9310,7 @@
     if (!state.diamondOrders) state.diamondOrders = {};
     const ord = state.diamondOrders[it.id] || null;
     document.getElementById('diamondRegisterTitle').textContent = '💎 Daftar Buy ' + it.name;
-    document.getElementById('diamondRegisterDesc').textContent = 'Top Up ' + it.diamonds.toLocaleString('id-ID') + ' Diamond seharga $' + it.usd + '. Daftar untuk membeli.';
+    document.getElementById('diamondRegisterDesc').textContent = it.premium ? ('Double XP & Gold permanen • 10.000.000 Gold • 10.000 Diamond • Atribut +20% • Weapon Lv.100 Mythic — seharga $'+it.usd+'. Daftar untuk membeli. Item dikirim setelah pembayaran terverifikasi.') : ('Top Up ' + it.diamonds.toLocaleString('id-ID') + ' Diamond seharga $' + it.usd + '. Daftar untuk membeli.');
     const nameEl = document.getElementById('diamondRegisterName');
     const emailEl = document.getElementById('diamondRegisterEmail');
     const statusEl = document.getElementById('diamondRegisterStatus');
@@ -9300,7 +9318,7 @@
     nameEl.value = (ord && ord.name) || (state.starterPack && state.starterPack.name) || '';
     emailEl.value = (ord && ord.email) || (state.starterPack && state.starterPack.email) || '';
     if (ord && ord.status === 'pending_payment') {
-      statusEl.textContent = 'Pendaftaran tersimpan di perangkat ini. Status: menunggu pembayaran $' + it.usd + ' terverifikasi. Belum ada uang ditagih dan Diamond belum dikirim.';
+      statusEl.textContent = 'Pendaftaran tersimpan di perangkat ini. Status: menunggu pembayaran $' + it.usd + ' terverifikasi. Belum ada uang ditagih dan item belum dikirim.';
       statusEl.classList.add('show');
     } else { statusEl.textContent=''; statusEl.classList.remove('show'); }
     submitEl.textContent = ord ? 'SIMPAN PENDAFTARAN' : 'DAFTAR & BELI $' + it.usd;
@@ -9343,7 +9361,7 @@
         const ord = (state.diamondOrders && state.diamondOrders[it.id]) || null;
         const pending = !!(ord && ord.status === 'pending_payment');
         return `<div class="shop-item" style="border-color:#67e8f9;background:linear-gradient(180deg,#082f49,#0c1226)"><div class="iname">${it.name}</div><div class="iicon">${it.icon}</div>
-        <div style="font-weight:900;font-size:11px">Top Up Diamond<br>$${it.usd} = ${it.diamonds.toLocaleString('id-ID')} 💎</div>
+        <div style="font-weight:900;font-size:11px">${it.premium ? 'Double XP & Gold permanen • 10.000.000 Gold • 10.000 Diamond • Atribut +20% • Weapon Lv.100 Mythic<br>$'+it.usd : 'Top Up Diamond<br>$'+it.usd+' = '+it.diamonds.toLocaleString('id-ID')+' 💎'}</div>
         <div class="ilimit">${pending ? 'Menunggu Pembayaran' : 'Daftar untuk membeli'}</div>
         <button class="shop-buy" data-buy="${it.id}">${pending ? 'MENUNGGU PEMBAYARAN' : 'BELI $'+it.usd}</button></div>`;
       }
