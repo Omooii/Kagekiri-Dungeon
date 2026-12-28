@@ -2198,6 +2198,65 @@
 .cd-btn.sec{background:rgba(51,65,85,.9);color:#e2e8f0;border:1px solid rgba(148,163,184,.3)}
 .cd-btn:disabled{opacity:.55;cursor:not-allowed}
 
+/* ===== ARENA 4 ORANG AUTO-BATTLE (2 vs 2) ===== */
+    .a4-modal-card{width:min(96vw,480px);background:linear-gradient(180deg,#090d16 0%,#141026 55%,#0b101d 100%);border:1.5px solid rgba(56,189,248,.6);border-radius:16px;padding:10px;color:#f8fafc;position:relative;box-shadow:0 22px 60px rgba(0,0,0,.85);display:flex;flex-direction:column;gap:8px}
+    .a4-head{display:flex;align-items:center;justify-content:space-between;padding-right:32px}
+    .a4-title{font-size:14px;font-weight:900;color:#fde68a;letter-spacing:.2px}
+    .a4-sub{font-size:9.5px;color:#94a3b8}
+    .a4-hud{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+    .a4-team-col{display:flex;flex-direction:column;gap:4px}
+    .a4-vs{font-size:13px;font-weight:900;color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.7);padding:0 2px}
+    .a4-fbar{background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.28);border-radius:7px;padding:3px 5px}
+    .a4-fbar.left{border-color:rgba(56,189,248,.48)}
+    .a4-fbar.right{border-color:rgba(249,115,22,.48)}
+    .a4-fbar.dead{opacity:.42;filter:grayscale(.8)}
+    .a4-fname{display:flex;justify-content:space-between;font-size:9px;font-weight:800;margin-bottom:2px;white-space:nowrap;overflow:hidden}
+    .a4-track{height:6px;background:rgba(2,6,23,.95);border-radius:999px;overflow:hidden}
+    .a4-fill{height:100%;transition:width .12s linear}
+    .a4-fill.left{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+    .a4-fill.right{background:linear-gradient(90deg,#dc2626,#f97316)}
+    .a4-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid rgba(251,191,36,.38);background:#070a12;height:250px}
+    #arena4Canvas{width:100%;height:100%;display:block}
+    .a4-winner-banner{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,6,23,.58);backdrop-filter:blur(2px);text-align:center;pointer-events:none}
+    .a4-winner-banner.show{display:flex}
+    .a4-win-text{font-size:20px;font-weight:900;color:#fde68a;text-shadow:0 0 18px rgba(251,191,36,.85)}
+    .a4-win-sub{font-size:11px;color:#e2e8f0;margin-top:4px;font-weight:700}
+    .a4-controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+    .a4-presets{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+    .a4-btn{border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.92);color:#e2e8f0;font-size:10px;font-weight:800;padding:5px 9px;border-radius:8px;cursor:pointer}
+    .a4-btn.gold{background:linear-gradient(180deg,#fbbf24,#d97706);color:#0f172a;border-color:#fef08a}
+    .a4-btn.active{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#082f49;border-color:#bae6fd}
+
+
+/* ===== KAGEKIRI CHARACTER SELECT & DUEL MODE ===== */
+.ts-char-picker{width:min(92vw,370px);margin:8px auto 6px;background:rgba(15,23,42,.86);border:1.5px solid rgba(251,191,36,.48);border-radius:12px;padding:8px}
+.ts-char-title{font-size:10px;font-weight:900;color:#fde68a;letter-spacing:.8px;text-align:center;margin-bottom:6px;text-transform:uppercase}
+.ts-char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ts-char-btn{background:rgba(30,41,59,.88);border:1.5px solid rgba(148,163,184,.3);border-radius:9px;padding:6px 3px;color:#e2e8f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:800;transition:transform .12s,border-color .15s,box-shadow .15s}
+.ts-char-btn.active{border-color:#fbbf24;background:linear-gradient(180deg,rgba(120,53,15,.65),rgba(30,41,59,.95));color:#fef08a;box-shadow:0 0 12px rgba(251,191,36,.4);transform:translateY(-1px)}
+.ts-char-btn .c-ico{font-size:18px;line-height:1}
+.cd-modal-card{width:min(96vw,430px);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f172a 0%,#1a132c 60%,#0b101d 100%);border:1.5px solid rgba(56,189,248,.55);border-radius:16px;padding:12px;color:#f8fafc;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.8);overflow:hidden}
+.cd-head{display:flex;align-items:center;justify-content:space-between;padding-right:32px;margin-bottom:8px}
+.cd-title{font-size:15px;font-weight:900;color:#7dd3fc}
+.cd-body{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:68vh;padding-right:2px}
+.cd-card{background:rgba(30,41,59,.72);border:1.5px solid rgba(148,163,184,.28);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.cd-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.28);background:linear-gradient(135deg,rgba(120,53,15,.35),rgba(30,41,59,.88))}
+.cd-card-top{display:flex;align-items:center;gap:8px}
+.cd-avatar{width:46px;height:46px;border-radius:10px;background:rgba(15,23,42,.9);border:1.5px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0}
+.cd-avatar img{width:100%;height:100%;object-fit:contain}
+.cd-name{font-size:13px;font-weight:900;color:#fef08a}
+.cd-role{font-size:10px;color:#94a3b8;font-weight:700}
+.cd-bonus{font-size:9.5px;color:#6ee7b7;font-weight:800;margin-top:2px}
+.cd-skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.cd-skill-item{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:5px 6px;font-size:9.5px;line-height:1.25}
+.cd-skill-item b{display:block;font-size:10px;margin-bottom:1px}
+.cd-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.cd-btn{border:none;border-radius:8px;padding:6px 10px;font-size:10.5px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#0f172a}
+.cd-btn.duel{background:linear-gradient(135deg,#ef4444,#a855f7);color:#fff}
+.cd-btn.sec{background:rgba(51,65,85,.9);color:#e2e8f0;border:1px solid rgba(148,163,184,.3)}
+.cd-btn:disabled{opacity:.55;cursor:not-allowed}
+
+
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2260,7 +2319,7 @@
     <div class="stage-banner" id="uiStageBanner">Obsidian Cavern 1-1</div>
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
-    <div class="hub-bar-top"><button class="hub-pill-btn" id="btnOpenHub" type="button">🏆 Pass &amp; Event<span class="hub-dot" id="hubNotifDot" style="display:none"></span></button><button class="hub-pill-btn" id="btnOpenCharDuel" type="button">🎭 Karakter / Duel</button></div>
+    <div class="hub-bar-top"><button class="hub-pill-btn" id="btnOpenHub" type="button">🏆 Pass &amp; Event<span class="hub-dot" id="hubNotifDot" style="display:none"></span></button><button class="hub-pill-btn" id="btnOpenCharDuel" type="button">🎭 Karakter / Duel</button><button class="hub-pill-btn" id="btnOpenArena4" type="button" style="border-color:rgba(56,189,248,.85);color:#bae6fd">⚔️ 4P Auto</button></div>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
     <button id="btnTogglePanel" type="button">🎒 Gear</button>
     <div class="boss-hud-bar" id="bossHudBar">
@@ -2576,6 +2635,10 @@
         <button class="ts-char-btn" type="button" data-char="kitsune"><span class="c-ico">🦊</span><span>Kitsune</span></button>
         <button class="ts-char-btn" type="button" data-char="phoenix"><span class="c-ico">🔥</span><span>Phoenix</span></button>
         <button class="ts-char-btn" type="button" data-char="dragon"><span class="c-ico">🐉</span><span>Dragon</span></button>
+        <button class="ts-char-btn" type="button" data-char="light"><span class="c-ico">✨</span><span>Light</span></button>
+        <button class="ts-char-btn" type="button" data-char="elf"><span class="c-ico">🧝</span><span>Elf</span></button>
+        <button class="ts-char-btn" type="button" data-char="dark"><span class="c-ico">🌑</span><span>Dark</span></button>
+        <button class="ts-char-btn" type="button" data-char="human"><span class="c-ico">🧑</span><span>Human</span></button>
       </div>
     </div>
 <button class="ts-btn" id="btnEnterGame" disabled>⏳ TUNGGU LOADING 100%</button>
@@ -2773,6 +2836,10 @@
 
   // ===== 2D ANIME SPRITE ASSETS =====
   const SPRITE_URIS = {
+    char_light: "assets/img-1f6023608f83.webp",
+    char_elf: "assets/img-b66ac685de80.webp",
+    char_dark: "assets/img-f1fddea73f22.webp",
+    char_human: "assets/img-cb90a55d4fd2.webp",
     myth_kitsune: "assets/img-c6db58cb8a0e.png",
     myth_phoenix: "assets/img-310b8e2e5873.png",
     myth_dragon: "assets/img-13ec1c1bb7f7.png",
@@ -2795,8 +2862,8 @@
     boss_oni: "assets/img-e4823803035b.png",
     boss_archfiend: "assets/img-2fefcd3fd4bc.png",
   };
-  const SPRITES = {};
-  const FLASH_CANVASES = {};
+  const SPRITES = {}; window.__SPRITES = SPRITES;
+  const FLASH_CANVASES = {}; window.__FLASH = FLASH_CANVASES;
   Object.keys(SPRITE_URIS).forEach(k => {
     const img = new Image();
     img.onload = () => {
@@ -6090,6 +6157,50 @@
     ctx.beginPath();
     ctx.ellipse(0, bob + 3, 30 - stepBounce * 5, 8 - stepBounce * 1.6, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    // KARAKTER PLAYABLE (Light/Elf/Dark/Human/Kitsune/Phoenix/Dragon):
+    // gerakan jalan SAMA seperti hero awal — stride, bob 5.2, squash sx/sy,
+    // tilt, lunge tebasan memakai rumus yang sama persis di atas.
+    const _charKey = window._kagekiriCharSpriteKey;
+    const _charImg = _charKey && SPRITES[_charKey];
+    if (_charImg && (_charImg.naturalWidth || _charImg.width)) {
+      const _iw = _charImg.naturalWidth || _charImg.width;
+      const _ih = _charImg.naturalHeight || _charImg.height;
+      const _dh = 122, _dw = _dh * (_iw / _ih);
+      if (_charKey === 'char_light') {
+        // MALAIKAT MELAYANG: tidak jalan kaki — melayang naik-turun,
+        // yang bergerak ayunan tangan & tombak saja saat menyerang.
+        const hoverY = -16 + Math.sin(time * 2.2) * 5;
+        ctx.save();
+        ctx.translate(0, hoverY);
+        ctx.rotate(Math.sin(time * 2.2) * 0.025 + armAngle * 0.35);
+        if (h.hurtFlash > 0) ctx.globalAlpha = 0.65;
+        ctx.drawImage(_charImg, -_dw / 2, -_dh + 6, _dw, _dh);
+        ctx.restore();
+        if (h.slashAnim > 0) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(30, -70 + hoverY, 34, -1.1 + slashP * 1.6, -0.2 + slashP * 1.6); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
+      ctx.save();
+      ctx.rotate(tilt + (isWalking ? stride * 0.045 : 0));
+      ctx.scale(sx, sy);
+      if (h.hurtFlash > 0) ctx.globalAlpha = 0.65;
+      // slice-walk kaki sama seperti hero awal: bagian bawah bergeser ikut stride
+      const _splitY = -_dh * 0.34;
+      ctx.save(); ctx.beginPath(); ctx.rect(-_dw, -_dh - 4, _dw * 2, _dh * 0.66 + 4); ctx.clip();
+      ctx.drawImage(_charImg, -_dw / 2, -_dh + 6, _dw, _dh); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(-_dw, _splitY, _dw * 2, _dh * 0.34 + 8); ctx.clip();
+      ctx.translate(isWalking ? stride * 5 : 0, 0);
+      ctx.drawImage(_charImg, -_dw / 2, -_dh + 6, _dw, _dh); ctx.restore();
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
 
     // SKIN HIDUP: aura/trim/kilau/orb mengikuti gear terpasang.
     // Kostum identitas Tatang tidak diubah — rambut putih, syal merah,
@@ -11038,6 +11149,12 @@
   Object.defineProperty(window, 'audioCtx', { get: () => audioCtx, configurable: true });
   Object.defineProperty(window, 'bgmEnabled', { get: () => bgmEnabled, configurable: true });
   Object.defineProperty(window, 'state', { get: () => state, configurable: true });
+  window.SKILLS = SKILLS; window.SPRITE_URIS = SPRITE_URIS; window.SFX = SFX;
+  window.calcStats = calcStats; window.renderSkills = renderSkills; window.updateUI = updateUI;
+  window.bossHpFor = bossHpFor; window.enemyAtkFor = enemyAtkFor; window.enemyDefFor = enemyDefFor;
+  window.attachEnemySkills = attachEnemySkills;
+  Object.defineProperty(window, 'canvasWidth', { get: () => canvasWidth, configurable: true });
+
 })();
 
   // Guaranteed close handler for Companions modal (✕ button + backdrop click)
@@ -11810,6 +11927,34 @@
       aura: { outer:'#047857', mid:'#10b981', inner:'#6ee7b7', core:'#fef9c3' },
       skillIds: ['drg_gale', 'drg_breath', 'drg_coil', 'drg_judgment'],
     },
+    {
+      id: 'light', name: 'Seraphina', role: 'Light • Malaikat Tombak Cahaya', icon: '✨',
+      spriteKey: 'char_light', bonusText: '+15% ATK • +15% DEF • Heal Cahaya',
+      atkMult: 1.15, hpMult: 1.08, defMult: 1.15, critBonus: 6,
+      aura: { outer:'#b45309', mid:'#f59e0b', inner:'#fde68a', core:'#ffffff' },
+      skillIds: ['lgt_spear','lgt_wings','lgt_judgment','lgt_blessing'],
+    },
+    {
+      id: 'elf', name: 'Elf Archer', role: 'Elf • Panah Angin Crit', icon: '🧝',
+      spriteKey: 'char_elf', bonusText: '+18% Crit • +12% ASPD',
+      atkMult: 1.08, hpMult: 0.95, defMult: 0.97, critBonus: 18,
+      aura: { outer:'#065f46', mid:'#10b981', inner:'#6ee7b7', core:'#ecfdf5' },
+      skillIds: ['elf_arrow','elf_rain','elf_pierce','elf_storm'],
+    },
+    {
+      id: 'dark', name: 'Dark Assassin', role: 'Dark • Belati Bayangan', icon: '🌑',
+      spriteKey: 'char_dark', bonusText: '+22% ATK • Crit Bayangan',
+      atkMult: 1.22, hpMult: 0.94, defMult: 0.95, critBonus: 16,
+      aura: { outer:'#581c87', mid:'#a855f7', inner:'#d8b4fe', core:'#ffffff' },
+      skillIds: ['drk_dagger','drk_shadow','drk_execute','drk_void'],
+    },
+    {
+      id: 'human', name: 'Human Kagekiri', role: 'Human • Katana Petir', icon: '🧑',
+      spriteKey: 'char_human', bonusText: '+12% ATK • +12% HP • +8% DEF',
+      atkMult: 1.12, hpMult: 1.12, defMult: 1.08, critBonus: 8,
+      aura: { outer:'#0369a1', mid:'#38bdf8', inner:'#bae6fd', core:'#ffffff' },
+      skillIds: ['hum_katana','hum_thunder','hum_dash','hum_stormblade'],
+    },
   ];
 
   const EXTRA_CHAR_SKILLS = [
@@ -11830,11 +11975,27 @@
     { id: 'drg_breath', short: 'Breath', key: '2', name: 'Thunder Breath', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '⚡', vfx: 'lightning', unlockLv: 1, cd: 3.6, mp: 18, mult: 28, hits: 4, color: '#38bdf8', desc: 'Semburan petir naga 4 hit berkecepatan tinggi.' },
     { id: 'drg_coil', short: 'Coil', key: '3', name: 'Storm Coil', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '🐉', vfx: 'vortex', unlockLv: 1, cd: 4.4, mp: 22, mult: 36, hits: 5, color: '#34d399', desc: 'Pusaran badai naga 5 hit menghantam seluruh musuh.' },
     { id: 'drg_judgment', short: 'SkyJudg', key: '4', name: 'Celestial Judgment', cls: 'Sky Dragon', slot: 'Sky Dragon', icon: '🌩️', vfx: 'eclipse', unlockLv: 1, cd: 5.8, mp: 32, mult: 52, hits: 5, color: '#fbbf24', desc: 'Murka petir naga langit menghancurkan seluruh arena!' },
+    { id: 'lgt_spear', short: 'Spear', key: '1', name: 'Tombak Cahaya', cls: 'Light', slot: 'Light', icon: '✨', vfx: 'lightning', unlockLv: 1, cd: 2.6, mp: 12, mult: 20, hits: 2, color: '#fde68a', desc: 'Tombak cahaya malaikat menembus musuh.' },
+    { id: 'lgt_wings', short: 'Wings', key: '2', name: 'Sayap Suci', cls: 'Light', slot: 'Light', icon: '🪽', vfx: 'crescent', unlockLv: 1, cd: 3.4, mp: 16, mult: 26, hits: 3, color: '#fbbf24', desc: 'Kepakan sayap suci menyapu gelombang.' },
+    { id: 'lgt_judgment', short: 'Judge', key: '3', name: 'Penghakiman Surga', cls: 'Light', slot: 'Light', icon: '☀️', vfx: 'eclipse', unlockLv: 1, cd: 4.6, mp: 24, mult: 40, hits: 4, color: '#fef08a', desc: 'Cahaya surga menghakimi seluruh arena.' },
+    { id: 'lgt_blessing', short: 'Bless', key: '4', name: 'Berkah Seraphim', cls: 'Light', slot: 'Light', icon: '💛', vfx: 'vortex', unlockLv: 1, cd: 6.0, mp: 30, mult: 55, hits: 5, color: '#ffffff', desc: 'Berkah seraphim meledak jadi badai cahaya.' },
+    { id: 'elf_arrow', short: 'Arrow', key: '1', name: 'Panah Angin', cls: 'Elf', slot: 'Elf', icon: '🏹', vfx: 'lightning', unlockLv: 1, cd: 2.2, mp: 10, mult: 18, hits: 3, color: '#34d399', desc: 'Tiga panah angin elf melesat cepat.' },
+    { id: 'elf_rain', short: 'Rain', key: '2', name: 'Hujan Panah', cls: 'Elf', slot: 'Elf', icon: '🌿', vfx: 'vortex', unlockLv: 1, cd: 3.6, mp: 18, mult: 28, hits: 5, color: '#10b981', desc: 'Hujan panah menghujani seluruh gelombang.' },
+    { id: 'elf_pierce', short: 'Pierce', key: '3', name: 'Panah Penembus', cls: 'Elf', slot: 'Elf', icon: '🎯', vfx: 'crescent', unlockLv: 1, cd: 4.2, mp: 20, mult: 38, hits: 2, color: '#6ee7b7', desc: 'Panah penembus armor crit besar.' },
+    { id: 'elf_storm', short: 'Storm', key: '4', name: 'Badai Hutan', cls: 'Elf', slot: 'Elf', icon: '🍃', vfx: 'eclipse', unlockLv: 1, cd: 5.6, mp: 30, mult: 52, hits: 6, color: '#a7f3d0', desc: 'Badai daun dan panah mengoyak arena.' },
+    { id: 'drk_dagger', short: 'Dagger', key: '1', name: 'Belati Bayangan', cls: 'Dark', slot: 'Dark', icon: '🗡️', vfx: 'crescent', unlockLv: 1, cd: 2.3, mp: 11, mult: 21, hits: 3, color: '#a855f7', desc: 'Belati ungu menyayat dari bayangan.' },
+    { id: 'drk_shadow', short: 'Shadow', key: '2', name: 'Langkah Bayangan', cls: 'Dark', slot: 'Dark', icon: '🌑', vfx: 'vortex', unlockLv: 1, cd: 3.3, mp: 16, mult: 27, hits: 4, color: '#7c3aed', desc: 'Assassin berpindah bayangan menyerang berkali-kali.' },
+    { id: 'drk_execute', short: 'Execute', key: '3', name: 'Eksekusi Gelap', cls: 'Dark', slot: 'Dark', icon: '💀', vfx: 'lightning', unlockLv: 1, cd: 4.8, mp: 24, mult: 44, hits: 2, color: '#c084fc', desc: 'Eksekusi gelap damage raksasa.' },
+    { id: 'drk_void', short: 'Void', key: '4', name: 'Kehampaan Ungu', cls: 'Dark', slot: 'Dark', icon: '🕳️', vfx: 'eclipse', unlockLv: 1, cd: 6.0, mp: 32, mult: 58, hits: 5, color: '#e9d5ff', desc: 'Kehampaan ungu menelan seluruh musuh.' },
+    { id: 'hum_katana', short: 'Katana', key: '1', name: 'Katana Petir', cls: 'Human', slot: 'Human', icon: '⚔️', vfx: 'lightning', unlockLv: 1, cd: 2.5, mp: 12, mult: 20, hits: 2, color: '#38bdf8', desc: 'Tebasan katana berlistrik biru.' },
+    { id: 'hum_thunder', short: 'Thunder', key: '2', name: 'Guntur Biru', cls: 'Human', slot: 'Human', icon: '⚡', vfx: 'vortex', unlockLv: 1, cd: 3.5, mp: 17, mult: 28, hits: 4, color: '#0ea5e9', desc: 'Guntur biru menyambar gelombang.' },
+    { id: 'hum_dash', short: 'Dash', key: '3', name: 'Dash Syal Merah', cls: 'Human', slot: 'Human', icon: '🧣', vfx: 'crescent', unlockLv: 1, cd: 4.3, mp: 21, mult: 39, hits: 3, color: '#f87171', desc: 'Dash syal merah menembus barisan musuh.' },
+    { id: 'hum_stormblade', short: 'StormB', key: '4', name: 'Badai Pedang Langit', cls: 'Human', slot: 'Human', icon: '🌩️', vfx: 'eclipse', unlockLv: 1, cd: 5.8, mp: 31, mult: 54, hits: 5, color: '#bae6fd', desc: 'Badai pedang langit menghancurkan arena.' },
   ];
 
   // Ensure all skills exist inside SKILLS & starter skills unlock at Lv 1
-  if (Array.isArray(window.SKILLS || SKILLS)) {
-    const skArr = typeof SKILLS !== 'undefined' ? SKILLS : window.SKILLS;
+  if (Array.isArray(window.SKILLS)) {
+    const skArr = window.SKILLS;
     EXTRA_CHAR_SKILLS.forEach(ns => {
       if (!skArr.some(x => x.id === ns.id)) skArr.push(ns);
     });
@@ -11866,7 +12027,8 @@
       window._kagekiriAuraOverride = null;
     }
     // Apply lightweight stat flavor badge on hero
-    window._kagekiriCharMult = { atk: c.atkMult, hp: c.hpMult, def: c.defMult, crit: c.critBonus, aspd: (c.id==='kitsune'?15:0), name: c.name, icon: c.icon };
+    window._kagekiriCharSpriteKey = (c.id==='kagekiri' ? null : c.spriteKey);
+    window._kagekiriCharMult = { atk: c.atkMult, hp: c.hpMult, def: c.defMult, crit: c.critBonus, aspd: (c.id==='kitsune'?15:(c.id==='elf'?12:0)), name: c.name, icon: c.icon };
     // Sync title splash picker
     document.querySelectorAll('.ts-char-btn').forEach(b => b.classList.toggle('active', b.dataset.char === c.id));
     try{ const _s=calcStats(); state.hero.maxHp=_s.maxHp; state.hero.hp=Math.min(state.hero.hp||_s.maxHp,_s.maxHp); }catch(_){}
@@ -11930,12 +12092,16 @@
   function renderCharDuelModal() {
     const body = document.getElementById('charDuelBody');
     if (!body) return;
-    const skArr = typeof SKILLS !== 'undefined' ? SKILLS : [];
+    const skArr = window.SKILLS || [];
     const cur = getActiveChar();
     const duels = [
       { key: 'myth_kitsune', label: 'Kitsune', glow: 'rgba(56,189,248,0.65)' },
       { key: 'myth_phoenix', label: 'Phoenix', glow: 'rgba(249,115,22,0.65)' },
       { key: 'myth_dragon', label: 'Sky Dragon', glow: 'rgba(16,185,129,0.65)' },
+      { key: 'char_light', label: 'Seraphina Light', glow: 'rgba(253,224,71,0.65)' },
+      { key: 'char_elf', label: 'Elf Archer', glow: 'rgba(52,211,153,0.65)' },
+      { key: 'char_dark', label: 'Dark Assassin', glow: 'rgba(168,85,247,0.65)' },
+      { key: 'char_human', label: 'Human Kagekiri', glow: 'rgba(56,189,248,0.65)' },
       { key: 'boss_goblin', label: 'Boss Goblin', glow: 'rgba(132,204,22,0.62)' },
       { key: 'boss_spiky_lizard', label: 'Kadal Berduri', glow: 'rgba(16,185,129,0.62)' },
       { key: 'boss_electric_lizard', label: 'Kadal Listrik', glow: 'rgba(56,189,248,0.65)' },
@@ -11944,7 +12110,7 @@
     body.innerHTML = PLAYABLE_CHARS.map(c => {
       const isAct = c.id === cur.id;
       const skList = c.skillIds.map(id => skArr.find(x => x.id === id)).filter(Boolean);
-      const imgSrc = (typeof SPRITE_URIS !== 'undefined' && SPRITE_URIS[c.spriteKey]) ? SPRITE_URIS[c.spriteKey] : '';
+      const imgSrc = (window.SPRITE_URIS && window.SPRITE_URIS[c.spriteKey]) ? window.SPRITE_URIS[c.spriteKey] : '';
       return `
         <div class="cd-card ${isAct ? 'active' : ''}">
           <div class="cd-card-top">
@@ -12040,6 +12206,446 @@
   try{var saved=localStorage.getItem(KEY); if(saved) sync(saved);}catch(_){}
   window._kagekiriPickStartChar=pick;
 })();
+</script>
+<div class="modal-backdrop" id="arena4Modal" style="z-index:80">
+    <div class="a4-modal-card">
+      <button class="modal-x" id="btnCloseArena4" type="button" aria-label="Tutup">✕</button>
+      <div class="a4-head">
+        <div>
+          <div class="a4-title">⚔️ Arena 4 Orang (2 vs 2 Otomatis)</div>
+          <div class="a4-sub">Empat petarung langsung berhadapan &amp; bertarung otomatis</div>
+        </div>
+      </div>
+      <div class="a4-hud" id="a4Hud">
+        <div class="a4-team-col" id="a4LeftHud"></div>
+        <div class="a4-vs">VS</div>
+        <div class="a4-team-col" id="a4RightHud"></div>
+      </div>
+      <div class="a4-canvas-wrap">
+        <canvas id="arena4Canvas"></canvas>
+        <div class="a4-winner-banner" id="a4WinnerBanner">
+          <div class="a4-win-text" id="a4WinText">TIM KIRI MENANG!</div>
+          <div class="a4-win-sub" id="a4WinSub">Babak berikutnya dimulai otomatis...</div>
+        </div>
+      </div>
+      <div class="a4-presets">
+        <button class="a4-btn active" data-a4p="0">Hero &amp; Ksatria vs Kembar 50</button>
+        <button class="a4-btn" data-a4p="1">Raja Dungeon</button>
+        <button class="a4-btn" data-a4p="2">Mini Boss Rumble</button>
+      </div>
+      <div class="a4-controls">
+        <button class="a4-btn gold" id="a4BtnRestart">🔄 Ulang</button>
+        <button class="a4-btn" id="a4BtnRandom">🔀 Acak 4</button>
+        <button class="a4-btn" id="a4BtnSpeed">⚡ 1x</button>
+        <button class="a4-btn active" id="a4BtnAutoNext">🔁 Auto Lanjut: ON</button>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+// ===== ARENA 4 ORANG (2 vs 2 OTOMATIS LANGSUNG BERHADAPAN) =====
+  (function() {
+    const ROSTER = {
+      hero:                 { name:'Kagekiri',        sprite:'hero',                 facesRight:true,  hp:1800, atk:155, cd:0.95, skill:'⚡ Tebasan Bayangan', color:'#38bdf8' },
+      knight:               { name:'Ksatria',         sprite:'knight',               facesRight:false, hp:1650, atk:130, cd:1.15, skill:'🛡️ Perisai Suci',     color:'#a855f7' },
+      boss_goblin:          { name:'Boss Goblin',     sprite:'boss_goblin',          facesRight:false, hp:1700, atk:142, cd:1.05, skill:'🪓 War Cleave',       color:'#84cc16' },
+      boss_spiky_lizard:    { name:'Kadal Berduri',   sprite:'boss_spiky_lizard',    facesRight:false, hp:1850, atk:148, cd:1.12, skill:'🌵 Spike Barrage',    color:'#10b981' },
+      boss_electric_lizard: { name:'Kadal Listrik',   sprite:'boss_electric_lizard', facesRight:false, hp:1750, atk:158, cd:0.92, skill:'⚡ Volt Tempest',     color:'#38bdf8' },
+      boss_lava_lizard:     { name:'Kadal Lava',      sprite:'boss_lava_lizard',     facesRight:false, hp:1950, atk:162, cd:1.22, skill:'🌋 Eruption Slash',   color:'#f97316' },
+      boss_oni:             { name:'Blood Oni',       sprite:'boss_oni',             facesRight:false, hp:1900, atk:165, cd:1.08, skill:'🔥 Crimson Inferno',  color:'#ef4444' },
+      boss_archfiend:       { name:'Archfiend',       sprite:'boss_archfiend',       facesRight:false, hp:1850, atk:168, cd:1.15, skill:'🌑 Void Judgment',    color:'#c084fc' },
+      boss_lizard:          { name:'Thunder Lizard',  sprite:'boss_lizard',          facesRight:false, hp:1800, atk:155, cd:1.00, skill:'⚡ Thunder Trident',  color:'#0ea5e9' },
+      boss_frost:           { name:'Frost Giant',     sprite:'boss_frost',           facesRight:false, hp:2050, atk:145, cd:1.28, skill:'❄️ Glacial Slam',     color:'#7dd3fc' },
+      minotaur:             { name:'Lava Minotaur',   sprite:'minotaur',             facesRight:false, hp:2000, atk:156, cd:1.20, skill:'🌋 Magma Charge',     color:'#fb923c' },
+      char_light:           { name:'Seraphina Light', sprite:'char_light', facesRight:true, hp:1850, atk:160, cd:1.00, skill:'✨ Tombak Cahaya', color:'#fde68a' },
+      char_elf:             { name:'Elf Archer',      sprite:'char_elf',   facesRight:true, hp:1650, atk:165, cd:0.90, skill:'🏹 Panah Angin',   color:'#34d399' },
+      char_dark:            { name:'Dark Assassin',   sprite:'char_dark',  facesRight:true, hp:1700, atk:172, cd:0.88, skill:'🌑 Belati Bayangan',color:'#a855f7' },
+      char_human:           { name:'Human Kagekiri',  sprite:'char_human', facesRight:true, hp:1800, atk:158, cd:0.95, skill:'⚡ Katana Petir',  color:'#38bdf8' },
+      orc_brute:            { name:'Orc Brute',       sprite:'orc_brute',            facesRight:false, hp:1580, atk:128, cd:1.25, skill:'💥 Ground Smash',     color:'#65a30d' },
+    };
+
+    const PRESETS = [
+      { left: ['char_light', 'char_elf'], right: ['char_dark', 'char_human'] },
+      { left: ['hero', 'knight'], right: ['boss_electric_lizard', 'boss_lava_lizard'] },
+      { left: ['boss_oni', 'boss_archfiend'], right: ['boss_lizard', 'boss_frost'] },
+      { left: ['boss_goblin', 'orc_brute'], right: ['boss_spiky_lizard', 'minotaur'] },
+    ];
+
+    let active = false;
+    let rafId = null;
+    let lastTs = 0;
+    let speed = 1;
+    let autoNext = true;
+    let matchOver = false;
+    let nextTimer = 0;
+    let presetIdx = 0;
+    let customMatch = null;
+    let fighters = [];
+    let floats = [];
+    let particles = [];
+    let shake = 0;
+    let matchTime = 0;
+
+    function buildFighters(leftKeys, rightKeys) {
+      const mk = (key, team, slot) => {
+        const d = ROSTER[key] || ROSTER.hero;
+        // 4 petarung langsung berhadapan: 2 kiri (depan & belakang), 2 kanan (depan & belakang)
+        const baseX = team === 'left' ? (slot === 0 ? 158 : 74) : (slot === 0 ? 302 : 386);
+        return {
+          id: `${team}_${slot}_${key}`,
+          key, team, slot,
+          name: d.name,
+          sprite: d.sprite,
+          facesRight: d.facesRight,
+          color: d.color,
+          skill: d.skill,
+          maxHp: d.hp,
+          hp: d.hp,
+          atk: d.atk,
+          baseCd: d.cd,
+          cd: 0.45 + slot * 0.25 + Math.random() * 0.2,
+          skillCd: 2.4 + slot * 1.1 + Math.random() * 0.8,
+          x: baseX,
+          homeX: baseX,
+          lungeX: 0,
+          atkAnim: 0,
+          flash: 0,
+          phase: Math.random() * Math.PI * 2,
+          deadAlpha: 1,
+        };
+      };
+      fighters = [
+        mk(leftKeys[0], 'left', 0),
+        mk(leftKeys[1], 'left', 1),
+        mk(rightKeys[0], 'right', 0),
+        mk(rightKeys[1], 'right', 1),
+      ];
+      floats = [];
+      particles = [];
+      matchOver = false;
+      nextTimer = 0;
+      shake = 0;
+      matchTime = 0;
+      const wb = document.getElementById('a4WinnerBanner');
+      if (wb) wb.classList.remove('show');
+      renderHud();
+    }
+
+    function startMatch() {
+      const p = customMatch || PRESETS[presetIdx];
+      buildFighters(p.left, p.right);
+    }
+
+    function renderHud() {
+      const lEl = document.getElementById('a4LeftHud');
+      const rEl = document.getElementById('a4RightHud');
+      if (!lEl || !rEl) return;
+      const mkBar = (f) => {
+        const pct = Math.max(0, Math.min(100, (f.hp / f.maxHp) * 100));
+        return `<div class="a4-fbar ${f.team} ${f.hp<=0?'dead':''}">
+          <div class="a4-fname"><span>${f.name}</span><span>${Math.max(0, Math.round(f.hp))}</span></div>
+          <div class="a4-track"><div class="a4-fill ${f.team}" style="width:${pct}%"></div></div>
+        </div>`;
+      };
+      lEl.innerHTML = fighters.filter(f => f.team === 'left').map(mkBar).join('');
+      rEl.innerHTML = fighters.filter(f => f.team === 'right').map(mkBar).join('');
+    }
+
+    function spawnBurst(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 45 + Math.random() * 95;
+        particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 20, r: 2 + Math.random() * 2.5, color, life: 0.38, maxLife: 0.38 });
+      }
+    }
+
+    function stepSim(dt) {
+      matchTime += dt;
+      shake = Math.max(0, shake - dt * 24);
+
+      if (matchOver) {
+        if (autoNext) {
+          nextTimer -= dt;
+          if (nextTimer <= 0) startMatch();
+        }
+      } else {
+        const aliveL = fighters.filter(f => f.team === 'left' && f.hp > 0);
+        const aliveR = fighters.filter(f => f.team === 'right' && f.hp > 0);
+
+        fighters.forEach(f => {
+          if (f.hp <= 0) {
+            f.deadAlpha = Math.max(0, f.deadAlpha - dt * 2.2);
+            return;
+          }
+          if (f.flash > 0) f.flash = Math.max(0, f.flash - dt);
+          if (f.atkAnim > 0) f.atkAnim = Math.max(0, f.atkAnim - dt);
+
+          const enemies = f.team === 'left' ? aliveR : aliveL;
+          if (enemies.length === 0) return;
+          const target = enemies[0];
+
+          // Gentle forward drift when teammate in front falls
+          const wantX = (f.slot === 1 && enemies.length > 0 && fighters.find(o => o.team === f.team && o.slot === 0 && o.hp <= 0))
+            ? (f.team === 'left' ? 158 : 302)
+            : f.homeX;
+          f.x += (wantX - f.x) * Math.min(1, dt * 5);
+
+          f.cd -= dt;
+          f.skillCd -= dt;
+          if (f.cd <= 0) {
+            const isSkill = f.skillCd <= 0;
+            f.cd = f.baseCd * (0.9 + Math.random() * 0.2);
+            if (isSkill) f.skillCd = 3.2 + Math.random() * 1.4;
+            f.atkAnim = 0.28;
+            const crit = Math.random() < (isSkill ? 0.42 : 0.2);
+            const raw = f.atk * (isSkill ? 1.55 : 1.0) * (crit ? 1.5 : 1.0) * (0.9 + Math.random() * 0.22);
+            const dmg = Math.max(1, Math.round(raw));
+            const hits = isSkill ? enemies.slice(0, 2) : [target];
+            hits.forEach(t => {
+              t.hp = Math.max(0, t.hp - dmg);
+              t.flash = 0.14;
+              spawnBurst(t.x, 165, f.color, isSkill ? 11 : 6);
+              floats.push({
+                x: t.x + (Math.random() * 18 - 9),
+                y: 120 + (Math.random() * 14 - 7),
+                text: isSkill ? `${f.skill.split(' ')[0]} -${dmg}!` : (crit ? `CRIT -${dmg}` : `-${dmg}`),
+                color: isSkill ? '#fde047' : crit ? '#fb923c' : '#fff',
+                size: isSkill ? 13 : crit ? 12 : 11,
+                life: 0.72, maxLife: 0.72
+              });
+            });
+            if (isSkill || crit) shake = Math.max(shake, isSkill ? 5 : 3);
+            if (typeof SFX !== 'undefined' && SFX.slash) {
+              try { if (isSkill) SFX.crit(); else SFX.slash(); } catch (_) {}
+            }
+          }
+        });
+
+        // Check match winner
+        const leftNow = fighters.filter(f => f.team === 'left' && f.hp > 0);
+        const rightNow = fighters.filter(f => f.team === 'right' && f.hp > 0);
+        if (leftNow.length === 0 || rightNow.length === 0) {
+          matchOver = true;
+          nextTimer = 2.6;
+          const leftWon = leftNow.length > 0;
+          const wb = document.getElementById('a4WinnerBanner');
+          const wt = document.getElementById('a4WinText');
+          const ws = document.getElementById('a4WinSub');
+          if (wt) wt.textContent = leftWon ? '🏆 TIM KIRI MENANG!' : '🔥 TIM KANAN MENANG!';
+          if (ws) ws.textContent = autoNext ? '+50 Gold • Babak baru otomatis dalam 2,5 dtk...' : '+50 Gold • Klik Ulang untuk main lagi';
+          if (wb) wb.classList.add('show');
+          if (typeof state !== 'undefined') {
+            state.gold += 50;
+            if (typeof updateUI === 'function') updateUI();
+          }
+        }
+        renderHud();
+      }
+
+      particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 200 * dt; p.life -= dt; });
+      particles = particles.filter(p => p.life > 0);
+      floats.forEach(fl => { fl.y -= 34 * dt; fl.life -= dt; });
+      floats = floats.filter(fl => fl.life > 0);
+    }
+
+    function drawSim() {
+      const cv = document.getElementById('arena4Canvas');
+      if (!cv) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = 460, H = 250;
+      if (cv.width !== W * dpr || cv.height !== H * dpr) {
+        cv.width = W * dpr;
+        cv.height = H * dpr;
+      }
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Subtle camera shake
+      if (shake > 0.2) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      }
+
+      // Dramatic anime arena sky & floor
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#090d1a');
+      bg.addColorStop(0.6, '#1a1230');
+      bg.addColorStop(0.78, '#1e1b2e');
+      bg.addColorStop(1, '#09090f');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Left vs Right team ambient rim light
+      const lg = ctx.createRadialGradient(110, 170, 10, 110, 170, 150);
+      lg.addColorStop(0, 'rgba(56,189,248,0.20)');
+      lg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, W / 2, H);
+
+      const rg = ctx.createRadialGradient(350, 170, 10, 350, 170, 150);
+      rg.addColorStop(0, 'rgba(249,115,22,0.22)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.fillRect(W / 2, 0, W / 2, H);
+
+      // Ground line
+      const groundY = 216;
+      ctx.fillStyle = '#0f1420';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.strokeStyle = 'rgba(251,191,36,0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
+
+      // Center clash divider glow
+      ctx.save();
+      ctx.strokeStyle = 'rgba(253,224,71,0.22)';
+      ctx.setLineDash([5, 6]);
+      ctx.beginPath(); ctx.moveTo(W / 2, 24); ctx.lineTo(W / 2, groundY); ctx.stroke();
+      ctx.restore();
+
+      // Draw all 4 fighters facing each other!
+      fighters.forEach(f => {
+        if (f.deadAlpha <= 0.02) return;
+        const img = (f.flash > 0 && window.__FLASH && window.__FLASH[f.sprite])
+          ? window.__FLASH[f.sprite]
+          : (window.__SPRITES ? window.__SPRITES[f.sprite] : null);
+        const dir = f.team === 'left' ? 1 : -1;
+        const lunge = f.atkAnim > 0 ? Math.sin((1 - f.atkAnim / 0.28) * Math.PI) * 32 * dir : 0;
+        const bob = f.hp > 0 ? Math.abs(Math.sin(matchTime * 4.2 + f.phase)) * 3.5 : 0;
+        const fx = f.x + lunge;
+        const fy = groundY - bob;
+
+        ctx.save();
+        ctx.globalAlpha = f.deadAlpha;
+        // Shadow & team aura ring
+        ctx.fillStyle = 'rgba(0,0,0,0.48)';
+        ctx.beginPath(); ctx.ellipse(fx, groundY + 3, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = f.team === 'left' ? 'rgba(56,189,248,0.65)' : 'rgba(249,115,22,0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(fx, groundY + 3, 30, 8, 0, 0, Math.PI * 2); ctx.stroke();
+
+        // Orient sprite so LEFT team faces RIGHT and RIGHT team faces LEFT
+        const wantFlip = (f.team === 'left' && !f.facesRight) || (f.team === 'right' && f.facesRight);
+        ctx.translate(fx, fy);
+        if (wantFlip) ctx.scale(-1, 1);
+
+        const drawH = f.slot === 0 ? 104 : 96;
+        if (img && (img.naturalWidth || img.width)) {
+          const iw = img.naturalWidth || img.width;
+          const ih = img.naturalHeight || img.height;
+          const drawW = drawH * (iw / ih);
+          ctx.drawImage(img, -drawW / 2, -drawH + 6, drawW, drawH);
+        }
+        ctx.restore();
+
+        // Slash arc on attack
+        if (f.atkAnim > 0.08) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          const sx = fx + dir * 24;
+          ctx.beginPath();
+          if (dir === 1) ctx.arc(sx, fy - 52, 26, -0.9, 0.9);
+          else ctx.arc(sx, fy - 52, 26, Math.PI - 0.9, Math.PI + 0.9);
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // Particles
+      particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Floating damage texts
+      ctx.textAlign = 'center';
+      floats.forEach(fl => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fl.life / fl.maxLife);
+        ctx.font = `900 ${fl.size}px sans-serif`;
+        ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+        ctx.lineWidth = 3;
+        ctx.strokeText(fl.text, fl.x, fl.y);
+        ctx.fillStyle = fl.color;
+        ctx.fillText(fl.text, fl.x, fl.y);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function loop(ts) {
+      if (!active) return;
+      const rawDt = Math.min(0.05, Math.max(0.001, (ts - (lastTs || ts)) / 1000));
+      lastTs = ts;
+      stepSim(rawDt * speed);
+      drawSim();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function openArena4() {
+      const m = document.getElementById('arena4Modal');
+      if (!m) return;
+      m.classList.add('open');
+      if (!active) {
+        active = true;
+        lastTs = 0;
+        startMatch();
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+    function closeArena4() {
+      const m = document.getElementById('arena4Modal');
+      if (m) m.classList.remove('open');
+      active = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    const btnOpen = document.getElementById('btnOpenArena4');
+    if (btnOpen) btnOpen.addEventListener('click', openArena4);
+    const btnClose = document.getElementById('btnCloseArena4');
+    if (btnClose) btnClose.addEventListener('click', closeArena4);
+    const modal = document.getElementById('arena4Modal');
+    if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeArena4(); });
+
+    document.getElementById('a4BtnRestart').addEventListener('click', startMatch);
+    document.getElementById('a4BtnRandom').addEventListener('click', () => {
+      const keys = Object.keys(ROSTER).sort(() => Math.random() - 0.5);
+      customMatch = { left: [keys[0], keys[1]], right: [keys[2], keys[3]] };
+      document.querySelectorAll('[data-a4p]').forEach(b => b.classList.remove('active'));
+      startMatch();
+    });
+    document.getElementById('a4BtnSpeed').addEventListener('click', (e) => {
+      speed = speed >= 2 ? 1 : 2;
+      e.target.textContent = `⚡ ${speed}x`;
+      e.target.classList.toggle('active', speed >= 2);
+    });
+    document.getElementById('a4BtnAutoNext').addEventListener('click', (e) => {
+      autoNext = !autoNext;
+      e.target.textContent = `🔁 Auto Lanjut: ${autoNext ? 'ON' : 'OFF'}`;
+      e.target.classList.toggle('active', autoNext);
+    });
+    document.querySelectorAll('[data-a4p]').forEach(b => {
+      b.addEventListener('click', () => {
+        presetIdx = Number(b.dataset.a4p || 0);
+        customMatch = null;
+        document.querySelectorAll('[data-a4p]').forEach(x => x.classList.toggle('active', x === b));
+        startMatch();
+      });
+    });
+
+    window._kagekiriOpenArena4 = openArena4;
+  })();
+
+
+
+  
 </script>
 </body>
 </html>
