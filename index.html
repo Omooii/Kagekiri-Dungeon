@@ -9948,7 +9948,7 @@
     st.textContent = `
     #duel4Modal{position:fixed;inset:0;z-index:90;display:none;background:rgba(2,6,23,.88);padding:10px;box-sizing:border-box}
     #duel4Modal.open{display:flex;align-items:center;justify-content:center}
-    .d4-card{width:min(430px,100%);max-height:96vh;overflow:auto;background:linear-gradient(180deg,#1e1b4b,#0f172a);border:2px solid #f5c962;border-radius:18px;padding:14px;color:#fff;box-sizing:border-box}
+    .d4-card{width:min(460px,100%);max-height:98vh;overflow:auto;background:linear-gradient(180deg,#1e1b4b,#0f172a);border:2px solid #f5c962;border-radius:18px;padding:14px;color:#fff;box-sizing:border-box}
     .d4-title{text-align:center;font-size:22px;font-weight:900;color:#fde68a}
     .d4-sub{text-align:center;font-size:12px;color:#cbd5e1;margin:4px 0 10px}
     .d4-arena{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:radial-gradient(circle at 50% 40%,#312e81,#0f172a 75%);border:1px solid #475569;border-radius:14px;padding:10px 6px}
@@ -9982,7 +9982,7 @@
     .d4-hpbar{height:8px;background:#334155;border-radius:99px;overflow:hidden;margin-top:4px}
     .d4-hpfill{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s}
     .d4-hpnum{font-size:10px;color:#e2e8f0}
-    .d4-log{height:74px;overflow:auto;background:rgba(2,6,23,.7);border:1px solid #334155;border-radius:10px;padding:7px;font-size:12px;margin-top:10px;line-height:1.45}
+    .d4-log{height:52px;overflow:auto;background:rgba(2,6,23,.7);border:1px solid #334155;border-radius:10px;padding:7px;font-size:12px;margin-top:10px;line-height:1.45}
     .d4-actions{display:flex;gap:8px;margin-top:10px}
     .d4-btn{flex:1;padding:12px 6px;border-radius:12px;border:1.5px solid #f5c962;background:linear-gradient(180deg,#b45309,#78350f);color:#fff;font-weight:900;cursor:pointer}
     .d4-btn.alt{background:#1e293b;border-color:#64748b}
@@ -9995,7 +9995,7 @@
       <div class="d4-sub" id="duel4Sub"></div>
       <div class="d4-races" id="duel4Races"></div>
       <div class="d4-skillbanner" id="duel4Banner"></div>
-      <div class="d4-arena"><div class="d4-team" id="duel4Heroes"></div><div class="d4-vs">VS</div><div class="d4-team" id="duel4Enemies"></div></div>
+      <canvas id="duel4Canvas" width="780" height="1040" style="width:100%;height:auto;display:block;border:2px solid #f5c962;border-radius:14px;background:#0f172a"></canvas>
       <div class="d4-log" id="duel4Log"></div>
       <div class="d4-actions">
         <button class="d4-btn" id="duel4Start">▶️ MULAI DUEL</button>
@@ -10036,27 +10036,91 @@
     duel4 = {heroes,enemies,running:false,round:0,queue:[],done:false};
     duel4Render('Ras: ✨Light 👹Demon 🪓Orc 🧝Elf 🧑Human 🌑Dark — ganti ras hero di atas, tiap ras passive beda. Menang dapat Gold, Diamond, peluang Relic!');
   }
-  function duel4UnitHtml(u,acting){
-    const pct = Math.max(0, Math.min(100, u.hp/u.maxHp*100));
-    const fx = duel4 && duel4.fx;
-    const isSrc = fx && fx.src===u, hitFx = fx && fx.hits.find(h=>h.t===u);
-    const cls = [u.hp<=0?'dead':'', acting?'acting':'', isSrc?(u.side==='hero'?'lunge-r':'lunge-l'):'', hitFx?(hitFx.heal?'healed':'hit'):''].join(' ');
-    return `<div class="d4-unit ${cls}" style="--c:${u.color}">${hitFx?`<span class="d4-fxnum ${hitFx.heal?'heal':''}">${hitFx.heal?'+':'-'}${fmt(hitFx.amt)}</span>`:''}
-      ${(typeof SPRITE_URIS!=='undefined'&&SPRITE_URIS[u.sprite])?`<img class="d4-img" src="${SPRITE_URIS[u.sprite]}" alt="${u.name} anime">`:`<div class="d4-icon">${u.icon}</div>`}<div class="d4-name">${u.name}</div>
-      <div><span class="d4-race" style="--rc:${u.raceColor}">${u.raceIcon} ${u.race}</span></div>
-      <div class="d4-role">${u.role} • ${u.skill}${u.shield>0?' • 🛡️'+fmt(u.shield):''}</div>
-      <div class="d4-hpbar"><div class="d4-hpfill" style="width:${pct}%"></div></div>
-      <div class="d4-hpnum">${fmt(Math.max(0,u.hp))} / ${fmt(u.maxHp)}</div></div>`;
+  const duel4Imgs={};
+  function duel4Img(key){ if(!duel4Imgs[key]){ const im=new Image(); if(typeof SPRITE_URIS!=='undefined'&&SPRITE_URIS[key]) im.src=SPRITE_URIS[key]; duel4Imgs[key]=im; } return duel4Imgs[key]; }
+  let duel4Raf=null;
+  function duel4Pos(u){
+    const all=u.side==='hero'?duel4.heroes:duel4.enemies, i=all.indexOf(u);
+    const rows=[0.36,0.53,0.70,0.87];
+    const x=u.side==='hero'?(i%2?0.30:0.16):(i%2?0.70:0.84);
+    return {x:x*780,y:rows[i]*1040};
+  }
+  function duel4Draw(now){
+    const cv=document.getElementById('duel4Canvas'); if(!cv||!duel4) return;
+    const ctx=cv.getContext('2d'), W=780,H=1040,t=now/1000;
+    // castle arena background like boss fight
+    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1e1b4b'); g.addColorStop(.55,'#312e81'); g.addColorStop(1,'#0f172a');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(245,201,98,.10)';
+    for(let i=0;i<5;i++){ const x=40+i*175; ctx.fillRect(x,60,54,760); ctx.fillRect(x-10,40,74,26); ctx.fillRect(x-10,800,74,26); }
+    ctx.strokeStyle='rgba(148,163,184,.25)'; ctx.lineWidth=2;
+    for(let y=120;y<820;y+=86){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    // floor
+    const fg=ctx.createLinearGradient(0,820,0,H); fg.addColorStop(0,'#292524'); fg.addColorStop(1,'#0c0a09');
+    ctx.fillStyle=fg; ctx.fillRect(0,820,W,H-820);
+    ctx.strokeStyle='rgba(245,201,98,.35)';
+    for(let i=-4;i<9;i++){ ctx.beginPath(); ctx.moveTo(i*130,1040); ctx.lineTo(390+(i-2)*70,820); ctx.stroke(); }
+    ctx.beginPath(); ctx.ellipse(390,930,300,62,0,0,Math.PI*2); ctx.strokeStyle='rgba(245,201,98,.6)'; ctx.lineWidth=4; ctx.stroke();
+    // torches
+    [90,690].forEach(x=>{ const fl=14+Math.sin(t*9+x)*4; const rg=ctx.createRadialGradient(x,300,4,x,300,90); rg.addColorStop(0,'rgba(251,191,36,.85)'); rg.addColorStop(1,'rgba(251,191,36,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,300,90,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.ellipse(x,300,12,fl+10,0,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#451a03'; ctx.fillRect(x-5,316,10,44); });
+    const fx=duel4.fx, fxAge=fx&&fx.at?Math.min(1,(now-fx.at)/(1050/duel4Speed)):1;
+    const units=[...duel4.enemies,...duel4.heroes].sort((a,b)=>duel4Pos(a).y-duel4Pos(b).y);
+    // skill beams under units
+    if(fx&&fxAge<0.85&&fx.hits.length){
+      const sp=duel4Pos(fx.src);
+      fx.hits.forEach(h=>{ const tp=duel4Pos(h.t);
+        ctx.strokeStyle=h.heal?'rgba(74,222,128,.85)':fx.src.color; ctx.lineWidth=7; ctx.globalAlpha=0.85*(1-fxAge);
+        ctx.beginPath(); ctx.moveTo(sp.x,sp.y-70); ctx.quadraticCurveTo((sp.x+tp.x)/2,Math.min(sp.y,tp.y)-190,tp.x,tp.y-70); ctx.stroke(); ctx.globalAlpha=1;
+        ctx.fillStyle=h.heal?'#4ade80':fx.src.color; ctx.beginPath(); ctx.arc(tp.x,tp.y-70,20+Math.sin(t*18)*6,0,Math.PI*2); ctx.globalAlpha=.55; ctx.fill(); ctx.globalAlpha=1; });
+    }
+    units.forEach(u=>{
+      let p=duel4Pos(u); const dead=u.hp<=0;
+      const bob=dead?0:Math.sin(t*3.2+p.y)*6;
+      let dx=0,dy=bob,scale=1;
+      if(fx&&fx.src===u&&fx.hits.length&&fxAge<1){
+        const tp=duel4Pos(fx.hits[0].t), k=Math.sin(Math.min(1,fxAge*1.15)*Math.PI);
+        dx=(tp.x-p.x)*0.55*k; dy+=(tp.y-p.y)*0.55*k-34*k; scale=1+0.16*k;
+      }
+      const hit=fx&&fx.hits.find(h=>h.t===u);
+      if(hit&&fxAge<0.8){ dx+=(u.side==='hero'?-1:1)*16*Math.sin(fxAge*22)*(1-fxAge); }
+      const x=p.x+dx,y=p.y+dy,size=158*scale;
+      // shadow + team ring
+      ctx.fillStyle='rgba(0,0,0,.5)'; ctx.beginPath(); ctx.ellipse(p.x,p.y+8,72,16,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle=u.side==='hero'?'rgba(56,189,248,.9)':'rgba(239,68,68,.9)'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.ellipse(p.x,p.y+8,76,18,0,0,Math.PI*2); ctx.stroke();
+      ctx.save(); if(dead)ctx.globalAlpha=.3;
+      if(hit&&!hit.heal&&fxAge<0.5)ctx.filter='brightness(2.4) sepia(1) hue-rotate(-45deg)';
+      if(hit&&hit.heal&&fxAge<0.7)ctx.filter='brightness(1.7) drop-shadow(0 0 18px #4ade80)';
+      const im=duel4Img(u.sprite);
+      if(im&&im.complete&&im.naturalWidth){ ctx.save(); if(u.side==='enemy'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(im,-size/2,y-size,size,size);} else ctx.drawImage(im,x-size/2,y-size,size,size); ctx.restore(); }
+      else { ctx.font='110px serif'; ctx.textAlign='center'; ctx.fillText(u.icon,x,y-30); }
+      ctx.restore(); ctx.filter='none';
+      // name, race, HP bar above head (boss style)
+      ctx.textAlign='center'; ctx.font='900 25px system-ui'; ctx.fillStyle='#fff'; ctx.strokeStyle='#000'; ctx.lineWidth=5;
+      ctx.strokeText(u.name,x,y-size-42); ctx.fillText(u.name,x,y-size-42);
+      ctx.font='800 20px system-ui'; ctx.fillStyle=u.raceColor; ctx.strokeText(u.raceIcon+' '+u.race,x,y-size-16); ctx.fillText(u.raceIcon+' '+u.race,x,y-size-16);
+      const bw=150,pct=Math.max(0,u.hp/u.maxHp);
+      ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(x-bw/2,y-size+2,bw,16);
+      ctx.fillStyle=pct>.35?'#22c55e':'#ef4444'; ctx.fillRect(x-bw/2+2,y-size+4,(bw-4)*pct,12);
+      if(u.shield>0){ ctx.fillStyle='#38bdf8'; ctx.fillRect(x-bw/2+2,y-size+20,Math.min(bw-4,u.shield/u.maxHp*(bw-4)),6); }
+      ctx.font='800 19px system-ui'; ctx.fillStyle='#e2e8f0'; ctx.strokeText(fmt(Math.max(0,u.hp))+' / '+fmt(u.maxHp),x,y+38); ctx.fillText(fmt(Math.max(0,u.hp))+' / '+fmt(u.maxHp),x,y+38);
+      if(hit&&fxAge<0.95){ ctx.font='900 40px system-ui'; ctx.fillStyle=hit.heal?'#86efac':'#fca5a5';
+        const fy=y-size-70-fxAge*56; ctx.strokeText((hit.heal?'+':'-')+fmt(hit.amt),x,fy); ctx.fillText((hit.heal?'+':'-')+fmt(hit.amt),x,fy); }
+    });
+    if(fx&&fx.banner&&fxAge<0.9){ ctx.textAlign='center'; ctx.font='900 38px system-ui'; ctx.fillStyle='#fde68a'; ctx.strokeStyle='#000'; ctx.lineWidth=7;
+      ctx.strokeText(fx.banner,390,74); ctx.fillText(fx.banner,390,74); }
+    ctx.textAlign='center'; ctx.font='900 30px system-ui'; ctx.fillStyle='rgba(248,113,113,.9)'; ctx.fillText('VS',390,560);
+    const m=document.getElementById('duel4Modal');
+    if(m&&m.classList.contains('open')) duel4Raf=requestAnimationFrame(duel4Draw);
   }
   function duel4Render(logLine, acting){
     const sub=document.getElementById('duel4Sub'), log=document.getElementById('duel4Log');
     if (!sub||!duel4) return;
-    sub.textContent = `Tier ${state.duel4.tier} • Menang ${state.duel4.wins}x • Bertarung bergiliran, tanpa server`;
-    const banner=document.getElementById('duel4Banner');
-    if (banner) banner.textContent = (duel4.fx && duel4.fx.banner) ? duel4.fx.banner : '';
+    sub.textContent = `Tier ${state.duel4.tier} • Menang ${state.duel4.wins}x • Arena nyata bergiliran seperti lawan boss`;
     document.querySelectorAll('[data-duel4-race]').forEach(sel=>{ sel.value = state.duel4.races[+sel.dataset.duel4Race]; sel.disabled = !!(duel4 && duel4.running); });
-    document.getElementById('duel4Heroes').innerHTML = duel4.heroes.map(u=>duel4UnitHtml(u,u===acting)).join('');
-    document.getElementById('duel4Enemies').innerHTML = duel4.enemies.map(u=>duel4UnitHtml(u,u===acting)).join('');
+    if(duel4.fx) duel4.fx.at=performance.now();
+    cancelAnimationFrame(duel4Raf); duel4Raf=requestAnimationFrame(duel4Draw);
     if (logLine){ log.innerHTML += logLine+'<br>'; log.scrollTop = log.scrollHeight; }
   }
   function openDuel4(){ duel4Ensure(); document.getElementById('duel4Modal').classList.add('open'); if(!duel4||duel4.done) duel4Build(); else duel4Render(); }
