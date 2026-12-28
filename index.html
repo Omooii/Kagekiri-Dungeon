@@ -2092,6 +2092,36 @@
   .skill-hex.ready{filter:drop-shadow(0 0 7px rgba(253,224,71,.95));animation:hexReady 1s ease-in-out infinite}
   @keyframes hexReady{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
   .skill-hex.locked{filter:grayscale(1);opacity:.55}
+
+  /* ===== BOSS ARENA PENUH (Tatang 28 Des): hanya XP/HP/MP/skill saat tarung boss ===== */
+  body.boss-fight .top-hud,
+  body.boss-fight .panel-area,
+  body.boss-fight .bottom-nav,
+  body.boss-fight .lane-progress-strip,
+  body.boss-fight .stage-banner,
+  body.boss-fight .world-ticker,
+  body.boss-fight #btnBossTop,
+  body.boss-fight .starter-buy-under-boss{display:none !important}
+  body.boss-fight .arena-wrap{flex:1 1 auto !important;min-height:0 !important;border-bottom:none !important}
+  body.boss-fight .boss-hud-bar{top:10px !important}
+  body.boss-fight .orb-strip{padding:18px 14px calc(10px + env(safe-area-inset-bottom)) !important;gap:12px !important}
+  body.boss-fight .orb{width:64px !important;height:64px !important}
+  body.boss-fight .skill-hex{width:56px;height:64px}
+  body.boss-fight .skill-hex-row{gap:9px;margin-top:7px}
+  body.boss-fight .exp-bar{height:14px !important}
+
+  /* ===== ARENA LUAS BIASA (Tatang 28 Des): sama seperti boss, 4 skill terus ===== */
+  body.arena-wide .panel-area{display:none !important}
+  body.arena-wide.show-panel .panel-area{display:block !important}
+  body.arena-wide .arena-wrap{flex:1 1 auto !important;min-height:0 !important}
+  body.arena-wide .skill-hex-row{display:flex}
+  body.arena-wide .orb{width:58px !important;height:58px !important}
+  body.arena-wide .skill-hex{width:52px;height:60px}
+  body.arena-wide .skill-hex-row{gap:9px;margin-top:7px}
+  body.arena-wide .orb-strip{padding:16px 14px 8px !important;gap:12px !important}
+  #btnTogglePanel{display:none;position:absolute;right:8px;bottom:118px;z-index:47;background:rgba(12,10,20,.82);border:1.5px solid #f5b942;color:#fde68a;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+  body.arena-wide #btnTogglePanel{display:block}
+  body.boss-fight #btnTogglePanel{display:none !important}
   .skill-hex.nomana .hex-inner{filter:grayscale(.7) brightness(.65)}
 
 </style>
@@ -2157,6 +2187,7 @@
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
+    <button id="btnTogglePanel" type="button">🎒 Gear</button>
     <div class="boss-hud-bar" id="bossHudBar">
       <div class="bhb-top">
         <span id="bhbName">👹 Iron Horn Warden</span>
@@ -5366,9 +5397,24 @@
 
   // ===== BOSS FIGHT UI: timer + skill hexagon row =====
   let bossFightKey = '', bossFightT0 = 0, skillHexSig = '';
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'btnTogglePanel') {
+      document.body.classList.toggle('show-panel');
+      e.target.textContent = document.body.classList.contains('show-panel') ? '✕ Tutup' : '🎒 Gear';
+      requestAnimationFrame(() => { try { resizeCanvas(); } catch(err){} });
+    }
+  });
   function updateBossFightUI(aliveBosses) {
     const inBoss = aliveBosses.length > 0;
+    const wasBoss = document.body.classList.contains('boss-fight');
     document.body.classList.toggle('boss-fight', inBoss);
+    const gearViewEl = document.getElementById('view-gear');
+    const inDungeon = !!(gearViewEl && gearViewEl.classList.contains('active'));
+    const wide = inDungeon && !inBoss;
+    const wasWide = document.body.classList.contains('arena-wide');
+    document.body.classList.toggle('arena-wide', wide);
+    if (!wide) document.body.classList.remove('show-panel');
+    if (wasBoss !== inBoss || wasWide !== wide) requestAnimationFrame(() => { try { resizeCanvas(); } catch(e){} });
     const timerEl = document.getElementById('bhbTimer');
     if (inBoss) {
       const key = state.bossStage + ':' + state.stageNum + ':' + aliveBosses.map(b => b.name).join('+');
@@ -5377,7 +5423,7 @@
       if (timerEl) timerEl.textContent = '⏱ ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
     } else { bossFightKey = ''; if (timerEl) timerEl.textContent = '⏱ 00:00'; }
     const row = document.getElementById('skillHexRow');
-    if (!row || !inBoss) return;
+    if (!row || (!inBoss && !wide)) return;
     const sig = state.equippedBar.join(',') + '|' + state.level;
     if (sig !== skillHexSig) {
       skillHexSig = sig;
