@@ -2774,7 +2774,11 @@
     },
     fire: () => {
       if (muted || !audioCtx) return;
-      // Api: semburan + crackle + dentuman rendah
+      // Api: tebasan sranggg (ring baja menyapu) + wouub (whoosh api) + crackle
+      playNoise(0.22, 5200, 900, 2.4, 0.46, 'bandpass');
+      playTone(2600, 900, 0.20, 'triangle', 0.20);
+      playNoise(0.45, 380, 1400, 1.6, 0.40, 'bandpass', masterSfx, 0.05);
+      playNoise(0.40, 1400, 300, 1.4, 0.36, 'bandpass', masterSfx, 0.28);
       playNoise(0.55, 900, 180, 0.9, 0.50, 'lowpass');
       playNoise(0.35, 2600, 700, 1.4, 0.28, 'bandpass', masterSfx, 0.03);
       [0.05,0.13,0.22,0.31].forEach(d=>playNoise(0.05, 3800, 1200, 2.5, 0.16, 'highpass', masterSfx, d));
@@ -2782,12 +2786,12 @@
     },
     lightning: () => {
       if (muted || !audioCtx) return;
-      // Petir: crack tajam + zap turun + guntur
-      playNoise(0.10, 8000, 2000, 1.2, 0.55, 'highpass');
-      playTone(3200, 420, 0.22, 'sawtooth', 0.22);
-      playTone(2400, 300, 0.18, 'square', 0.10, 0.04);
-      playNoise(0.45, 500, 70, 0.8, 0.42, 'lowpass', masterSfx, 0.06);
-      playTone(90, 30, 0.5, 'sine', 0.36, 0.06);
+      // Petir criiiittttttt: crackle listrik panjang berderak + guntur
+      playNoise(0.08, 9000, 3000, 1.0, 0.55, 'highpass');
+      for (let i=0;i<9;i++) playNoise(0.045, 7000-i*450, 2600, 2.6, 0.34, 'highpass', masterSfx, 0.05+i*0.055);
+      playTone(3400, 500, 0.55, 'triangle', 0.14);
+      playNoise(0.5, 480, 65, 0.8, 0.44, 'lowpass', masterSfx, 0.10);
+      playTone(88, 29, 0.55, 'sine', 0.38, 0.10);
     },
     freeze: () => {
       if (muted || !audioCtx) return;
