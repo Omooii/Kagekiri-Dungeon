@@ -1139,6 +1139,80 @@
   }
   .skill-card.equipped .skill-badge { background: #f5b942; color: #1c1200; }
 
+
+  /* ===== SKILL DRAFT (Tatang 29 Des: Basic/Core/Control/Awakening/Ultimate/Passive) ===== */
+  .draft-wrap{background:linear-gradient(180deg,#3b2a5e,#241a3d 30%,#e8d9b0 30.5%,#f3e5bd);border:3px solid #5b4326;border-radius:14px;overflow:hidden}
+  .draft-head{padding:10px 10px 8px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,rgba(192,132,252,.55),transparent 65%)}
+  .draft-gem{font-size:34px;filter:drop-shadow(0 0 10px #c084fc)}
+  .draft-title{font-size:20px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 0 #000}
+  .draft-power{font-size:15px;font-weight:900;color:#fde68a}
+  .draft-power .up{color:#4ade80}
+  .draft-body{padding:8px}
+  .draft-row{display:grid;grid-template-columns:58px 1fr 1fr 1fr;gap:6px;align-items:stretch;padding:6px 0;border-bottom:2px solid rgba(91,67,38,.45)}
+  .draft-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3f2d14;font-weight:900;font-size:11px;text-align:center}
+  .draft-cat .dc-ico{font-size:22px;background:#6b5a44;color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+  .draft-cell{position:relative;border:2px solid #8a6d3b;border-radius:10px;background:rgba(255,251,235,.75);padding:6px 2px 4px;text-align:center;cursor:pointer;color:#3f2d14;min-height:74px}
+  .draft-cell .hex{width:44px;height:44px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(180deg,#475569,#1e293b);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);overflow:hidden}
+  .draft-cell .hex img{width:100%;height:100%;object-fit:cover}
+  .draft-cell .dname{font-size:9px;font-weight:800;line-height:1.15;margin-top:3px;min-height:20px}
+  .draft-cell .dtag{font-size:10px;font-weight:900}
+  .draft-cell.equipped{border-color:#16a34a;background:#dcfce7;box-shadow:0 0 0 2px rgba(22,163,74,.35)}
+  .draft-cell.equipped .dtag{color:#15803d}
+  .draft-cell.locked{opacity:.75;filter:grayscale(.5)}
+  .draft-cell.locked .dtag{color:#57534e}
+  .draft-passive{background:linear-gradient(180deg,#57534e,#44403c);border-radius:10px;padding:8px;margin-top:8px;color:#fff}
+  .draft-passive h4{margin:0 0 6px;text-align:center;font-size:13px;letter-spacing:1px}
+  .draft-passive-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .draft-rune{margin-top:8px;background:rgba(255,251,235,.85);border:2px solid #8a6d3b;border-radius:8px;padding:6px 8px;color:#3f2d14;font-size:11px;font-weight:800}
+  /* ===== BLESSING cooldown + gulungan (Tatang 29 Des) ===== */
+  .bless-card{border:3px solid #5b4326;border-radius:12px;overflow:hidden;background:#e8d9b0;color:#3f2d14}
+  .bless-head{background:linear-gradient(180deg,#7c6a4f,#5b4a33);color:#fde68a;text-align:center;font-weight:900;font-size:17px;padding:7px;letter-spacing:1px}
+  .bless-body{padding:8px}
+  .bless-wallet{display:flex;gap:8px;font-weight:900;font-size:13px;margin-bottom:6px}
+  .bless-lv{display:flex;justify-content:space-between;background:#f3e5bd;border:2px solid #b39b63;border-radius:6px;padding:5px 8px;font-weight:900;font-size:12px;margin-bottom:6px}
+  .bless-lv .next{color:#ea580c}
+  .bless-odds{width:100%;border-collapse:collapse;font-size:12px;font-weight:800;margin-bottom:6px}
+  .bless-odds td{padding:3px 6px;border-bottom:1px solid rgba(91,67,38,.3)}
+  .bless-odds td:nth-child(2),.bless-odds td:nth-child(3){text-align:right}
+  .bless-cost{text-align:center;font-weight:900;font-size:13px;margin:6px 0}
+  .bless-btn{display:block;width:100%;border:2px solid #7c2d12;border-radius:10px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;font-weight:900;font-size:15px;padding:9px;cursor:pointer;box-shadow:0 3px 0 #7c2d12}
+  .bless-btn:disabled{opacity:.55}
+  .bless-btn.green{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:#14532d;box-shadow:0 3px 0 #14532d}
+  .bless-btn.grey{background:linear-gradient(180deg,#a8a29e,#78716c);border-color:#44403c;box-shadow:0 3px 0 #44403c}
+  .bless-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .scroll-picker{background:#c9a86a;border:3px solid #5b4326;border-radius:12px;padding:10px;margin-top:8px;text-align:center}
+  .scroll-picker h4{margin:0 0 6px;font-size:16px}
+  .scroll-count{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:17px}
+  .scroll-count button{width:42px;height:36px;font-size:20px;font-weight:900;border-radius:8px;border:2px solid #7c2d12;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;cursor:pointer}
+  .scroll-count .val{background:#fff7e0;border:2px solid #8a6d3b;border-radius:6px;padding:5px 16px;min-width:96px}
+  /* ===== AUTO BATTLE menu ===== */
+  .ab-card{max-width:330px;width:92vw}
+  .ab-sec{margin:10px 0;text-align:left}
+  .ab-sec h4{margin:0 0 6px;color:#fde68a;font-size:13px;letter-spacing:.6px}
+  .ab-check{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1.5px solid #475569;border-radius:9px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font-size:13px;font-weight:700;color:#e2e8f0}
+  .ab-check input{width:20px;height:20px;accent-color:#f59e0b;flex-shrink:0}
+  .ab-check small{display:block;color:#94a3b8;font-weight:600;font-size:11px}
+
+
+  /* ===== WARDROBE Transmogrify grid (Tatang 29 Des) ===== */
+  .ward-wrap{background:linear-gradient(180deg,#2b2118,#1c1410);border:3px solid #8a6d3b;border-radius:14px;padding:10px;color:#f5e6c8}
+  .ward-head{display:flex;gap:10px;align-items:center}
+  .ward-preview{width:86px;height:96px;object-fit:contain;background:radial-gradient(circle,#5b4326,#241a10);border:2px solid #b39b63;border-radius:12px}
+  .ward-cats{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+  .ward-cat{border:2px solid #8a6d3b;background:#3a2c1c;color:#f5e6c8;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:900;cursor:pointer}
+  .ward-cat.active{background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff;border-color:#fde68a}
+  .ward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .ward-item{position:relative;border:2.5px solid #6b5a44;border-radius:11px;background:linear-gradient(180deg,#3f3a33,#292524);padding:8px 2px 6px;text-align:center;cursor:pointer;color:#f5e6c8;min-height:86px}
+  .ward-item .wi-ico{font-size:30px;line-height:1.15;display:flex;align-items:center;justify-content:center;height:40px}
+  .ward-item .wi-ico img{width:40px;height:40px;object-fit:contain}
+  .ward-item .wi-name{font-size:9px;font-weight:800;line-height:1.15;min-height:20px}
+  .ward-item .wi-tag{font-size:9px;font-weight:900}
+  .ward-item.selected{border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.4)}
+  .ward-item.selected .wi-tag{color:#4ade80}
+  .ward-item.locked{opacity:.62;filter:grayscale(.7)}
+  .ward-item.locked .wi-tag{color:#d6d3d1}
+  .ward-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
   /* Adventure View */
   .chapter-card {
     background: var(--bg-card);
@@ -2330,7 +2404,7 @@
         <div class="ctrl-cluster">
           <button class="ctrl-sq-btn" id="btnSavedDrop" aria-label="Lihat Drop" title="Lihat Drop Gear" style="display:none;background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a;color:#fff;position:relative;">🎁<span class="crown-badge" id="dropBadge" style="display:flex;background:#ef4444;">1</span></button>
           <button class="ctrl-sq-btn" id="btnSpeedToggle" aria-label="Kecepatan" title="Kecepatan bertarung">x1</button>
-          <button class="ctrl-sq-btn active" id="btnAutoCycle" aria-label="Auto Skill" title="Auto Skill">↻</button>
+          <button class="ctrl-sq-btn active" id="btnAutoCycle" aria-label="Auto Battle" title="Auto Battle">🤖</button>
           <button class="ctrl-sq-btn" id="btnBossCrown" aria-label="Honor Title" title="Honor Title">👑<span class="crown-badge" id="crownBadge">!</span></button>
         </div>
       </div>
@@ -2462,6 +2536,32 @@
   </div>
 
   <!-- SKILL DETAILS MODAL -->
+  
+  <!-- AUTO BATTLE MENU (Tatang 29 Des: Battle / Cost / Speed checkboxes + Save) -->
+  <div class="modal-backdrop" id="autoBattleModal" style="z-index:66">
+    <div class="skill-modal-card ab-card">
+      <button class="modal-x" id="btnCloseAutoBattle">✕</button>
+      <div class="gm-title" style="font-size:17px">🤖 Auto Battle</div>
+      <div style="font-size:11px;color:#94a3b8">Centang pilihanmu, lalu tekan Save.</div>
+      <div class="ab-sec"><h4>⚔️ BATTLE</h4>
+        <label class="ab-check"><input type="checkbox" id="abAutoSkill"><span>Auto Skill<small>Skill keluar sendiri saat cooldown selesai</small></span></label>
+        <label class="ab-check"><input type="checkbox" id="abAdvance"><span>Auto Lanjut Lane<small>Mati = farming di lane ini terus</small></span></label>
+      </div>
+      <div class="ab-sec"><h4>💰 COST</h4>
+        <label class="ab-check"><input type="checkbox" id="abHematMp"><span>Hemat MP<small>Auto skill simpan cadangan 25 MP</small></span></label>
+        <label class="ab-check"><input type="checkbox" id="abAutoPotion"><span>Ramuan Otomatis<small>Pakai 🧪 saat HP di bawah 30%</small></span></label>
+        <label class="ab-check"><input type="checkbox" id="abAutoSell"><span>Auto Jual Gear Lemah<small>Drop lebih lemah langsung jadi Gold</small></span></label>
+      </div>
+      <div class="ab-sec"><h4>⚡ SPEED</h4>
+        <label class="ab-check"><input type="checkbox" id="abSpeed2x"><span>Kecepatan x2<small>Mati = x1 normal</small></span></label>
+      </div>
+      <div class="gm-actions">
+        <button class="btn-sm" id="btnCancelAutoBattle" style="background:#334155;border-color:#64748b">Batal</button>
+        <button class="btn-sm gold" id="btnSaveAutoBattle">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="skillModal">
     <div class="skill-modal-card">
       <div class="gm-rarity" id="smSlot" style="color:#f5b942">CORE SKILL</div>
@@ -3200,6 +3300,8 @@
     { id:'pack_sakura', label:'🌸 Paket Sakura', desc:'Paket skin bunga sakura — katalog siap, belum dijual.', locked:true, price:null },
   ];
   function skinTierIdx(slotKey) {
+    const w = state.wardrobe && state.wardrobe[slotKey];
+    if (w) { const wi = RARITIES.findIndex(r => r.key === w); if (wi >= 0) return wi; }
     const g = state.gear && state.gear[slotKey];
     return g ? Math.max(0, RARITIES.findIndex(r => r.key === g.rarity)) : 0;
   }
@@ -3342,10 +3444,21 @@
     ctx.restore();
   }
   let _profileOrigSrc=null;
+  function petPortraitUri(id){ try { return PET_PORTRAITS[id] || null; } catch (_) { return null; } }
+  function profileAvatarPetId(){
+    const v = state.profileAvatar || 'hero';
+    if (!v.startsWith('pet:')) return null;
+    const id = v.slice(4);
+    const owned = state.companion && state.companion.pets && state.companion.pets[id] && state.companion.pets[id].owned;
+    return owned && petPortraitUri(id) ? id : null;
+  }
   function renderProfileGear(){
     const el=document.getElementById('profileGearOverlay'); if(!el) return;
     const pimg=document.getElementById('heroProfileImg');
     if(pimg&&_profileOrigSrc===null)_profileOrigSrc=pimg.src;
+    const _petAv = profileAvatarPetId();
+    if (_petAv && pimg) { const uri = petPortraitUri(_petAv); if (pimg.src !== uri) pimg.src = uri; el.innerHTML='';
+      const av=document.getElementById('heroProfileAvatar'); if(av)av.title='Profil — Avatar Pet'; return; }
     const th=tierHeroImg();
     if(th&&pimg){ if(pimg.src!==TIER_HERO_URIS[th.idx])pimg.src=TIER_HERO_URIS[th.idx]; el.innerHTML='';
       const av=document.getElementById('heroProfileAvatar');
@@ -3478,7 +3591,16 @@
     const on=state.skinLiveGear!==false;
     const th=on?tierHeroImg():null;
     const pimg=document.getElementById('heroProfileImg');
-    const imgSrc=th?TIER_HERO_URIS[th.idx]:(pimg?pimg.src:'');
+    const _petAv2 = profileAvatarPetId();
+    const imgSrc=_petAv2?petPortraitUri(_petAv2):(th?TIER_HERO_URIS[th.idx]:(pimg&&_profileOrigSrc?_profileOrigSrc:(pimg?pimg.src:'')));
+    const _petDefs=[['fox','🦊 Kitsune',250],['tiger','🐯 Kurogane',380],['wolf','🐺 Fenrir',320]];
+    const _avatarPicker=`<div style="font-size:12px;color:#fde68a;font-weight:800;margin:10px 0 4px">🖼️ Avatar Profil</div>
+      <div class="profile-skin-row">
+        <button class="btn-sm ${!_petAv2?'gold':''}" data-avatar="hero" type="button">⚔️ Hero</button>
+        ${_petDefs.map(([id,lbl,price])=>{ const owned=state.companion&&state.companion.pets&&state.companion.pets[id]&&state.companion.pets[id].owned;
+          return `<button class="btn-sm ${_petAv2===id?'gold':''}" data-avatar="pet:${id}" type="button" ${owned?'':'disabled style="opacity:.55"'}>${owned?lbl:'🔒 '+lbl+' 💎'+price}</button>`; }).join('')}
+      </div>
+      <div style="font-size:11px;color:#98a2bd;margin-top:4px">Avatar bisa Hero atau Pet yang sudah dimiliki. Pilihan tersimpan.</div>`;
     const skin=getHeroSkin();
     const cls=(document.getElementById('uiHeroClass')||{}).textContent||'Kagekiri';
     let power=''; try{ power=fmt(calcStats().power); }catch(_){ power=(document.getElementById('uiPower')||{}).textContent||''; }
@@ -3494,7 +3616,7 @@
         <button class="btn-sm ${on?'gold':''}" id="btnProfileSkinOn" type="button">👕 Skin Hidup ON</button>
         <button class="btn-sm ${on?'':'gold'}" id="btnProfileSkinOff" type="button">Karakter Awal OFF</button>
       </div>
-      <div style="font-size:11px;color:#98a2bd;margin-top:8px">Pilihan tersimpan otomatis. Nanti skin permanen (mis. Assassin) tampil di katalog Transmogrify.</div>` + profileExtrasHtml();
+      <div style="font-size:11px;color:#98a2bd;margin-top:8px">Pilihan tersimpan otomatis. Nanti skin permanen (mis. Assassin) tampil di katalog Transmogrify.</div>` + _avatarPicker + profileExtrasHtml();
     const setSkin=(wantOn)=>{
       if((state.skinLiveGear!==false)===wantOn){ renderHeroProfile(); return; }
       toggleSkinLiveGear(); renderHeroProfile();
@@ -3503,6 +3625,9 @@
     const bOff=document.getElementById('btnProfileSkinOff');
     if(bOn) bOn.addEventListener('click',()=>{ ensureAudio(); setSkin(true); });
     if(bOff) bOff.addEventListener('click',()=>{ ensureAudio(); setSkin(false); });
+    body.querySelectorAll('[data-avatar]').forEach(b=>b.addEventListener('click',()=>{ ensureAudio();
+      state.profileAvatar=b.dataset.avatar; saveGame(); renderHeroProfile(); updateUI();
+      toast(state.profileAvatar==='hero'?'🖼️ Avatar profil: Hero':'🖼️ Avatar profil: Pet!'); }));
     bindProfileExtras();
   }
   function openHeroProfile(){
@@ -3549,6 +3674,12 @@
   ];
 
 
+  const PASSIVE_SKILLS = [
+    { id: 'rune_api', name: 'Rune Api', ico: '🔥', unlockLv: 20, desc: 'ATK +6%', atk: 6, hp: 0, def: 0 },
+    { id: 'rune_jiwa', name: 'Rune Jiwa', ico: '💚', unlockLv: 30, desc: 'HP +8%', atk: 0, hp: 8, def: 0 },
+    { id: 'rune_baja', name: 'Rune Baja', ico: '🛡️', unlockLv: 45, desc: 'DEF +8%', atk: 0, hp: 0, def: 8 },
+  ];
+  function passiveBonus() { const b = { atk: 0, hp: 0, def: 0 }; PASSIVE_SKILLS.forEach(p => { if ((state.passiveEquipped || []).includes(p.id) && state.level >= p.unlockLv) { b.atk += p.atk; b.hp += p.hp; b.def += p.def; } }); return b; }
   const SKILL_ICON_URIS = {
     vortex: "assets/img-273ef400857a.jpg",
     cross: "assets/img-b68ec6bb425f.jpg",
@@ -3731,6 +3862,11 @@
     pendingGear: null,
     dropQueue: [],
     training: { atk: 0, hp: 0, def: 0, luck: 0 },
+    gulungan: 12, blessingUpgrade: null, // Blessing cooldown + scroll (29 Des)
+    passiveEquipped: ['rune_api', 'rune_jiwa', 'rune_baja'],
+    autoBattle: { advance: true, hematMp: false, autoPotion: true },
+    wardrobe: {}, wardrobeUnlocked: {}, profileAvatar: 'hero', // 'hero' | 'pet:fox|tiger|wolf'
+    battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, // Battle Stone: maju lane -1, check-in harian +20
     gear: {},
     hero: {
       x: 110,
@@ -4045,6 +4181,7 @@
       else if(state.buildPath==='benteng'){def=Math.round(def*1.20); maxHp=Math.round(maxHp*1.20); block+=5;}
       else if(state.buildPath==='kilat'){aspd+=10; crit+=8; dodge+=5;}
     }
+    { const _rb = passiveBonus(); atk = Math.round(atk * (1 + _rb.atk / 100)); maxHp = Math.round(maxHp * (1 + _rb.hp / 100)); def = Math.round(def * (1 + _rb.def / 100)); } // Rune Passive draft
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -4092,7 +4229,9 @@
         mythRelics: state.mythRelics,
         mythClears: state.mythClears,
         skillLevels: state.skillLevels,
-        companion: state.companion,
+        gulungan: state.gulungan || 0, blessingUpgrade: state.blessingUpgrade || null,
+        passiveEquipped: state.passiveEquipped || [], wardrobe: state.wardrobe || {}, wardrobeUnlocked: state.wardrobeUnlocked || {}, autoBattle: state.autoBattle || { advance: true, hematMp: false, autoPotion: true },
+                companion: state.companion, profileAvatar: state.profileAvatar || 'hero', battleStones: state.battleStones || 0, battleStoneCheckin: state.battleStoneCheckin || '', battleStoneRefillAt: state.battleStoneRefillAt || 0,
         cosmeticAura: state.cosmeticAura,
         footAuras: state.footAuras,
         guild: state.guild,
@@ -4179,11 +4318,21 @@
       if (typeof p.autoSellWeak === 'boolean') state.autoSellWeak = p.autoSellWeak;
       if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const pets = {}; ['fox','tiger','wolf'].forEach(id => { const src = (p.companion.pets && typeof p.companion.pets[id] === 'object') ? p.companion.pets[id] : {}; const sk = (src.skills && typeof src.skills === 'object') ? src.skills : {}; pets[id] = { owned: !!src.owned, level: Math.max(1, Math.min(30, Math.floor(src.level) || 1)), skills: { a1: Math.max(1, Math.min(10, Math.floor(sk.a1) || 1)), a2: Math.max(1, Math.min(10, Math.floor(sk.a2) || 1)), p1: Math.max(1, Math.min(10, Math.floor(sk.p1) || 1)), p2: Math.max(1, Math.min(10, Math.floor(sk.p2) || 1)) } }; }); if (!!p.companion.owned || !!p.companion.active || cd.includes(1)) pets.fox.owned = true; let activeId = (typeof p.companion.activeId === 'string' && pets[p.companion.activeId] && pets[p.companion.activeId].owned) ? p.companion.activeId : null; if (!activeId && p.companion.active && pets.fox.owned) activeId = 'fox'; state.companion = { owned: Object.values(pets).some(x => x.owned), active: !!activeId, activeId, claimedDays: cd, pets }; }
       if (typeof p.cosmeticAura === 'string') state.cosmeticAura = p.cosmeticAura;
+      if (typeof p.profileAvatar === 'string') state.profileAvatar = p.profileAvatar;
+      if (typeof p.battleStones === 'number') state.battleStones = Math.max(0, p.battleStones|0);
+      if (typeof p.battleStoneCheckin === 'string') state.battleStoneCheckin = p.battleStoneCheckin;
+      if (typeof p.battleStoneRefillAt === 'number') state.battleStoneRefillAt = p.battleStoneRefillAt;
       if (p.footAuras && typeof p.footAuras === 'object') { const ow={}; ['api','cahaya','petir'].forEach(k=>{ if(p.footAuras.owned && p.footAuras.owned[k]) ow[k]=true; }); state.footAuras = { owned:ow, equipped:(p.footAuras.equipped && ow[p.footAuras.equipped]) ? p.footAuras.equipped : null }; }
       if (p.guild && typeof p.guild === 'object') state.guild = p.guild;
       if (p.mythRelics && typeof p.mythRelics === 'object') state.mythRelics = { kitsune: Math.max(0,p.mythRelics.kitsune|0), phoenix: Math.max(0,p.mythRelics.phoenix|0), dragon: Math.max(0,p.mythRelics.dragon|0) };
       if (p.mythClears && typeof p.mythClears === 'object') state.mythClears = { kitsune: Math.max(0,p.mythClears.kitsune|0), phoenix: Math.max(0,p.mythClears.phoenix|0), dragon: Math.max(0,p.mythClears.dragon|0) };
       if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
+      if (typeof p.gulungan === 'number') state.gulungan = Math.max(0, p.gulungan|0);
+      if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0 };
+      if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.filter(x => ['rune_api','rune_jiwa','rune_baja'].includes(x));
+      if (p.wardrobe && typeof p.wardrobe === 'object') state.wardrobe = p.wardrobe;
+      if (p.wardrobeUnlocked && typeof p.wardrobeUnlocked === 'object') state.wardrobeUnlocked = p.wardrobeUnlocked;
+      if (p.autoBattle && typeof p.autoBattle === 'object') state.autoBattle = { advance: p.autoBattle.advance !== false, hematMp: !!p.autoBattle.hematMp, autoPotion: !!p.autoBattle.autoPotion };
       if (typeof p.skinLiveGear === 'boolean') state.skinLiveGear = p.skinLiveGear;
       if (typeof p.uid === 'string') state.uid = p.uid;
       if (typeof p.server === 'number') state.server = p.server;
@@ -5030,6 +5179,7 @@
     const rarity = rollRarity();
     const lv = gearLevelForDrop(false);
     state.pendingGear = makeGear(slotObj, lv, rarity);
+    unlockWardrobeSkin(state.pendingGear, true);
     SFX.forge();
     openGearModal(state.pendingGear);
     updateUI();
@@ -5075,6 +5225,7 @@
     if (isBoss) rarity = RARITIES[rarityBand().hi]; // Boss: tier atas band saat ini pasti
     const lv = gearLevelForDrop(isBoss);
     const newItem = makeGear(slotObj, lv, rarity);
+    unlockWardrobeSkin(newItem, true); // item didapat -> skin transmog terbuka (29 Des)
 
     addFloat(enemyX, canvasHeight * 0.44, `DROP: ${rarity.label}!`, rarity.color, 13);
     addBurst(enemyX, canvasHeight * 0.62, rarity.color, isBoss ? 18 : 10);
@@ -5159,6 +5310,7 @@
     const oldP = calcStats().power;
     const g = state.pendingGear;
     state.gear[g.slot] = g;
+    unlockWardrobeSkin(g, true);
     const newSt = calcStats();
     const delta = newSt.power - oldP;
     state.hero.maxHp = newSt.maxHp;
@@ -5467,49 +5619,62 @@
     if (ev.target.id === 'enchantModal') closeEnchantModal();
   });
 
+  const SKILL_DRAFT = [
+    { cat: 'Basic', ico: '⚔️', ids: ['impact_wave', 'triple_slash', 'heavy_slash'] },
+    { cat: 'Core', ico: '🌀', ids: ['rising_slash', 'cyclone_slash', 'line_drive'] },
+    { cat: 'Control', ico: '🎯', ids: ['coup_de_grace', 'finish_attack', 'infinity_edge'] },
+    { cat: 'Awakening', ico: '🌙', ids: ['moonlight_splitter', 'half_moon_slash'] },
+    { cat: 'Ultimate', ico: '👑', ids: ['moon_blade_dance', 'flash_stance'] },
+  ];
   function renderSkills() {
     sanitizeEquippedBar();
     const list = document.getElementById('skillList');
-    const tiers = [
-      { cls: 'Warrior', label: '⚔️ Warrior Base (Lv.5 – Lv.35)', color: '#fbbf24' },
-      { cls: 'Gladiator', label: '🔥 Gladiator (Lv.40 – Lv.60)', color: '#f87171' },
-      { cls: 'Lunar Knight', label: '🌙 Lunar Knight (Lv.65 – Lv.100)', color: '#60a5fa' },
-    ];
-    const relicBarHtml = `
-      <div class="relic-bar" style="margin-bottom:6px">
-        ${MYTH_BOSSES.map(mb => `
-          <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})">
-            <img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
-            <div class="rp-txt">${mb.relicName.replace('Relic ','')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-    list.innerHTML = relicBarHtml + tiers.map(tier => {
-      const items = SKILLS.filter(sk => sk.cls === tier.cls);
-      const rk = tier.cls === 'Lunar Knight' ? 'dragon' : tier.cls === 'Gladiator' ? 'phoenix' : 'kitsune';
-      return `
-        <div style="font-size:10px;font-weight:900;color:${tier.color};margin-top:4px;letter-spacing:0.4px">${tier.label} • <span style="color:#fde68a">${skillRelicLabel(rk)} x${(state.mythRelics && state.mythRelics[rk]) || 0}</span></div>
-        ${items.map(sk => {
-          const locked = state.level < sk.unlockLv;
-          const inBar = state.equippedBar.includes(sk.id);
-          const sLv = getSkillLv(sk.id);
-          const effMult = sk.mult * skillRelicBonus(sk.id);
-          return `
-            <div class="skill-card ${inBar && !locked ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-skill="${sk.id}">
-              <div class="skill-icon-box" style="border-color:${locked ? '#334155' : sk.color};">${skillImgTag(sk, locked, 20)}</div>
-              <div class="skill-info">
-                <div class="skill-title">${sk.name} <span style="font-size:10px;color:#38bdf8">Lv.${sLv}</span></div>
-                <div class="skill-sub">${Math.round(effMult * 100)}% ATK • ${sk.hits}x hit • CD ${sk.cd}s • MP ${sk.mp}</div>
-              </div>
-              <span class="skill-badge">${locked ? `Lv.${sk.unlockLv}` : inBar ? 'Active' : 'Equip'}</span>
-            </div>
-          `;
-        }).join('')}
-      `;
-    }).join('');
-
-    list.querySelectorAll('.skill-card').forEach(el => {
+    if (!list) return;
+    const st = calcStats();
+    const rb = passiveBonus();
+    const cell = (sk) => {
+      const locked = state.level < sk.unlockLv;
+      const inBar = state.equippedBar.includes(sk.id);
+      return `<button type="button" class="draft-cell ${inBar && !locked ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-skill="${sk.id}" title="${sk.name}">
+        <span class="hex">${locked ? '🔒' : skillImgTag(sk, false, 26)}</span>
+        <div class="dname">${sk.name}</div>
+        <div class="dtag">${locked ? 'Lv.' + sk.unlockLv : inBar ? 'Equipped' : 'Lv.' + getSkillLv(sk.id)}</div>
+      </button>`;
+    };
+    const relicBarHtml = `<div class="relic-bar" style="margin:6px 0 0">${MYTH_BOSSES.map(mb => `
+      <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})"><img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
+      <div class="rp-txt">${mb.relicName.replace('Relic ', '')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div></div>`).join('')}</div>`;
+    list.innerHTML = `<div class="draft-wrap">
+      <div class="draft-head"><div class="draft-gem">💎</div><div class="draft-title">Skill</div>
+      <div class="draft-power">⚔️ ${fmt(st.power)} <span class="up">▲ Bar ${state.equippedBar.length}/4</span></div>
+      <button type="button" class="btn-sm gold" id="btnAutoBattleMenu" style="margin-top:6px">🤖 Auto Battle</button></div>
+      <div class="draft-body">
+      ${SKILL_DRAFT.map(row => `<div class="draft-row"><div class="draft-cat"><span class="dc-ico">${row.ico}</span>${row.cat}</div>
+        ${row.ids.map(id => cell(SKILLS.find(s => s.id === id))).join('')}
+        ${'<div></div>'.repeat(3 - row.ids.length)}</div>`).join('')}
+      <div class="draft-passive"><h4>Passive</h4><div class="draft-passive-grid">
+        ${PASSIVE_SKILLS.map(p => { const locked = state.level < p.unlockLv; const on = (state.passiveEquipped || []).includes(p.id) && !locked;
+          return `<button type="button" class="draft-cell ${on ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-passive="${p.id}" title="${p.name}: ${p.desc}">
+          <span class="hex">${locked ? '🔒' : p.ico}</span><div class="dname">${p.name}<br>${p.desc}</div>
+          <div class="dtag">${locked ? 'Lv.' + p.unlockLv : on ? 'Equipped' : 'Pasang'}</div></button>`; }).join('')}
+      </div></div>
+      <div class="draft-rune">Rune Bonus:&nbsp; ATK ${rb.atk.toFixed(2)}%&nbsp;&nbsp; HP ${rb.hp.toFixed(2)}%&nbsp;&nbsp; DEF ${rb.def.toFixed(2)}%</div>
+      ${relicBarHtml}
+      </div></div>`;
+    const abBtn = document.getElementById('btnAutoBattleMenu');
+    if (abBtn) abBtn.addEventListener('click', () => { ensureAudio(); openAutoBattle(); });
+    list.querySelectorAll('[data-passive]').forEach(el => el.addEventListener('click', () => {
+      ensureAudio();
+      const p = PASSIVE_SKILLS.find(x => x.id === el.dataset.passive);
+      if (state.level < p.unlockLv) { toast(`🔒 ${p.name} terbuka di Lv.${p.unlockLv}`); return; }
+      state.passiveEquipped = state.passiveEquipped || [];
+      const i = state.passiveEquipped.indexOf(p.id);
+      if (i >= 0) { state.passiveEquipped.splice(i, 1); toast(`${p.name} dilepas.`); }
+      else { state.passiveEquipped.push(p.id); toast(`${p.name} Equipped (${p.desc})!`); }
+      const s2 = calcStats(); state.hero.maxHp = s2.maxHp; state.hero.hp = Math.min(state.hero.hp, s2.maxHp);
+      saveGame(); renderSkills(); updateUI();
+    }));
+    list.querySelectorAll('[data-skill]').forEach(el => {
       el.addEventListener('click', () => {
         ensureAudio();
         const sk = SKILLS.find(s => s.id === el.dataset.skill);
@@ -5526,25 +5691,18 @@
         document.getElementById('smMeta').textContent = `Lv.${sLv} • Damage: ${Math.round(effMult * 100)}% ATK (${sk.hits}x hit) • CD: ${sk.cd}s • MP: ${sk.mp} • Upgrade: +15%/Lv`;
         const upBtn = document.getElementById('btnUpgradeSkill');
         if (upBtn) {
-          upBtn.textContent = `✨ Upgrade (1 ${skillRelicLabel(rk).replace('Relic ','')}) [${rCnt}]`;
+          upBtn.textContent = `✨ Upgrade (1 ${skillRelicLabel(rk).replace('Relic ', '')}) [${rCnt}]`;
           upBtn.disabled = locked || rCnt < 1;
           upBtn.style.opacity = upBtn.disabled ? '0.55' : '1';
         }
         const btn = document.getElementById('btnEquipSkill');
-        if (locked) {
-          btn.disabled = true;
-          btn.textContent = `Terkunci (Lv.${sk.unlockLv})`;
-        } else {
-          btn.disabled = false;
-          btn.textContent = state.equippedBar.includes(sk.id) ? 'Gunakan Sekarang' : 'Pasang ke Bar';
-        }
+        if (locked) { btn.disabled = true; btn.textContent = `Terkunci (Lv.${sk.unlockLv})`; }
+        else { btn.disabled = false; btn.textContent = state.equippedBar.includes(sk.id) ? 'Gunakan Sekarang' : 'Pasang ke Bar'; }
         document.getElementById('skillModal').classList.add('open');
       });
     });
-
     renderSkillBar4();
   }
-
 
   // ===== BOSS FIGHT UI: timer + skill hexagon row =====
   let bossFightKey = '', bossFightT0 = 0, skillHexSig = '';
@@ -5625,13 +5783,36 @@
     });
   }
 
+  // ===== BATTLE STONE (Tatang 29 Des): check-in harian, habis = tidak bisa maju =====
+  const BSTONE_MAX = 99, BSTONE_CHECKIN = 20, BSTONE_BUY_GEMS = 20, BSTONE_BUY_AMT = 20;
+  function checkBattleStoneRefill() {
+    if ((state.battleStones || 0) <= 0 && state.battleStoneRefillAt && Date.now() >= state.battleStoneRefillAt) {
+      state.battleStones = BSTONE_CHECKIN; state.battleStoneRefillAt = 0;
+      toast('🪨 Battle Stone terisi lagi +20 (refill 24 jam)!');
+      saveGame(); return true;
+    }
+    return false;
+  }
+  function battleStoneCardHtml() {
+    checkBattleStoneRefill();
+    const today = new Date().toISOString().slice(0, 10);
+    const claimed = state.battleStoneCheckin === today;
+    const remainMs = (state.battleStones || 0) <= 0 && state.battleStoneRefillAt ? Math.max(0, state.battleStoneRefillAt - Date.now()) : 0;
+    const rh = Math.floor(remainMs / 3600000), rm = Math.floor(remainMs % 3600000 / 60000);
+    return `<div class="chapter-card" style="border-color:#f59e0b"><div>
+      <div class="chapter-title">🪨 Battle Stone: ${state.battleStones || 0}</div>
+      <div class="chapter-meta">Maju ke Lane berikutnya memakai 1 Battle Stone. Habis = tidak bisa maju, farming lane ini. Check-in harian +${BSTONE_CHECKIN}, beli ${BSTONE_BUY_AMT} = ${BSTONE_BUY_GEMS}💎, atau tunggu refill 24 jam${remainMs ? ` (sisa ${rh}j ${rm}m)` : ''}.</div>
+      </div><div style="display:flex;flex-direction:column;gap:5px">
+      <button class="btn-sm gold" id="btnBStoneCheckin" ${claimed ? 'disabled' : ''}>${claimed ? '✅ Check-in' : '📅 Check-in +' + BSTONE_CHECKIN}</button>
+      <button class="btn-sm" id="btnBStoneBuy">🪨 Beli +${BSTONE_BUY_AMT} (${BSTONE_BUY_GEMS}💎)</button></div></div>`;
+  }
   function renderChapters() {
     const el = document.getElementById('chapterList');
     const _today = new Date().toISOString().slice(0,10);
     const _dailyDone = state.dailyChallenge && state.dailyChallenge.date===_today && state.dailyChallenge.done;
     const _setBest = state._setBest||0;
     const _paths = [['seimbang','⚖️ Seimbang','tanpa bonus'],['api','🔥 Jalur Api','ATK +15% CRIT +5%'],['benteng','🛡️ Jalur Benteng','DEF/HP +20% BLOCK +5%'],['kilat','⚡ Jalur Kilat','ASPD +10% CRIT +8% DODGE +5%']];
-    const _panel = `
+    const _panel = battleStoneCardHtml() + `
       <div class="chapter-card"><div>
         <div class="chapter-title">🏆 Tantangan Harian — Boss Relic</div>
         <div class="chapter-meta">${_dailyDone?'Selesai hari ini. Kembali besok.':'Boss syarat hari ini (HP 1,5x boss lane tertinggimu). Menang: +1 Relic acak +50💎.'}</div>
@@ -5660,7 +5841,7 @@
       </div>
     `;
     }).join('');
-    el.querySelectorAll('button').forEach(btn => {
+    el.querySelectorAll('button[data-ch]').forEach(btn => {
       btn.addEventListener('click', () => {
         ensureAudio();
         const idx = Number(btn.dataset.ch);
@@ -5688,6 +5869,23 @@
   document.addEventListener('click', (ev) => {
     const bp = ev.target.closest && ev.target.closest('[data-path]');
     if (bp) { state.buildPath = bp.dataset.path; saveGame(); renderChapters(); updateUI(); toast('🎯 Build: ' + bp.textContent.trim().split('\n')[0]); return; }
+    if (ev.target.id === 'btnBStoneCheckin') {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.battleStoneCheckin === today) { toast('✅ Check-in hari ini sudah diambil. Kembali besok.'); return; }
+      state.battleStoneCheckin = today;
+      state.battleStones = Math.min(BSTONE_MAX, (state.battleStones || 0) + BSTONE_CHECKIN);
+      if (state.battleStones > 0) state.battleStoneRefillAt = 0;
+      toast(`📅 Check-in harian: +${BSTONE_CHECKIN} 🪨 Battle Stone (total ${state.battleStones})!`);
+      saveGame(); renderChapters(); updateUI(); return;
+    }
+    if (ev.target.id === 'btnBStoneBuy') {
+      if (state.gems < BSTONE_BUY_GEMS) { toast(`💎 Diamond kurang — beli Battle Stone perlu ${BSTONE_BUY_GEMS}💎, atau tunggu refill 24 jam / check-in besok.`); return; }
+      state.gems -= BSTONE_BUY_GEMS;
+      state.battleStones = Math.min(BSTONE_MAX, (state.battleStones || 0) + BSTONE_BUY_AMT);
+      if (state.battleStones > 0) state.battleStoneRefillAt = 0;
+      toast(`🪨 +${BSTONE_BUY_AMT} Battle Stone (total ${state.battleStones})!`);
+      saveGame(); renderChapters(); updateUI(); return;
+    }
     if (ev.target.id === 'btnDaily') {
       const today = new Date().toISOString().slice(0,10);
       if (state.dailyChallenge && state.dailyChallenge.date===today && state.dailyChallenge.done) { toast('✅ Tantangan hari ini sudah selesai.'); return; }
@@ -5710,7 +5908,6 @@
       { key: 'atk', title: 'ATK Training', desc: '+6 ATK per level', baseCost: 80 },
       { key: 'hp', title: 'HP Vitality', desc: '+45 Max HP per level', baseCost: 70 },
       { key: 'def', title: 'DEF Mastery', desc: '+3 DEF per level', baseCost: 75 },
-      { key: 'luck', title: 'Forge Luck', desc: 'Naikkan peluang tier atas band saat ini', baseCost: 110 },
     ];
     const el = document.getElementById('trainList');
     el.innerHTML = defs.map(d => {
@@ -7172,7 +7369,17 @@
             if (mode === 'red') {
               spawnWave(true);
             } else {
-              if (state.stageNum < MAX_LANES) {
+              checkBattleStoneRefill();
+              if (state.autoBattle && state.autoBattle.advance === false) {
+                toast(`🤖 Auto Lanjut Lane OFF — farming Lane ${state.stageNum} lagi.`);
+              } else if ((state.battleStones || 0) <= 0) {
+                if (!state.battleStoneRefillAt) state.battleStoneRefillAt = Date.now() + 24 * 3600000;
+                const _rh = Math.ceil((state.battleStoneRefillAt - Date.now()) / 3600000);
+                toast(`🪨 Battle Stone habis — tidak bisa maju Lane. Beli di Adventure, check-in harian, atau tunggu refill 24 jam (sisa ~${_rh} jam). Farming Lane ${state.stageNum}.`);
+                saveGame();
+              } else if (state.stageNum < MAX_LANES) {
+                state.battleStones -= 1;
+                if (state.battleStones <= 0) { state.battleStoneRefillAt = Date.now() + 24 * 3600000; toast('🪨 Battle Stone terakhir dipakai — refill 24 jam, atau beli/check-in di Adventure.'); }
                 state.stageNum += 1;
                 state.maxUnlockedLane = Math.max(state.maxUnlockedLane, state.stageNum);
                 const newChIdx = Math.min(CHAPTERS.length - 1, Math.floor((state.stageNum - 1) / LANES_PER_CHAPTER));
@@ -7229,13 +7436,18 @@
         // tidak, relatif terhadap tanah ia terlihat jalan mundur (bug Tatang).
         alive.forEach(e => { const ownStep = e.speed * dt * 0.55; e.x -= 108 * dt + ownStep; e.walkPhase += ownStep * 0.048; e._isMoving = true; });
       } else {
+        if (state.autoBattle && state.autoBattle.autoPotion && state.potions > 0 && state.hero.hp > 0 && state.hero.hp < state.hero.maxHp * 0.3 && Date.now() - (state._autoPotionAt || 0) > 3000) {
+          state._autoPotionAt = Date.now(); state.potions -= 1;
+          state.hero.hp = Math.min(state.hero.maxHp, state.hero.hp + Math.round(state.hero.maxHp * 0.5));
+          addFloat(state.hero.x, canvasHeight * 0.5, '🧪 Ramuan Otomatis +50% HP', '#4ade80', 13); saveGame();
+        }
         // Seamless AUTO-CAST Skills whenever cooldown hits 0 & enough MP
         if (state.autoSkillGap > 0) state.autoSkillGap = Math.max(0, state.autoSkillGap - dt);
         if (state.hero.stunTimer <= 0 && state.autoSkill && state.autoSkillGap <= 0 && alive.length > 0 && !state.pendingPortalMode) {
           sanitizeEquippedBar();
           const readyPool = state.equippedBar
             .map(id => SKILLS.find(s => s.id === id))
-            .filter(sk => sk && state.level >= sk.unlockLv && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp);
+            .filter(sk => sk && state.level >= sk.unlockLv && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp + ((state.autoBattle && state.autoBattle.hematMp) ? 25 : 0));
           if (readyPool.length > 0) {
             const chosen = readyPool[0];
             if (castActiveSkill(chosen.id)) {
@@ -7681,7 +7893,7 @@
           SFX.enemyDie();
           maybeDropLoot(e.kind === 'boss', e.x);
           state.totalKills += 1;
-          if (e.kind === 'boss') { state.totalBossKills += 1; state.shake = Math.max(state.shake, 13); state.speedlineTimer = Math.max(state.speedlineTimer, 0.7); addFloat(e.x, canvasHeight*0.34, '👑 BOSS TUMBANG!', '#fbbf24', 20); addBurst(e.x, canvasHeight*0.60, '#fbbf24', 36); addBurst(e.x, canvasHeight*0.70, '#ef4444', 24); }
+          if (e.kind === 'boss') { state.totalBossKills += 1; state.gulungan = (state.gulungan || 0) + 2; addFloat(e.x, canvasHeight*0.44, '+2 📜 Gulungan', '#fde68a', 13); state.shake = Math.max(state.shake, 13); state.speedlineTimer = Math.max(state.speedlineTimer, 0.7); addFloat(e.x, canvasHeight*0.34, '👑 BOSS TUMBANG!', '#fbbf24', 20); addBurst(e.x, canvasHeight*0.60, '#fbbf24', 36); addBurst(e.x, canvasHeight*0.70, '#ef4444', 24); }
           if (e.kind !== 'boss') {
             state.waveKilled = Math.min(state.waveTotal, state.waveKilled + 1);
             if (state.waveRemaining > 0) {
@@ -9297,6 +9509,39 @@
     });
   }
 
+
+  // ===== AUTO BATTLE MENU: Battle / Cost / Speed + Save (Tatang 29 Des) =====
+  function openAutoBattle() {
+    const ab = state.autoBattle || (state.autoBattle = { advance: true, hematMp: false, autoPotion: true });
+    document.getElementById('abAutoSkill').checked = !!state.autoSkill;
+    document.getElementById('abAdvance').checked = ab.advance !== false;
+    document.getElementById('abHematMp').checked = !!ab.hematMp;
+    document.getElementById('abAutoPotion').checked = !!ab.autoPotion;
+    document.getElementById('abAutoSell').checked = !!state.autoSellWeak;
+    document.getElementById('abSpeed2x').checked = (state.gameSpeed || 1) >= 2;
+    document.getElementById('autoBattleModal').classList.add('open');
+  }
+  function closeAutoBattle() { document.getElementById('autoBattleModal').classList.remove('open'); }
+  document.getElementById('btnCloseAutoBattle').addEventListener('click', closeAutoBattle);
+  document.getElementById('btnCancelAutoBattle').addEventListener('click', closeAutoBattle);
+  document.getElementById('autoBattleModal').addEventListener('click', (e) => { if (e.target.id === 'autoBattleModal') closeAutoBattle(); });
+  document.getElementById('btnSaveAutoBattle').addEventListener('click', () => {
+    ensureAudio();
+    state.autoBattle = state.autoBattle || { advance: true, hematMp: false, autoPotion: true };
+    state.autoSkill = document.getElementById('abAutoSkill').checked;
+    state.autoBattle.advance = document.getElementById('abAdvance').checked;
+    state.autoBattle.hematMp = document.getElementById('abHematMp').checked;
+    state.autoBattle.autoPotion = document.getElementById('abAutoPotion').checked;
+    state.autoSellWeak = document.getElementById('abAutoSell').checked;
+    state.gameSpeed = document.getElementById('abSpeed2x').checked ? 2 : 1;
+    const sb = document.getElementById('btnSpeedToggle');
+    if (sb) { sb.textContent = 'x' + state.gameSpeed; sb.classList.toggle('active', state.gameSpeed === 2); }
+    const ac = document.getElementById('btnAutoCycle');
+    if (ac) ac.classList.toggle('active', state.autoSkill);
+    saveGame(); closeAutoBattle();
+    toast(`🤖 Auto Battle tersimpan: Skill ${state.autoSkill ? 'ON' : 'OFF'} • Lanjut Lane ${state.autoBattle.advance ? 'ON' : 'OFF'} • Speed x${state.gameSpeed}`);
+  });
+
   const btnSpeed = document.getElementById('btnSpeedToggle');
   if (btnSpeed) {
     btnSpeed.addEventListener('click', () => {
@@ -9311,9 +9556,7 @@
   if (btnAutoCyc) {
     btnAutoCyc.addEventListener('click', () => {
       ensureAudio();
-      state.autoSkill = !state.autoSkill;
-      btnAutoCyc.classList.toggle('active', state.autoSkill);
-      toast(state.autoSkill ? 'Auto Skill AKTIF!' : 'Auto Skill MATI.');
+      openAutoBattle();
     });
   }
 
@@ -10246,6 +10489,91 @@
   }
   function petLevelCost(lv) { return Math.round(180 * Math.pow(1.48, lv - 1)); }
   function petSkillCost(lv) { return Math.round(120 * Math.pow(1.52, lv - 1)); }
+  // ===== BLESSING: upgrade cooldown + gulungan (Tatang 29 Des) =====
+  let blessingScrollOpen = false, blessingScrollUse = 1;
+  function blessingDurationSec(luck) { return Math.min(8 * 3600, 12 * 60 * (luck + 1)); } // Lv.4->5 = 01:00:00
+  function fmtHMS(sec) { sec = Math.max(0, Math.ceil(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+  function blessingRemainSec() { return state.blessingUpgrade ? Math.max(0, (state.blessingUpgrade.endsAt - Date.now()) / 1000) : 0; }
+  function checkBlessingDone() {
+    if (!state.blessingUpgrade || Date.now() < state.blessingUpgrade.endsAt) return false;
+    state.training.luck = Math.max(state.training.luck, state.blessingUpgrade.toLuck || state.training.luck + 1);
+    state.blessingUpgrade = null; blessingScrollOpen = false;
+    toast(`✨ Blessing naik ke Lv.${state.training.luck}! Peluang tier atas bertambah.`);
+    try { SFX.equip(); } catch (_) {}
+    saveGame();
+    if (document.getElementById('blessingCard')) renderCampExtras();
+    if (document.getElementById('trainList')) renderTraining();
+    updateUI();
+    return true;
+  }
+  setInterval(() => { try {
+    if (checkBlessingDone()) return;
+    if (state.blessingUpgrade) document.querySelectorAll('.bless-remain').forEach(el => { el.textContent = fmtHMS(blessingRemainSec()); });
+  } catch (_) {} }, 1000);
+  function renderBlessingCard() {
+    const bc = document.getElementById('blessingCard');
+    if (!bc) return;
+    checkBlessingDone();
+    const luck = state.training.luck;
+    const cur = rarityOdds(), nxt = rarityOdds(luck + 1);
+    const cost = Math.round(110 * Math.pow(1.32, luck));
+    const up = state.blessingUpgrade;
+    const remain = blessingRemainSec();
+    const maxUse = Math.max(0, Math.min(state.gulungan || 0, Math.ceil(remain / 300)));
+    blessingScrollUse = Math.max(1, Math.min(blessingScrollUse || 1, Math.max(1, maxUse)));
+    bc.innerHTML = `<div class="bless-card">
+      <div class="bless-head">✨ Blessing</div>
+      <div class="bless-body">
+      <div class="bless-wallet"><span>🪙 ${fmt(state.gold)}</span><span>📜 ${state.gulungan || 0} Gulungan</span></div>
+      <div class="bless-lv"><span>Current Level: ${luck}</span><span class="next">Next Level: ${luck + 1}</span></div>
+      <table class="bless-odds">${RARITIES.map((r, i) => `<tr><td style="color:${r.color}">${r.label}</td><td>${cur[i].toFixed(2)}%</td><td>${nxt[i].toFixed(2)}%</td></tr>`).join('')}</table>
+      <div style="font-size:11px;font-weight:700">Band ${rarityBand().label} (${rarityBand().range}) — angka persis peluang roller tempa/drop. Boss & Rare+ Box: tier atas band pasti. Gulungan: +2 dari Boss tumbang, 1 gulungan = -5 menit.</div>
+      ${up ? `<div class="bless-cost">⏳ Upgrade berjalan — Remaining Time: <span class="bless-remain">${fmtHMS(remain)}</span></div>
+        <div class="bless-row">
+          <button type="button" class="bless-btn green" id="btnBlessReduce30" ${(state.gulungan || 0) < 1 ? 'disabled' : ''}>📜 Reduce 30 minutes</button>
+          <button type="button" class="bless-btn grey" id="btnBlessReduce">Reduce Time</button>
+        </div>
+        ${blessingScrollOpen ? `<div class="scroll-picker"><h4>📜 Scroll</h4>
+          <div style="font-size:34px">📜</div>
+          <div class="scroll-count"><button type="button" id="btnScrollMinus">−</button>
+          <span class="val">${blessingScrollUse} / ${state.gulungan || 0}</span>
+          <button type="button" id="btnScrollPlus">+</button></div>
+          <div style="font-weight:900;margin:6px 0">Remaining Time: <span class="bless-remain">${fmtHMS(remain)}</span><br><small>Pakai ${blessingScrollUse} gulungan = -${blessingScrollUse * 5} menit</small></div>
+          <button type="button" class="bless-btn" id="btnScrollConfirm" ${maxUse < 1 ? 'disabled' : ''}>Confirm</button></div>` : ''}`
+      : `<div class="bless-cost">Upgrade Cost: 🪙 ${fmt(state.gold)}/${fmt(cost)}</div>
+        <button type="button" class="bless-btn" id="btnBlessingUp" ${state.gold < cost ? 'disabled' : ''}>🕐 ${fmtHMS(blessingDurationSec(luck))}<br>Start Upgrade</button>`}
+      </div></div>`;
+    const useScrolls = (n) => {
+      if (!state.blessingUpgrade) return;
+      n = Math.max(0, Math.min(n, state.gulungan || 0, Math.ceil(blessingRemainSec() / 300)));
+      if (n < 1) { toast('📜 Gulungan habis — kalahkan Boss untuk +2 gulungan.'); return; }
+      state.gulungan -= n;
+      state.blessingUpgrade.endsAt -= n * 300000;
+      toast(`📜 ${n} gulungan dipakai: -${n * 5} menit.`);
+      saveGame();
+      if (!checkBlessingDone()) renderBlessingCard();
+    };
+    const bb = document.getElementById('btnBlessingUp');
+    if (bb) bb.addEventListener('click', () => {
+      if (state.gold < cost || state.blessingUpgrade) return;
+      state.gold -= cost;
+      state.blessingUpgrade = { endsAt: Date.now() + blessingDurationSec(luck) * 1000, toLuck: luck + 1 };
+      blessingScrollOpen = false;
+      toast(`✨ Blessing Lv.${luck + 1} mulai upgrade — ${fmtHMS(blessingDurationSec(luck))}. Pakai gulungan untuk mempercepat.`);
+      saveGame(); renderBlessingCard(); renderTraining(); updateUI();
+    });
+    const br = document.getElementById('btnBlessReduce');
+    if (br) br.addEventListener('click', () => { blessingScrollOpen = !blessingScrollOpen; blessingScrollUse = Math.min(12, Math.max(1, maxUse)); renderBlessingCard(); });
+    const br30 = document.getElementById('btnBlessReduce30');
+    if (br30) br30.addEventListener('click', () => useScrolls(6));
+    const bm = document.getElementById('btnScrollMinus');
+    if (bm) bm.addEventListener('click', () => { blessingScrollUse = Math.max(1, blessingScrollUse - 1); renderBlessingCard(); });
+    const bp = document.getElementById('btnScrollPlus');
+    if (bp) bp.addEventListener('click', () => { blessingScrollUse = Math.min(Math.max(1, maxUse), blessingScrollUse + 1); renderBlessingCard(); });
+    const bc2 = document.getElementById('btnScrollConfirm');
+    if (bc2) bc2.addEventListener('click', () => useScrolls(blessingScrollUse));
+  }
   function renderCampExtras() {
     const cc = document.getElementById('companionCard');
     if (cc) {
@@ -10269,23 +10597,7 @@
         document.getElementById('companionModal').classList.add('open');
       }));
     }
-    const bc = document.getElementById('blessingCard');
-    if (bc) {
-      const cur = rarityOdds(), nxt = rarityOdds(state.training.luck + 1);
-      const cost = Math.round(110 * Math.pow(1.32, state.training.luck));
-      bc.innerHTML = `<div class="train-card" style="border-color:#c084fc;margin-bottom:8px;flex-direction:column;align-items:stretch">
-        <div class="chapter-title">✨ Berkah Keberuntungan Lv.${state.training.luck}</div>
-        <div class="chapter-meta" style="line-height:1.7">${RARITIES.map((r,i)=>`<span style="color:${r.color}">${r.label} ${cur[i].toFixed(1)}%</span> → ${nxt[i].toFixed(1)}%`).join('<br>')}</div>
-        <div class="chapter-meta">Band ${rarityBand().label} (${rarityBand().range}). Angka ini persis peluang roller tempa/drop. Boss & Rare+ Box: tier atas band pasti.</div>
-        <button class="btn-sm gold" id="btnBlessingUp" ${state.gold < cost ? 'disabled' : ''}>Naikkan Berkah (${cost}G)</button></div>`;
-      const bb = document.getElementById('btnBlessingUp');
-      if (bb) bb.addEventListener('click', () => {
-        if (state.gold < cost) return;
-        state.gold -= cost; state.training.luck += 1; SFX.equip();
-        toast(`Berkah Keberuntungan Lv.${state.training.luck}!`);
-        saveGame(); renderCampExtras(); renderTraining(); updateUI();
-      });
-    }
+    renderBlessingCard();
   }
 
   let campVillageTab = null;
@@ -10307,19 +10619,110 @@
         return `<div class="camp-inv-item" style="border-color:${g.rarityColor}"><div class="camp-inv-icon">${getGearIconHtml(g)}</div><div style="min-width:0"><div class="camp-inv-name">${g.name}</div><div class="camp-inv-meta">${g.label} • Lv.${g.level} • <span style="color:${g.rarityColor}">${g.rarityLabel}</span><br>ATK ${fmt(g.atk||0)} • DEF ${fmt(g.def||0)} • HP ${fmt(g.hp||0)}${extras?`<br>${extras}`:''}</div></div></div>`; }).join('')}</div>
       <div class="chapter-meta" style="margin-top:8px">Drop gear baru muncul sebagai pilihan Wear/Decompose saat bertarung; tidak ada tas palsu.</div>`;
   }
+  let wardrobeCat = 'weapon';
+  function unlockWardrobeSkin(g, announce) {
+    if (!g || !g.slot || !g.rarity) return false;
+    state.wardrobeUnlocked = state.wardrobeUnlocked || {};
+    const arr = state.wardrobeUnlocked[g.slot] = state.wardrobeUnlocked[g.slot] || [];
+    if (arr.includes(g.rarity)) return false;
+    arr.push(g.rarity);
+    if (announce) setTimeout(() => toast(`👕 Skin Transmog terbuka: ${g.rarityLabel || g.rarity} ${g.label || g.slot} — klik di Wardrobe untuk memakai!`), 600);
+    return true;
+  }
+  function wardrobeSeedUnlocked() {
+    state.wardrobeUnlocked = state.wardrobeUnlocked || {};
+    state.wardrobe = state.wardrobe || {};
+    SLOTS.forEach(sl => {
+      const arr = state.wardrobeUnlocked[sl.key] = state.wardrobeUnlocked[sl.key] || [];
+      const g = state.gear && state.gear[sl.key];
+      if (g && g.rarity && !arr.includes(g.rarity)) arr.push(g.rarity);
+    });
+  }
   function renderCampTransmog() {
     const el = document.getElementById('campDetailTransmog'); if (!el) return;
+    wardrobeSeedUnlocked();
     const skin = getHeroSkin();
-    el.innerHTML = `<h3>✨ Transmogrify — Skin Hidup</h3><div class="chapter-meta" style="margin-bottom:8px">Karakter per tier: dapat gear Bronze/Silver/Gold/Epic/Legendary/Mythic/Celestial/Voidborn, penampilan hero langsung berubah jadi karakter tier tertinggi terpasang — di arena dan gambar profil atas. OFF = karakter awal. Status <b>${state.skinLiveGear===false?'OFF':'ON'}</b>. Gear: 🗡️ Pedang <b>${skin.weaponLabel}</b> • 🦺 Armor <b>${skin.armorLabel}</b> • 🧣 Jubah <b>${skin.cloakLabel}</b>${skin.attrs.length ? ` • Orb atribut: ${skin.attrs.map(a=>a.icon+' '+a.label).join(' ')}` : ''}. Ganti senjata/armor, skin langsung berubah.</div>
-      <button class="btn-sm ${state.skinLiveGear===false?'':'gold'}" id="btnSkinLiveToggle" style="margin:4px 0 10px">👕 Skin Hidup: ${state.skinLiveGear===false?'OFF':'ON'}</button><div class="transmog-grid">${TRANSMOG_AURAS.map(a => `<button class="transmog-choice ${a.id==='auto'?'selected':''}" ${a.id==='auto'?'data-aura="auto"':'disabled style="opacity:.55"'}><div class="transmog-orb" style="background:${a.color}"></div><b>${a.label}</b><div class="camp-inv-meta">${a.desc}</div></button>`).join('')}</div>
-      <h3 style="margin-top:14px">🎁 Katalog Paket Skin</h3><div class="chapter-meta" style="margin-bottom:8px">Struktur paket skin siap; yang terkunci belum dijual.</div>
-      <div class="transmog-grid">${SKIN_PACKS.map(p => `<button class="transmog-choice ${p.locked?'':'selected'}" ${p.locked?'disabled':''} style="${p.locked?'opacity:.55':''}"><b>${p.label}${p.locked?' • 🔒 Terkunci':''}</b><div class="camp-inv-meta">${p.desc}</div></button>`).join('')}</div>`;
-    const skBtn=document.getElementById('btnSkinLiveToggle'); if(skBtn) skBtn.addEventListener('click',()=>{toggleSkinLiveGear();renderCampTransmog();});
-    el.querySelectorAll('[data-aura]').forEach(btn => btn.addEventListener('click', () => {
-      state.cosmeticAura = btn.dataset.aura; ensureAudio(); SFX.equip();
-      toast(`Transmogrify: ${TRANSMOG_AURAS.find(a=>a.id===state.cosmeticAura).label}`);
-      saveGame(); renderCampTransmog();
+    const cats = [...SLOTS.map(sl => ({ key: sl.key, label: sl.icon + ' ' + sl.label })), { key: 'aura', label: '✨ Aura' }];
+    let grid = '';
+    if (wardrobeCat === 'aura') {
+      grid = TRANSMOG_AURAS.map(a => {
+        const locked = a.id !== 'auto';
+        const sel = state.cosmeticAura === a.id;
+        return `<button type="button" class="ward-item ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" data-ward-aura="${a.id}">
+          <span class="wi-ico">${locked ? '🔒' : '👣'}</span><div class="wi-name">${a.label}</div>
+          <div class="wi-tag">${locked ? '🔒 Terkunci' : sel ? 'Equipped' : 'Pasang'}</div></button>`;
+      }).join('') + ['api','cahaya','petir'].map(k => {
+        const owned = state.footAuras && state.footAuras.owned && state.footAuras.owned[k];
+        const sel = state.footAuras && state.footAuras.equipped === k;
+        const lbl = { api: '🔥 Aura Kaki Api', cahaya: '✨ Aura Kaki Cahaya', petir: '⚡ Aura Kaki Petir' }[k];
+        return `<button type="button" class="ward-item ${sel ? 'selected' : ''} ${owned ? '' : 'locked'}" data-ward-foot="${k}">
+          <span class="wi-ico">${owned ? lbl.split(' ')[0] : '🔒'}</span><div class="wi-name">${lbl}</div>
+          <div class="wi-tag">${owned ? (sel ? 'Equipped' : 'Pasang') : '🔒 300💎 Gift Pack'}</div></button>`;
+      }).join('');
+    } else {
+      const sl = SLOTS.find(x => x.key === wardrobeCat) || SLOTS[0];
+      const unlocked = state.wardrobeUnlocked[sl.key] || [];
+      grid = RARITIES.map((r, i) => {
+        const isUnlocked = unlocked.includes(r.key);
+        const sel = state.wardrobe[sl.key] === r.key;
+        const name = r.key === 'celestial' ? '🌟 Celestial ' + sl.names[Math.min(3, i)] : r.key === 'voidborn' ? '🌌 Voidborn ' + sl.names[3] : sl.names[Math.min(sl.names.length - 1, i)];
+        const fake = { slot: sl.key, label: sl.label, icon: sl.icon, name, rarity: r.key, rarityColor: r.color };
+        return `<button type="button" class="ward-item ${sel ? 'selected' : ''} ${isUnlocked ? '' : 'locked'}" data-ward-item="${r.key}" style="border-color:${sel ? '#4ade80' : r.color}">
+          <span class="wi-ico">${isUnlocked ? getGearIconHtml(fake) : '🔒'}</span>
+          <div class="wi-name">${name}</div>
+          <div class="wi-tag" style="color:${isUnlocked ? r.color : ''}">${isUnlocked ? (sel ? 'Equipped' : r.label) : '🔒 ' + r.label}</div></button>`;
+      }).join('');
+    }
+    const unlockedCount = SLOTS.reduce((n, sl) => n + (state.wardrobeUnlocked[sl.key] || []).length, 0);
+    el.innerHTML = `<div class="ward-wrap">
+      <div class="ward-head"><img class="ward-preview" src="${TIER_HERO_URIS[skin.topIdx]}" alt="Preview Hero" />
+        <div style="min-width:0"><h3 style="margin:0">👕 Wardrobe — Transmogrify</h3>
+        <div style="font-size:11px;color:#d6c3a5">Skin terbuka saat item-nya <b>didapat</b> (drop/forge). Klik item terbuka untuk <b>ganti skin</b>, klik lagi / Nonaktifkan untuk melepas. Terkunci = belum pernah dapat tier itu di slot ini. Terbuka: ${unlockedCount}/${SLOTS.length * RARITIES.length}</div>
+        <button type="button" class="btn-sm ${state.skinLiveGear === false ? '' : 'gold'}" id="btnSkinLiveToggle" style="margin-top:6px">Skin Hidup: ${state.skinLiveGear === false ? 'OFF' : 'ON'}</button></div></div>
+      <div class="ward-cats">${cats.map(c => `<button type="button" class="ward-cat ${wardrobeCat === c.key ? 'active' : ''}" data-ward-cat="${c.key}">${c.label}</button>`).join('')}</div>
+      <div class="ward-grid">${grid}</div>
+      <div class="ward-actions" style="grid-template-columns:1fr 1fr 1fr">
+        <button type="button" class="btn-sm" id="btnWardrobeDeactivate" style="background:#334155;border-color:#94a3b8;color:#fff">⏻ Nonaktifkan</button>
+        <button type="button" class="btn-sm" id="btnWardrobeCancel" style="background:#57534e;border-color:#a8a29e;color:#fff">✕ Cancel</button>
+        <button type="button" class="btn-sm" id="btnWardrobeReset" style="background:#7f1d1d;border-color:#fca5a5;color:#fff">↺ Reset</button>
+      </div>
+      <div style="font-size:10px;color:#d6c3a5;margin-top:6px">Reset = penampilan kembali mengikuti gear asli terpasang. Skin yang sudah terbuka tidak hilang.</div>
+    </div>`;
+    const skBtn = document.getElementById('btnSkinLiveToggle');
+    if (skBtn) skBtn.addEventListener('click', () => { toggleSkinLiveGear(); renderCampTransmog(); });
+    el.querySelectorAll('[data-ward-cat]').forEach(b => b.addEventListener('click', () => { wardrobeCat = b.dataset.wardCat; ensureAudio(); renderCampTransmog(); }));
+    el.querySelectorAll('[data-ward-item]').forEach(b => b.addEventListener('click', () => {
+      ensureAudio();
+      const sl = SLOTS.find(x => x.key === wardrobeCat);
+      const rk = b.dataset.wardItem;
+      if (!(state.wardrobeUnlocked[sl.key] || []).includes(rk)) { toast(`🔒 Terkunci — dapatkan drop ${RARITIES.find(r => r.key === rk).label} ${sl.label} dulu untuk membuka skin ini.`); return; }
+      state.wardrobe[sl.key] = state.wardrobe[sl.key] === rk ? null : rk;
+      if (!state.wardrobe[sl.key]) delete state.wardrobe[sl.key];
+      SFX.equip(); saveGame(); renderCampTransmog(); updateUI();
+      toast(state.wardrobe[sl.key] ? `👕 Skin ${sl.label} ${RARITIES.find(r => r.key === rk).label} dipasang!` : `👕 Skin ${sl.label} kembali ke gear asli.`);
     }));
+    el.querySelectorAll('[data-ward-aura]').forEach(b => b.addEventListener('click', () => {
+      const a = TRANSMOG_AURAS.find(x => x.id === b.dataset.wardAura);
+      if (a.id !== 'auto') { toast('🔒 Aura bulat item beli — belum dijual.'); return; }
+      state.cosmeticAura = a.id; ensureAudio(); SFX.equip(); saveGame(); renderCampTransmog();
+    }));
+    el.querySelectorAll('[data-ward-foot]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.wardFoot;
+      if (!(state.footAuras && state.footAuras.owned && state.footAuras.owned[k])) { toast('🔒 Aura kaki belum dibeli — Gift Pack 300💎.'); return; }
+      state.footAuras.equipped = k; ensureAudio(); SFX.equip(); saveGame(); renderCampTransmog(); updateUI();
+    }));
+    document.getElementById('btnWardrobeDeactivate').addEventListener('click', () => {
+      ensureAudio();
+      if (wardrobeCat === 'aura') { if (state.footAuras) state.footAuras.equipped = null; }
+      else if (state.wardrobe) delete state.wardrobe[wardrobeCat];
+      saveGame(); renderCampTransmog(); updateUI();
+      toast('⏻ Skin transmog dinonaktifkan — penampilan mengikuti gear asli.');
+    });
+    document.getElementById('btnWardrobeCancel').addEventListener('click', () => { ensureAudio(); closeCampOverlay(); });
+    document.getElementById('btnWardrobeReset').addEventListener('click', () => {
+      ensureAudio(); state.wardrobe = {}; saveGame(); renderCampTransmog(); updateUI();
+      toast('↺ Wardrobe di-reset — penampilan mengikuti gear asli.');
+    });
   }
   function closeCampOverlay() {
     campVillageTab = null;
