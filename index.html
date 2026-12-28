@@ -325,29 +325,6 @@
   }
 
 
-  .boss-test-btn-top {
-    position: absolute;
-    top: 36px;
-    right: 8px;
-    background: linear-gradient(180deg, #0f766e, #115e59);
-    border: 1.5px solid #5eead4;
-    border-radius: 8px;
-    color: #fff;
-    font-size: 9.5px;
-    font-weight: 900;
-    padding: 3px 7px;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #042f2e;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    z-index: 6;
-  }
-  .boss-test-btn-top.active {
-    background: linear-gradient(180deg, #d97706, #b45309);
-    border-color: #fde68a;
-    box-shadow: 0 3px 0 #78350f;
-  }
-  .boss-test-btn-top:active { transform: translateY(2px); box-shadow: 0 1px 0 #042f2e; }
   .bt-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2057,7 +2034,6 @@
     </div>
     <div class="stage-banner" id="uiStageBanner">Obsidian Cavern 1-1</div>
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
-    <button class="boss-test-btn-top" id="btnBossTest">🧪 Uji Bos</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
     <div class="boss-hud-bar" id="bossHudBar">
@@ -2296,71 +2272,6 @@
     </div>
   </div>
 
-
-  <!-- BOSS TEST ARENA MODAL -->
-  <div class="modal-backdrop" id="bossTestModal">
-    <div class="skill-modal-card" style="width:min(360px,92vw)">
-      <div class="gm-rarity" style="color:#5eead4">ARENA UJI BOS</div>
-      <div class="gm-title" style="font-size:16px">Pilih Bos untuk Dilawan Satu-Satu</div>
-      <div style="font-size:10.5px;color:#cbd5e1;line-height:1.35">Tidak mengubah progres Lane asli. HP &amp; MP hero otomatis penuh saat mulai. Setelah selesai uji, klik <b>Selesai Uji (Kunci Kembali)</b> agar tombol Boss kembali terkunci 🔒.</div>
-      <label class="bt-toggle">
-        <input type="checkbox" id="chkTestGodMode" checked />
-        <span>🛡️ Mode Uji Kebal (HP Hero tidak turun)</span>
-      </label>
-      <div class="bt-grid">
-        <div class="bt-sec">Bos Baru &amp; Kembar</div>
-        <button class="bt-item" data-test-boss="boss_goblin" data-test-lane="7" data-test-name="Boss Goblin" data-test-mini="1">
-          <span class="bt-item-title">👑 Boss Goblin</span>
-          <span class="bt-item-sub">Mini Boss • Lane 5–10</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_spiky_lizard" data-test-lane="13" data-test-name="Kadal Berduri" data-test-mini="1">
-          <span class="bt-item-title">🦎 Kadal Berduri</span>
-          <span class="bt-item-sub">Mini Boss • Lane 11–15</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_electric_lizard" data-test-lane="50" data-test-name="Kadal Listrik">
-          <span class="bt-item-title">⚡ Kadal Listrik</span>
-          <span class="bt-item-sub">Solo • Kembar Lane 50</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_lava_lizard" data-test-lane="50" data-test-name="Kadal Lava">
-          <span class="bt-item-title">🌋 Kadal Lava</span>
-          <span class="bt-item-sub">Solo • Kembar Lane 50</span>
-        </button>
-        <button class="bt-item twin" data-test-boss="twin_lane_50" data-test-lane="50" data-test-name="Boss Kembar Lane 50">
-          <span class="bt-item-title">⚡🌋 Lawan Boss Kembar Sekaligus (Lane 50)</span>
-          <span class="bt-item-sub">Kadal Listrik &amp; Kadal Lava bersamaan di arena</span>
-        </button>
-        <div class="bt-sec">Bos Besar Chapter</div>
-        <button class="bt-item" data-test-boss="boss" data-test-lane="10" data-test-name="Iron Horn Warden">
-          <span class="bt-item-title">👹 Iron Horn Warden</span>
-          <span class="bt-item-sub">Ch.1 • Obsidian Cavern</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_oni" data-test-lane="60" data-test-name="Blood Oni Shogun">
-          <span class="bt-item-title">👺 Blood Oni Shogun</span>
-          <span class="bt-item-sub">Ch.2 • Crimson Sanctum</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_archfiend" data-test-lane="110" data-test-name="Eclipse Archfiend">
-          <span class="bt-item-title">🌑 Eclipse Archfiend</span>
-          <span class="bt-item-sub">Ch.3 • Abyssal Spire</span>
-        </button>
-        <button class="bt-item" data-test-boss="minotaur" data-test-lane="160" data-test-name="Lava Minotaur">
-          <span class="bt-item-title">🐂 Lava Minotaur</span>
-          <span class="bt-item-sub">Ch.4 • Magma Citadel</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_lizard" data-test-lane="210" data-test-name="Thunder Lizard King">
-          <span class="bt-item-title">⚡ Thunder Lizard King</span>
-          <span class="bt-item-sub">Ch.5 • Storm Cavern</span>
-        </button>
-        <button class="bt-item" data-test-boss="boss_frost" data-test-lane="260" data-test-name="Frost Giant Warlord">
-          <span class="bt-item-title">❄️ Frost Giant Warlord</span>
-          <span class="bt-item-sub">Ch.6 • Glacier Sanctum</span>
-        </button>
-      </div>
-      <div class="gm-actions" style="gap:6px">
-        <button class="btn-sm" id="btnExitBossTest" style="display:none;background:#7f1d1d;border-color:#fca5a5;box-shadow:0 3px 0 #450a0a;">🔒 Selesai Uji (Kunci Kembali)</button>
-        <button class="btn-sm" id="btnCloseBossTest" style="background:#334155;border-color:#64748b;box-shadow:0 3px 0 #0f172a;">Tutup</button>
-      </div>
-    </div>
-  </div>
 
   <!-- TEMPA & ENCHANT GEAR MODAL -->
   <div class="modal-backdrop" id="enchantModal">
@@ -3374,9 +3285,6 @@
     bossUnlocked: false,
     miniBossDone: false,
     bossStage: 'none', // 'none' | 'mini' | 'main' | 'twin'
-    isBossTestMode: false,
-    bossTestGodMode: true,
-    savedBeforeTest: null,
     isDefeated: false,
     bossActive: false,
     equippedSkillId: 'impact_wave',
@@ -5240,11 +5148,6 @@
       : `W${Math.min(state.wave, state.maxWaves)}/${state.maxWaves} • ${state.waveKilled}/${state.waveTotal} Orc`;
     document.getElementById('uiWaveText').textContent = waveLabel;
     const bTop = document.getElementById('btnBossTop');
-    const bTest = document.getElementById('btnBossTest');
-    if (bTest) {
-      bTest.classList.toggle('active', !!state.isBossTestMode);
-      bTest.textContent = state.isBossTestMode ? '🧪 Ganti Bos' : '🧪 Uji Bos';
-    }
     if (bTop) {
       const canBoss = state.bossUnlocked || state.pendingPortalMode === 'red' || state.bossActive;
       bTop.classList.toggle('locked', !canBoss);
@@ -6660,9 +6563,6 @@
           const dmgColor = isEnemyCrit ? '#fb923c' : (skMult > 1 ? '#fb7185' : '#f87171');
           const dmgSize = isEnemyCrit ? 17 : (skMult > 1 ? 16 : 14);
           addFloat(heroX - 6, canvasHeight * 0.48, dmgLabel, dmgColor, dmgSize);
-          if (state.isBossTestMode && state.bossTestGodMode && state.hero.hp < Math.round(state.hero.maxHp * 0.35)) {
-            state.hero.hp = state.hero.maxHp;
-          }
           if (state.hero.hp <= 0) {
             triggerHeroDeath('Hero tumbang! Bangkit dengan 50% HP.');
           }
@@ -7047,15 +6947,6 @@
       const stillAlive = state.enemies.filter(e => e.hp > 0);
       if (stillAlive.length === 0) {
         if (state.bossActive && !state.pendingPortalMode) {
-          if (state.isBossTestMode) {
-            state.bossActive = false;
-            state.bossStage = 'none';
-            SFX.victory();
-            toast('Uji bos selesai! Pilih bos lain atau klik 🔒 Selesai Uji.');
-            document.getElementById('btnExitBossTest').style.display = 'inline-flex';
-            document.getElementById('bossTestModal').classList.add('open');
-            return;
-          }
           const ch = CHAPTERS[state.chapterIdx];
           if (state.bossStage === 'mini') {
             state.miniBossDone = true;
@@ -8371,141 +8262,6 @@
   });
 
   document.getElementById('victoryOverlay').addEventListener('click', () => document.getElementById('victoryOverlay').classList.remove('show'));
-
-  function launchBossTest(bossKey, lane, name, isMini = false) {
-    ensureAudio();
-    if (!state.isBossTestMode) {
-      state.savedBeforeTest = {
-        chapterIdx: state.chapterIdx,
-        stageNum: state.stageNum,
-        wave: state.wave,
-        miniBossDone: state.miniBossDone,
-        bossUnlocked: state.bossUnlocked,
-      };
-    }
-    state.isBossTestMode = true;
-    state.bossTestGodMode = document.getElementById('chkTestGodMode').checked;
-    state.gameStarted = true;
-    state.isMarching = true;
-    state.pendingPortalMode = null;
-    state.portal = null;
-    state.hero.hp = state.hero.maxHp;
-    state.hero.mp = state.hero.maxMp;
-    state.hero.bleedTimer = 0;
-    state.hero.stunTimer = 0;
-    state.bossActive = true;
-    const w = canvasWidth || 400;
-    const testLane = Math.max(1, Number(lane) || 10);
-    const baseHp = bossHpFor(testLane);
-    const glowMap = {
-      boss_goblin: 'rgba(132, 204, 22, 0.48)',
-      boss_spiky_lizard: 'rgba(16, 185, 129, 0.48)',
-      boss_electric_lizard: 'rgba(56, 189, 248, 0.56)',
-      boss_lava_lizard: 'rgba(249, 115, 22, 0.58)',
-      boss: 'rgba(245, 158, 11, 0.36)',
-      boss_oni: 'rgba(239, 68, 68, 0.42)',
-      boss_archfiend: 'rgba(168, 85, 247, 0.46)',
-      minotaur: 'rgba(249, 115, 22, 0.50)',
-      boss_lizard: 'rgba(56, 189, 248, 0.52)',
-      boss_frost: 'rgba(125, 211, 252, 0.50)',
-    };
-    const makeBoss = (key, label, hp, xOffset, extra = {}) => attachEnemySkills({
-      kind: 'boss',
-      name: label,
-      bossKey: key,
-      bossGlow: glowMap[key] || glowMap.boss,
-      x: w + xOffset,
-      hp,
-      maxHp: hp,
-      atk: Math.round(enemyAtkFor('boss', testLane, state.maxWaves) * (extra.atkMult || 1)),
-      def: Math.round(enemyDefFor('boss', testLane, state.maxWaves) * (extra.defMult || 1)),
-      crit: 22,
-      critDmg: 200,
-      dodge: extra.dodge ?? 5,
-      radius: extra.radius || (isMini ? 30 : 34),
-      speed: extra.speed || (isMini ? 42 : 38),
-      atkCd: extra.atkCd || 1.1,
-      skillCd: extra.skillCd || 3.2,
-      atkAnim: 0,
-      walkPhase: extra.walkPhase || 0,
-      displayHp: hp,
-      flash: 0,
-      phase: Math.random() * Math.PI * 2,
-      bossPhase: 1,
-      entranceTimer: 1.0,
-      phaseFlash: 0,
-      isMiniBoss: !!extra.isMiniBoss,
-      isTwinBoss: !!extra.isTwinBoss,
-    });
-    if (bossKey === 'twin_lane_50') {
-      state.bossStage = 'twin';
-      state.enemies = [
-        makeBoss('boss_electric_lizard', 'Kadal Listrik', Math.round(baseHp * 0.68), 38, { isTwinBoss: true, atkMult: 0.78, defMult: 0.85, dodge: 8, speed: 44, atkCd: 1.0, skillCd: 3.0 }),
-        makeBoss('boss_lava_lizard', 'Kadal Lava', Math.round(baseHp * 0.76), 148, { isTwinBoss: true, atkMult: 0.82, defMult: 0.95, dodge: 4, speed: 36, atkCd: 1.35, skillCd: 3.6, walkPhase: 0.7 }),
-      ];
-      document.getElementById('bossWarningName').textContent = 'UJI BOSS KEMBAR: Kadal Listrik & Kadal Lava';
-    } else {
-      state.bossStage = isMini ? 'mini' : 'main';
-      const hp = isMini ? Math.round(baseHp * 0.58) : baseHp;
-      state.enemies = [makeBoss(bossKey, name, hp, 40, { isMiniBoss: isMini })];
-      document.getElementById('bossWarningName').textContent = `UJI BOS: ${name}`;
-    }
-    document.getElementById('bossWarning').classList.add('show');
-    SFX.boss();
-    setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 1600);
-    document.getElementById('btnExitBossTest').style.display = 'inline-flex';
-    document.getElementById('bossTestModal').classList.remove('open');
-    const sp = document.getElementById('titleSplash');
-    if (sp) sp.classList.add('hidden');
-    toast(`🧪 Mode Uji: ${name} (HP/MP Hero penuh)`);
-    updateUI();
-  }
-
-  function exitBossTest() {
-    state.isBossTestMode = false;
-    state.bossActive = false;
-    state.bossStage = 'none';
-    state.pendingPortalMode = null;
-    state.portal = null;
-    if (state.savedBeforeTest) {
-      state.chapterIdx = state.savedBeforeTest.chapterIdx;
-      state.stageNum = state.savedBeforeTest.stageNum;
-      state.wave = state.savedBeforeTest.wave;
-      state.miniBossDone = false;
-      state.savedBeforeTest = null;
-    }
-    // Always return Boss button to locked initial state after testing
-    state.bossUnlocked = false;
-    document.getElementById('btnExitBossTest').style.display = 'none';
-    document.getElementById('bossTestModal').classList.remove('open');
-    spawnWave(false);
-    toast('🔒 Kembali ke awal terkunci! Progres Lane asli aman.');
-    updateUI();
-  }
-
-  document.getElementById('btnBossTest').addEventListener('click', () => {
-    ensureAudio();
-    document.getElementById('btnExitBossTest').style.display = state.isBossTestMode ? 'inline-flex' : 'none';
-    document.getElementById('bossTestModal').classList.add('open');
-  });
-  document.getElementById('btnCloseBossTest').addEventListener('click', () => {
-    document.getElementById('bossTestModal').classList.remove('open');
-  });
-  document.getElementById('btnExitBossTest').addEventListener('click', exitBossTest);
-  document.getElementById('chkTestGodMode').addEventListener('change', (ev) => {
-    state.bossTestGodMode = !!ev.target.checked;
-  });
-  document.querySelectorAll('#bossTestModal .bt-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      launchBossTest(
-        btn.getAttribute('data-test-boss'),
-        btn.getAttribute('data-test-lane'),
-        btn.getAttribute('data-test-name'),
-        btn.getAttribute('data-test-mini') === '1'
-      );
-    });
-  });
-
 
   function triggerHeroDeath(reason) {
     if (state.bossActive) {
