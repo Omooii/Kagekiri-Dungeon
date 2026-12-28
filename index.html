@@ -3807,16 +3807,26 @@
     return Math.round(100000 * Math.pow(1.052, lane - 10));
   }
   function miniBossForLane(lane) {
-    if (lane >= 5 && lane <= 10) {
-      return { name: 'Boss Goblin', key: 'boss_goblin', glow: 'rgba(132, 204, 22, 0.46)', hpMult: 0.55 };
+    // Selang-seling Mini Boss sebelum Bos Besar di SEMUA lane
+    // (Tatang 28 Des), memakai kode boss yang sudah ada:
+    // Boss Kembar Kadal Lava+Listrik -> Kadal Berduri -> Goblin,
+    // berulang. Lane 53 = Kembar Kadal, 54 Berduri, 55 Goblin,
+    // 56 Kembar Kadal, dst. Lane kelipatan 50 Bos Besarnya Kembar
+    // Kadal, jadi mini-nya Berduri/Goblin bergantian per chapter
+    // supaya tidak dobel persis.
+    if (lane > 0 && lane % 50 === 0) {
+      return (lane / 50) % 2 === 1
+        ? { type: 'single', name: 'Kadal Berduri', key: 'boss_spiky_lizard', glow: 'rgba(16, 185, 129, 0.46)', hpMult: 0.62 }
+        : { type: 'single', name: 'Boss Goblin', key: 'boss_goblin', glow: 'rgba(132, 204, 22, 0.46)', hpMult: 0.55 };
     }
-    if (lane >= 11 && lane <= 15) {
-      return { name: 'Kadal Berduri', key: 'boss_spiky_lizard', glow: 'rgba(16, 185, 129, 0.46)', hpMult: 0.62 };
-    }
-    return null;
+    const rot = (((lane - 53) % 3) + 3) % 3;
+    if (rot === 0) return { type: 'twin', name: 'Kadal Listrik & Kadal Lava', key: 'boss_electric_lizard', glow: 'rgba(56, 189, 248, 0.56)', hpMult: 0.88 };
+    if (rot === 1) return { type: 'single', name: 'Kadal Berduri', key: 'boss_spiky_lizard', glow: 'rgba(16, 185, 129, 0.46)', hpMult: 0.62 };
+    return { type: 'single', name: 'Boss Goblin', key: 'boss_goblin', glow: 'rgba(132, 204, 22, 0.46)', hpMult: 0.55 };
   }
   function isTwinBossLane(lane) {
-    return lane === 50;
+    // Boss Kembar Kadal Listrik & Lava di akhir tiap chapter.
+    return lane > 0 && lane % 50 === 0;
   }
   function enemyAtkFor(kind, lane, wave) {
     const base = { goblin: 22, slime: 21, orc_archer: 27, goblin_shield: 24, knight: 28, orc_brute: 34, boss: 46 }[kind] ?? 25;
@@ -3922,7 +3932,7 @@
             { id:'stun_duri', name:'💫 Stun Duri', desc:'peluang stun saat serangan kena hero', stunChance:0.24, stunDur:0.7 },
             { id:'akar_berduri', name:'🌿 Akar Berduri', desc:'pantul duri, ikat & slow hero saat menyerang', rootThorns:true, thornsPct:0.024, critResist:20, phaseDr:0.9, regenPct:0.003 },
           ]},
-        boss_electric_lizard: { // Kadal Listrik (Lane 50 Twin Boss #1) — cepat, petir beruntun & memanggil Kroco Kadal Listrik
+        boss_electric_lizard: { // Kadal Listrik (rotasi Mini Boss kelipatan 5 + Twin Boss kelipatan 50) — cepat, petir beruntun & memanggil Kroco Kadal Listrik
           actives: [
             { id:'volt_halberd', name:'⚡ Lightning Halberd', mult:2.9, pctHp:0.016, cd:4.2, cdLeft:1.8, telegraph:0.55, color:'#38bdf8', effect:'pierce', stun:0.45 },
             { id:'summon_lizards', name:'🦎 Kroco Listrik', mult:0, pctHp:0, cd:11.0, cdLeft:3.5, telegraph:0.7, color:'#7dd3fc', effect:'summon_lizards', summonCount:3 },
@@ -3933,7 +3943,7 @@
             { id:'static_reflex', name:'⚡ Static Reflex', desc:'dodge tinggi & counter petir', dodgeBonus:14, counterChance:0.22 },
             { id:'high_voltage', name:'🔌 High Voltage', desc:'crit resist & regen statis', critResist:22, regenPct:0.0024, thornsPct:0.01 },
           ]},
-        boss_lava_lizard: { // Kadal Lava (Lane 50 Twin Boss #2) — brutal, magma & bleed
+        boss_lava_lizard: { // Kadal Lava (rotasi Mini Boss kelipatan 5 + Twin Boss kelipatan 50) — brutal, magma & bleed
           actives: [
             { id:'magma_slash', name:'🌋 Magma Greatsword', mult:3.2, pctHp:0.019, cd:4.8, cdLeft:2.3, telegraph:0.65, color:'#f97316', effect:'heavy', bleed:true },
             { id:'eruption_nova', name:'🔥 Volcanic Eruption', mult:4.2, pctHp:0.031, cd:8.0, cdLeft:4.8, telegraph:0.95, color:'#ef4444', effect:'slam', bleed:true, stun:0.65 },
@@ -4071,49 +4081,19 @@
     const bossHp = bossHpFor(state.stageNum);
 
     if (isBoss) {
-      const mini = miniBossForLane(state.stageNum);
-      if (mini && !state.miniBossDone) {
-        const miniHp = Math.round(bossHp * mini.hpMult);
-        state.bossStage = 'mini';
-        const mb = {
-          kind: 'boss',
-          isMiniBoss: true,
-          name: mini.name,
-          bossKey: mini.key,
-          bossGlow: mini.glow,
-          x: w + 40,
-          hp: miniHp,
-          maxHp: miniHp,
-          atk: Math.round(enemyAtkFor('boss', state.stageNum, state.maxWaves) * 0.85),
-          def: Math.round(enemyDefFor('boss', state.stageNum, state.maxWaves) * 0.85),
-          crit: Math.min(40, 15 + state.chapterIdx * 4),
-          critDmg: 185 + state.chapterIdx * 10,
-          dodge: 5,
-          radius: 30,
-          speed: 42,
-          atkCd: 1.0,
-          skillCd: 3.2,
-          atkAnim: 0,
-          walkPhase: 0,
-          displayHp: miniHp,
-          flash: 0,
-          phase: Math.random() * Math.PI * 2,
-          bossPhase: 1, entranceTimer: 1.3, phaseFlash: 0,
-        };
-        attachEnemySkills(mb);
-        state.enemies = [mb];
-        state.bossBannerTimer = 1.9;
-        document.getElementById('bossWarningName').textContent = `MINI BOSS: ${mini.name}`;
-        document.getElementById('bossWarning').classList.add('show');
-        SFX.boss();
-        setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 1800);
-      } else if (isTwinBossLane(state.stageNum)) {
-        state.bossStage = 'twin';
-        const elecHp = Math.round(bossHp * 0.68);
-        const lavaHp = Math.round(bossHp * 0.76);
+      // Kode Boss Kembar Kadal yang SUDAH ADA (sprite/skill/summon
+      // boss_electric_lizard & boss_lava_lizard) — tidak buat boss
+      // baru. Fungsi twin yang sama dipasang: (1) sebagai Mini Boss
+      // sebelum Bos Besar di SEMUA lane, (2) sebagai Bos Besar
+      // Kembar di lane kelipatan 50. Beda hanya skala HP + label.
+      const spawnKadalTwin = (stage, elecMult, lavaMult, isMini) => {
+        state.bossStage = stage;
+        const elecHp = Math.round(bossHp * elecMult);
+        const lavaHp = Math.round(bossHp * lavaMult);
         const twin1 = attachEnemySkills({
           kind: 'boss',
           isTwinBoss: true,
+          isMiniBoss: isMini,
           name: 'Kadal Listrik',
           bossKey: 'boss_electric_lizard',
           bossGlow: 'rgba(56, 189, 248, 0.56)',
@@ -4139,6 +4119,7 @@
         const twin2 = attachEnemySkills({
           kind: 'boss',
           isTwinBoss: true,
+          isMiniBoss: isMini,
           name: 'Kadal Lava',
           bossKey: 'boss_lava_lizard',
           bossGlow: 'rgba(249, 115, 22, 0.58)',
@@ -4163,10 +4144,52 @@
         });
         state.enemies = [twin1, twin2];
         state.bossBannerTimer = 2.2;
-        document.getElementById('bossWarningName').textContent = 'BOSS KEMBAR: Kadal Listrik & Kadal Lava';
+        document.getElementById('bossWarningName').textContent = isMini
+          ? 'MINI BOSS KEMBAR: Kadal Listrik & Kadal Lava'
+          : 'BOSS KEMBAR: Kadal Listrik & Kadal Lava';
         document.getElementById('bossWarning').classList.add('show');
         SFX.boss();
         setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 2100);
+      };
+      const mini = miniBossForLane(state.stageNum);
+      if (mini && !state.miniBossDone && mini.type === 'twin') {
+        spawnKadalTwin('mini', 0.42, 0.46, true);
+      } else if (mini && !state.miniBossDone) {
+        state.bossStage = 'mini';
+        const miniHp = Math.round(bossHp * mini.hpMult);
+        const mb = attachEnemySkills({
+          kind: 'boss',
+          isMiniBoss: true,
+          name: mini.name,
+          bossKey: mini.key,
+          bossGlow: mini.glow,
+          x: w + 40,
+          hp: miniHp,
+          maxHp: miniHp,
+          atk: Math.round(enemyAtkFor('boss', state.stageNum, state.maxWaves) * 0.85),
+          def: Math.round(enemyDefFor('boss', state.stageNum, state.maxWaves) * 0.85),
+          crit: Math.min(40, 15 + state.chapterIdx * 4),
+          critDmg: 185 + state.chapterIdx * 10,
+          dodge: 5,
+          radius: 30,
+          speed: 42,
+          atkCd: 1.0,
+          skillCd: 3.2,
+          atkAnim: 0,
+          walkPhase: 0,
+          displayHp: miniHp,
+          flash: 0,
+          phase: Math.random() * Math.PI * 2,
+          bossPhase: 1, entranceTimer: 1.3, phaseFlash: 0,
+        });
+        state.enemies = [mb];
+        state.bossBannerTimer = 1.9;
+        document.getElementById('bossWarningName').textContent = `MINI BOSS: ${mini.name}`;
+        document.getElementById('bossWarning').classList.add('show');
+        SFX.boss();
+        setTimeout(() => document.getElementById('bossWarning').classList.remove('show'), 1800);
+      } else if (isTwinBossLane(state.stageNum)) {
+        spawnKadalTwin('twin', 0.68, 0.76, false);
       } else {
         state.bossStage = 'main';
         state.enemies = [{
@@ -5210,7 +5233,7 @@
       const totalHp = aliveBosses.reduce((s, b) => s + Math.max(0, b.hp), 0);
       const totalMax = aliveBosses.reduce((s, b) => s + b.maxHp, 0);
       const totalDisp = aliveBosses.reduce((s, b) => s + Math.max(0, b.displayHp), 0);
-      document.getElementById('bhbName').textContent = `⚡ Kadal Listrik & 🌋 Kadal Lava (Lane ${state.stageNum}) • BOSS KEMBAR`;
+      document.getElementById('bhbName').textContent = `⚡ Kadal Listrik & 🌋 Kadal Lava (Lane ${state.stageNum}) • ${state.bossStage === 'mini' ? 'MINI BOSS' : 'BOSS KEMBAR'}`;
       document.getElementById('bhbFill').style.filter = 'saturate(1.3)';
       document.getElementById('bhbHpText').textContent = `${Math.round(totalHp).toLocaleString()} / ${totalMax.toLocaleString()}`;
       document.getElementById('bhbFill').style.width = `${Math.max(0, (totalHp / totalMax) * 100)}%`;
@@ -7096,7 +7119,7 @@
             if (state.wave > state.maxWaves) {
               state.bossUnlocked = true;
               state.pendingPortalMode = 'red';
-              toast(miniBossForLane(state.stageNum) ? 'W4 selesai! Hadapi Mini Boss dulu sebelum Bos Besar!' : isTwinBossLane(state.stageNum) ? 'W4 selesai! Boss Kembar Kadal Listrik & Lava menunggu!' : 'W4 selesai! Masuk Portal Merah atau klik BOSS!');
+              toast(miniBossForLane(state.stageNum) ? `W4 selesai! Mini Boss ${miniBossForLane(state.stageNum).name} dulu sebelum Bos Besar!` : isTwinBossLane(state.stageNum) ? 'W4 selesai! Boss Kembar Kadal Listrik & Lava menunggu!' : 'W4 selesai! Masuk Portal Merah atau klik BOSS!');
               state.portal = { x: Math.min(canvasWidth - 68, canvasWidth * 0.78), alpha: 0, timer: 0, color: 'red' };
             } else {
               toast(`Wave ${state.wave}/${state.maxWaves} dimulai!`);
