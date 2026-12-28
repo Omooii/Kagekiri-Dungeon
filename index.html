@@ -4041,6 +4041,34 @@
     } catch (_) {}
   }
 
+  // FIX 28 Des 21:45 skill api hilang: save lama bisa berisi bar skill
+  // level tinggi (Lunar Lv.65-100) saat level hero turun, semua terkunci
+  // dan auto-cast tidak punya skill. Ganti slot terkunci dengan skill yang
+  // sudah terbuka (Impact Wave api kembali), jangan ubah bar yang valid.
+  function sanitizeEquippedBar() {
+    const unlocked = SKILLS.filter(sk => state.level >= sk.unlockLv);
+    if (!unlocked.length) return;
+    let bar = Array.isArray(state.equippedBar) ? [...state.equippedBar] : [];
+    bar = bar.filter((id, i) => SKILLS.some(sk => sk.id === id) && bar.indexOf(id) === i);
+    const defaults = ['impact_wave', 'triple_slash', 'heavy_slash', 'rising_slash'];
+    while (bar.length < 4) bar.push(defaults.find(id => !bar.includes(id)) || SKILLS[0].id);
+    bar = bar.slice(0, 4);
+    for (let i = 0; i < bar.length; i++) {
+      const sk = SKILLS.find(x => x.id === bar[i]);
+      if (sk && state.level >= sk.unlockLv) continue;
+      const repl = unlocked.find(c => !bar.includes(c.id))
+        || SKILLS.find(c => state.level < c.unlockLv && !bar.includes(c.id));
+      if (repl) bar[i] = repl.id;
+    }
+    if (!bar.some(id => { const sk = SKILLS.find(x => x.id === id); return sk && state.level >= sk.unlockLv; })) {
+      bar[0] = unlocked[0].id;
+    }
+    state.equippedBar = bar;
+    const eq = SKILLS.find(x => x.id === state.equippedSkillId);
+    if (!eq || state.level < eq.unlockLv) {
+      state.equippedSkillId = bar.find(id => { const sk = SKILLS.find(x => x.id === id); return sk && state.level >= sk.unlockLv; }) || unlocked[0].id;
+    }
+  }
   function loadGame() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -4076,6 +4104,7 @@
       if (Array.isArray(p.missionsClaimed)) state.missions.forEach((m, i) => { m.claimed = !!p.missionsClaimed[i]; });
       if (typeof p.equippedSkillId === 'string' && SKILLS.some(x => x.id === p.equippedSkillId)) state.equippedSkillId = p.equippedSkillId;
       if (Array.isArray(p.equippedBar) && p.equippedBar.length === 4 && p.equippedBar.every(id => SKILLS.some(x => x.id === id))) state.equippedBar = p.equippedBar;
+      sanitizeEquippedBar();
       if (typeof p.autoSkill === 'boolean') state.autoSkill = p.autoSkill;
       if (p.gameSpeed === 1 || p.gameSpeed === 2) state.gameSpeed = p.gameSpeed;
       if (typeof p.autoSellWeak === 'boolean') state.autoSellWeak = p.autoSellWeak;
@@ -5369,6 +5398,7 @@
   });
 
   function renderSkills() {
+    sanitizeEquippedBar();
     const list = document.getElementById('skillList');
     const tiers = [
       { cls: 'Warrior', label: '⚔️ Warrior Base (Lv.5 – Lv.35)', color: '#fbbf24' },
@@ -5473,6 +5503,7 @@
       const sec = Math.max(0, Math.floor((Date.now() - bossFightT0) / 1000));
       if (timerEl) timerEl.textContent = '⏱ ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
     } else { bossFightKey = ''; if (timerEl) timerEl.textContent = '⏱ 00:00'; }
+    sanitizeEquippedBar();
     const row = document.getElementById('skillHexRow');
     if (!row || (!inBoss && !wide)) return;
     const sig = state.equippedBar.join(',') + '|' + state.level;
@@ -7131,6 +7162,7 @@
         // Seamless AUTO-CAST Skills whenever cooldown hits 0 & enough MP
         if (state.autoSkillGap > 0) state.autoSkillGap = Math.max(0, state.autoSkillGap - dt);
         if (state.hero.stunTimer <= 0 && state.autoSkill && state.autoSkillGap <= 0 && alive.length > 0 && !state.pendingPortalMode) {
+          sanitizeEquippedBar();
           const readyPool = state.equippedBar
             .map(id => SKILLS.find(s => s.id === id))
             .filter(sk => sk && state.level >= sk.unlockLv && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp);
