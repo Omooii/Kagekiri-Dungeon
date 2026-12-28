@@ -1173,7 +1173,7 @@
   .draft-power{display:inline-block;margin-top:4px;background:rgba(20,14,4,.78);border:1.5px solid #c9a45c;border-radius:8px;padding:3px 10px;font-size:15px;font-weight:900;color:#fde68a}
   .draft-power .up{color:#4ade80}
   .draft-body{padding:8px;background:radial-gradient(120% 60% at 50% 0%,rgba(88,60,160,.35),transparent),linear-gradient(180deg,#1a2145,#10142e)}
-  .draft-row{display:grid;grid-template-columns:86px 1fr 1fr 1fr;gap:6px;align-items:stretch;margin-bottom:7px;padding:7px;border:1.5px solid #8a6d3b;border-radius:10px;background:linear-gradient(180deg,rgba(74,58,38,.92),rgba(46,36,24,.95));box-shadow:inset 0 1px 0 rgba(243,217,164,.35)}
+  .draft-row{display:grid;grid-template-columns:86px repeat(auto-fit,minmax(64px,1fr));gap:6px;align-items:stretch;margin-bottom:7px;padding:7px;border:1.5px solid #8a6d3b;border-radius:10px;background:linear-gradient(180deg,rgba(74,58,38,.92),rgba(46,36,24,.95));box-shadow:inset 0 1px 0 rgba(243,217,164,.35)}
   .draft-cat{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;color:#f3d9a4;font-weight:900;font-size:11px;text-align:left;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(180deg,#3d2f1c,#2a2013);border:1.5px solid #c9a45c;border-radius:6px;padding:4px 6px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
   .draft-cat .dc-ico{font-size:16px;background:transparent;color:#f3d9a4;width:auto;height:auto;display:inline;clip-path:none}
   .draft-cell{position:relative;border:1.5px solid #8a6d3b;border-radius:10px;background:rgba(16,18,38,.72);padding:6px 2px 4px;text-align:center;cursor:pointer;color:#e8dcc0;min-height:74px}
@@ -2275,6 +2275,193 @@
     .hub-aura-card{background:rgba(15,23,42,.82);border:1.5px solid rgba(148,163,184,.28);border-radius:11px;padding:9px;display:flex;flex-direction:column;gap:6px}
     .hub-aura-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.35)}
     .hub-aura-swatch{height:16px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+
+  /* FULL SKILL fullscreen UI (ZIP Tatang) */
+/* Full-Screen Skills Menu Overlay untuk Kagekiri Dungeon */
+.draft-wrap.skills-fs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #101724 0%, #171f2e 45%, #0f141f 100%);
+  color: #f4e6c8;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+.skills-fs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(245, 208, 118, 0.35);
+  background: radial-gradient(circle at 80% 30%, rgba(124, 231, 255, 0.16), transparent 55%), #0f1522;
+}
+.skills-fs-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f6d57a;
+}
+.skills-fs-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 208, 118, 0.6);
+  background: rgba(25, 32, 46, 0.9);
+  color: #f6d57a;
+  font-size: 18px;
+  cursor: pointer;
+}
+.skills-fs-atk {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 208, 118, 0.55);
+  background: rgba(34, 28, 22, 0.85);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd97d;
+}
+.skills-fs-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.draft-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 208, 118, 0.28);
+  background: rgba(38, 35, 34, 0.72);
+}
+.draft-cat {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e9d9b8;
+}
+.draft-hex-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  justify-items: center;
+}
+.draft-cell {
+  position: relative;
+  width: 66px;
+  height: 70px;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  background: #2b3140;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px;
+  cursor: pointer;
+  border: 2px solid #59627a;
+}
+.draft-cell.equipped {
+  background: linear-gradient(180deg, #4b3818 0%, #2a2115 100%);
+  box-shadow: 0 0 12px rgba(246, 213, 122, 0.55);
+  color: #ffe8a3;
+}
+.draft-cell.locked {
+  background: #1b202b;
+  color: #8892a8;
+  opacity: 0.75;
+}
+.dtag {
+  position: absolute;
+  bottom: 2px;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #e5b342;
+  color: #1a1206;
+}
+.draft-passive {
+  margin-top: 4px;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(245, 208, 118, 0.42);
+  background: linear-gradient(180deg, #2d2621 0%, #1c1a1c 100%);
+}
+.draft-passive h4 {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f6d57a;
+  margin-bottom: 10px;
+}
+.draft-passive-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.draft-passive .draft-cell {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2.5px solid #6b7280;
+  background: #1a1f29;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.draft-passive .draft-cell.unlocked-cyan {
+  border-color: #67e8f9;
+  background: radial-gradient(circle, rgba(103,232,249,0.28), #142230);
+  color: #c8f7ff;
+}
+.draft-passive .draft-cell.unlocked-void {
+  border-color: #c084fc;
+  background: radial-gradient(circle, rgba(192,132,252,0.28), #221530);
+  color: #e9d5ff;
+}
+.draft-rune {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 208, 118, 0.35);
+  background: rgba(24, 21, 20, 0.88);
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4e6c8;
+}
+
+  .draft-wrap{min-height:100%;border-radius:0}
+  .equip-set-img{width:100%;height:100%;object-fit:contain}
+
+  /* Full Skill layout guard */
+  .draft-wrap .draft-row{grid-template-columns:82px repeat(3,minmax(0,1fr))!important}
+  .draft-wrap .draft-cell{width:auto!important;height:auto!important;clip-path:none!important}
+  .draft-wrap .draft-cat{width:auto!important}
+  .draft-wrap .dname{white-space:normal;overflow:visible}
+
+  .draft-wrap .draft-cat{font-size:8px!important;letter-spacing:0!important;padding:4px!important;overflow:visible!important}
+  .draft-wrap .dname{min-height:30px!important}
+  .draft-wrap .dtag{position:static!important;display:inline-block;margin-top:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -3205,10 +3392,17 @@
   };
 
   const EQUIP_SET_URIS = {
-    celestial: { weapon: 'assets/img-ea6a71cef8d4.webp', helm: 'assets/img-c4294b0d4714.webp', armor: 'assets/img-6f1697494537.webp', gauntlets: 'assets/img-504b598cd81c.webp', boots: 'assets/img-d0c38a6154ca.webp', ring: 'assets/img-f8919b302aae.webp', charm: 'assets/img-8dccbe673f4b.webp', cloak: 'assets/img-cb5e87b8cd8b.webp', aura: 'assets/img-3364d5ddaeca.webp' },
-    voidborn: { weapon: 'assets/img-cac89a78ffe5.webp', helm: 'assets/img-d86ff8645421.webp', armor: 'assets/img-e3e817119be5.webp', gauntlets: 'assets/img-b19c6abc8574.webp', boots: 'assets/img-8d31b6e7acb2.webp', ring: 'assets/img-7e305a304ad1.webp', charm: 'assets/img-b0ec3820f927.webp', cloak: 'assets/img-cd6c63702060.webp', aura: 'assets/img-687080d49af1.webp' }
+    celestial: { weapon: 'assets/img-134bece18c05.png', helm: 'assets/img-cca1ceaca349.png', armor: 'assets/img-9cae9dfd85e8.png', gauntlets: 'assets/img-12399eb6fc0d.png', boots: 'assets/img-c449f6d84f38.png', ring: 'assets/img-a4396a35610e.png', charm: 'assets/img-11a7b83ed1db.png', cloak: 'assets/img-86b5014bb092.png', aura: 'assets/img-5895698eee5b.png' },
+    voidborn: { weapon: 'assets/img-feb0145fbb70.png', helm: 'assets/img-f37f67f8e124.png', armor: 'assets/img-2fedc92c8af8.png', gauntlets: 'assets/img-395e6a3b7e71.png', boots: 'assets/img-b5982776e195.png', ring: 'assets/img-1ad191beb5d3.png', charm: 'assets/img-f6f4fd7d4157.png', cloak: 'assets/img-53cb6414604d.png', aura: 'assets/img-a36635e83788.png' }
   };
   const SKILLS_BG_URI = 'assets/img-066906904db3.webp';
+
+  // ===== FULL SKILL & EQUIP UPDATE (ZIP Tatang 29 Des) =====
+  const FULL_EQUIP_SETS = {"celestial": {"weapon": {"id": "celestial_weapon", "name": "Celestial Crimson Fang", "stats": {"atkPct": 45, "critDmgPct": 28}, "passive": "Astral Slash: 25% chance deals +120% radiant bonus DMG"}, "helm": {"id": "celestial_helm", "name": "Celestial Seraph Helm", "stats": {"hpPct": 22, "defPct": 16, "critDmgPct": 18}, "passive": "Starlight Focus: +10% Crit DMG above 70% HP"}, "armor": {"id": "celestial_armor", "name": "Celestial Aegis Plate", "stats": {"defPct": 30, "hpPct": 28}, "passive": "Radiant Regen: Restore 2.5% HP every 3s"}, "gauntlets": {"id": "celestial_gaunt", "name": "Celestial Star Grips", "stats": {"atkSpdPct": 18, "critRatePct": 14}, "passive": "Astral Tempo: Every 5th hit guarantees Crit"}, "boots": {"id": "celestial_boots", "name": "Celestial Wing Greaves", "stats": {"moveSpdPct": 20, "dodgePct": 12}, "passive": "Sky Step: Brief speed boost after Dodge"}, "ring": {"id": "celestial_ring", "name": "Celestial Nova Ring", "stats": {"allStatsPct": 10}, "passive": "Nova Surge: +8% ATK/HP/DEF in Boss rooms"}, "charm": {"id": "celestial_charm", "name": "Celestial Astral Seal", "stats": {"cdrPct": 15, "mpRegenPct": 20}, "passive": "Star Conduit: Active skills cost 15% less MP"}, "cloak": {"id": "celestial_cloak", "name": "Celestial Starlight Cloak", "stats": {"elemResPct": 22, "hpPct": 14}, "passive": "Dawn Shield: Gain 15% Max HP shield at wave start"}, "aura": {"id": "celestial_aura", "name": "Celestial Halo Circle", "stats": {"atkPct": 12, "critRatePct": 8}, "passive": "Visual golden-cyan rune halo under hero feet"}}, "voidborn": {"weapon": {"id": "voidborn_weapon", "name": "Voidborn Crimson Fang", "stats": {"atkPct": 58, "armorPenPct": 20}, "passive": "Void Bleed: Hits apply stacking Abyss Bleed (3x)"}, "helm": {"id": "voidborn_helm", "name": "Voidborn Horned Helm", "stats": {"hpPct": 26, "defPct": 18, "skillDmgPct": 22}, "passive": "Rift Gaze: +15% Skill DMG vs enemies below 50% HP"}, "armor": {"id": "voidborn_armor", "name": "Voidborn Eclipse Plate", "stats": {"defPct": 34, "hpPct": 32}, "passive": "Abyss Thorns: Reflect 18% incoming DMG as Void"}, "gauntlets": {"id": "voidborn_gaunt", "name": "Voidborn Rift Claws", "stats": {"atkSpdPct": 20, "armorPenPct": 24}, "passive": "Rift Rend: Shred enemy DEF by 15% for 4s"}, "boots": {"id": "voidborn_boots", "name": "Voidborn Shade Striders", "stats": {"moveSpdPct": 22, "cdrPct": 10}, "passive": "Void Step: Dodge reduces all skill CD by 0.5s"}, "ring": {"id": "voidborn_ring", "name": "Voidborn Singularity Ring", "stats": {"atkPct": 16, "lifestealPct": 8}, "passive": "Event Horizon: Heal 8% of skill DMG dealt"}, "charm": {"id": "voidborn_charm", "name": "Voidborn Abyss Talisman", "stats": {"bossDmgPct": 28, "skillDmgPct": 15}, "passive": "Void Judgment: Bonus +25% DMG to Mini Boss & Boss"}, "cloak": {"id": "voidborn_cloak", "name": "Voidborn Nebula Shroud", "stats": {"elemResPct": 25, "critDmgPct": 20}, "passive": "Abyss Execute: Instant finish non-boss under 12% HP"}, "aura": {"id": "voidborn_aura", "name": "Voidborn Eclipse Rift", "stats": {"atkPct": 16, "skillDmgPct": 10}, "passive": "Visual violet-magenta eclipse rift aura under hero feet"}}};
+  const FULL_SKILL_DATA = {"categories": [{"id": "basic", "label": "BASIC", "slots": [{"id": "basic_katana", "name": "Kage Slash", "unlockLv": 1, "equipped": false, "desc": "Fast single-target katana strike"}, {"id": "basic_flame", "name": "Ember Cut", "unlockLv": 5, "equipped": false, "desc": "Katana slash with small fire burn"}, {"id": "basic_dual", "name": "Gale Twin Slash", "unlockLv": 10, "equipped": true, "desc": "Double sweeping wind-steel strike"}]}, {"id": "core", "label": "CORE", "slots": [{"id": "core_impact_wave", "name": "Impact Wave", "unlockLv": 5, "equipped": false, "desc": "2320% ATK • 1x hit • CD 3s • MP 14"}, {"id": "core_triple_slash", "name": "Triple Slash", "unlockLv": 10, "equipped": true, "desc": "2300% ATK • 3x hit • CD 3.4s • MP 16"}, {"id": "core_spin_slash", "name": "Spin Slash", "unlockLv": 18, "equipped": false, "desc": "Wide 360° whirlwind katana cleave"}]}, {"id": "control", "label": "CONTROL", "slots": [{"id": "ctrl_shadow_grip", "name": "Shadow Grip", "unlockLv": 12, "equipped": false, "desc": "Pull nearby enemies and slow 35%"}, {"id": "ctrl_void_bind", "name": "Void Bind", "unlockLv": 16, "equipped": true, "desc": "Root enemies inside a violet rift 2s"}, {"id": "ctrl_frost_seal", "name": "Frost Seal", "unlockLv": 20, "equipped": false, "desc": "Freeze enemies briefly and lower DEF"}]}, {"id": "awakening", "label": "AWAKENING", "slots": [{"id": "awk_crimson_aura", "name": "Crimson Awakening", "unlockLv": 15, "equipped": true, "desc": "+25% ATK & Crit Rate for 8s"}, {"id": "awk_celestial_grace", "name": "Celestial Grace", "unlockLv": 23, "equipped": false, "desc": "Radiant shield + CDR surge for 8s"}, {"id": "awk_void_ascend", "name": "Void Ascendancy", "unlockLv": 28, "equipped": false, "desc": "Void aura converting DMG to Lifesteal"}]}, {"id": "ultimate", "label": "ULTIMATE", "slots": [{"id": "ult_blazing_heavy", "name": "Blazing Heavy Slash", "unlockLv": 25, "equipped": false, "desc": "2875% ATK • Eclipse AoE finisher"}, {"id": "ult_shadow_tempest", "name": "Shadow Tempest", "unlockLv": 30, "equipped": false, "desc": "Multi-hit anime dash storm"}, {"id": "ult_abyssal_eclipse", "name": "Abyssal Eclipse", "unlockLv": 35, "equipped": false, "desc": "Full-screen void eclipse nuke"}]}], "passives": [{"id": "passive_astral_edge", "name": "Astral Edge", "unlockLv": 20, "unlocked": true, "effect": "+12% ATK & +2% Crit per consecutive hit (max 5 stacks)"}, {"id": "passive_void_fang", "name": "Void Fang", "unlockLv": 30, "unlocked": true, "effect": "+8% Lifesteal and +15% DMG vs bleeding targets"}, {"id": "passive_kagekiri_mastery", "name": "Kagekiri Mastery", "unlockLv": 45, "unlocked": false, "effect": "-18% Skill Cooldown & +20% Ultimate DMG"}], "runeRelicBonus": {"atkPct": 12.5, "hpPct": 8.0, "defPct": 6.5}};
+  function fullEquipFor(g){ return g && FULL_EQUIP_SETS[g.rarity] ? (FULL_EQUIP_SETS[g.rarity][g.slot] || null) : null; }
+  function applyFullEquipData(g){ const d=fullEquipFor(g); if(d){ g.setId=d.id; g.name=(g.rarity==='celestial'?'🌟 ':'🌌 ')+d.name; g.setStats={...d.stats}; g.setPassive=d.passive; } return g; }
+  function fullEquipTotals(){ const t={}; SLOTS.forEach(sl=>{ const g=state.gear[sl.key]; const d=g&&(g.setStats||(fullEquipFor(g)||{}).stats); if(d) Object.entries(d).forEach(([k,v])=>t[k]=(t[k]||0)+v); }); return t; }
   const RARITY_BADGE = { bronze: 'B', silver: 'S', gold: 'G', epic: 'E', legendary: 'L', mythic: 'M', celestial: 'C', voidborn: 'V', crude: 'B', rare: 'S' };
   function getGearIconHtml(g) {
     if (g && EQUIP_SET_URIS[g.rarity] && EQUIP_SET_URIS[g.rarity][g.slot]) {
@@ -3694,9 +3888,9 @@
 
   const SKILLS = [
     // WARRIOR (Base: Lv.5 – Lv.35)
-    { id: 'impact_wave', short: 'Wave', key: '1', name: 'Impact Wave', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 14, mult: 16, hits: 1, color: '#f97316', desc: 'Bulan sabit api tipis Warrior yang membelah musuh dan membakar area di tanah.' },
-    { id: 'triple_slash', short: 'Triple', key: '2', name: 'Triple Slash', cls: 'Warrior', slot: 'Warrior', icon: '⚔️', vfx: 'cross', unlockLv: 12, cd: 3.4, mp: 16, mult: 20, hits: 3, color: '#fbbf24', desc: 'Kombo 3 tebasan cepat khas Warrior beruntun.' },
-    { id: 'heavy_slash', short: 'Heavy', key: '3', name: 'Blazing Heavy Slash', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'fire_heavy_slash', unlockLv: 20, cd: 4.0, mp: 18, mult: 25, hits: 1, color: '#f97316', desc: 'Tebasan pedang berat berefek api hidup yang membakar musuh dan tanah.' },
+    { id: 'impact_wave', short: 'Wave', key: '1', name: 'Impact Wave', cls: 'Core', slot: 'Core', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 14, mult: 16, hits: 1, color: '#f97316', desc: 'Bulan sabit api tipis Warrior yang membelah musuh dan membakar area di tanah.' },
+    { id: 'triple_slash', short: 'Triple', key: '2', name: 'Triple Slash', cls: 'Core', slot: 'Core', icon: '⚔️', vfx: 'cross', unlockLv: 10, cd: 3.4, mp: 16, mult: 20, hits: 3, color: '#fbbf24', desc: 'Kombo 3 tebasan cepat khas Warrior beruntun.' },
+    { id: 'heavy_slash', short: 'Heavy', key: '3', name: 'Blazing Heavy Slash', cls: 'Ultimate', slot: 'Ultimate', icon: '🔥', vfx: 'fire_heavy_slash', unlockLv: 25, cd: 4.0, mp: 18, mult: 25, hits: 1, color: '#f97316', desc: 'Tebasan pedang berat berefek api hidup yang membakar musuh dan tanah.' },
     { id: 'rising_slash', short: 'Rising', key: '4', name: 'Rising Slash', cls: 'Warrior', slot: 'Warrior', icon: '🔥', vfx: 'fire_rising', unlockLv: 28, cd: 4.2, mp: 20, mult: 28, hits: 2, color: '#fb923c', desc: 'Tebasan api ke atas yang menyemburkan pilar lidah api hidup.' },
     { id: 'cyclone_slash', short: 'Cyclone', key: '1', name: 'Cyclone Slash', cls: 'Warrior', slot: 'Warrior', icon: '🌀', vfx: 'vortex', unlockLv: 35, cd: 4.8, mp: 22, mult: 34, hits: 4, color: '#fb923c', desc: 'Pusaran angin pedang Warrior yang menyedot seluruh gelombang.' },
 
@@ -3711,15 +3905,28 @@
     { id: 'half_moon_slash', short: 'HalfMoon', key: '3', name: 'Half Moon Slash', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '🌙', vfx: 'crescent', unlockLv: 75, cd: 5.8, mp: 34, mult: 78, hits: 2, color: '#38bdf8', desc: 'Gelombang sabit bulan biru raksasa menyapu seluruh arena.' },
     { id: 'moon_blade_dance', short: 'Dance', key: '4', name: 'Moon Blade Dance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '✨', vfx: 'vortex', unlockLv: 85, cd: 6.2, mp: 36, mult: 90, hits: 6, color: '#818cf8', desc: 'Tarian pedang cahaya bulan 6 hit super cepat.' },
     { id: 'flash_stance', short: 'Eclipse', key: '1', name: 'Flash Stance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '💫', vfx: 'eclipse', unlockLv: 100, cd: 7.2, mp: 42, mult: 115, hits: 5, color: '#c084fc', desc: 'Ultimate legendaris Lunar Knight yang menghancurkan seluruh ruang.' },
-  ];
 
+    // FULL SKILL UPDATE (ZIP Tatang): kategori Basic/Core/Control/Awakening/Ultimate
+    { id: 'kage_slash', short: 'Kage', key: '1', name: 'Kage Slash', cls: 'Basic', slot: 'Basic', icon: '🗡️', vfx: 'cross', unlockLv: 1, cd: 2.6, mp: 8, mult: 10, hits: 1, color: '#38bdf8', desc: 'Fast single-target katana strike.' },
+    { id: 'ember_cut', short: 'Ember', key: '2', name: 'Ember Cut', cls: 'Basic', slot: 'Basic', icon: '🔥', vfx: 'crescent', unlockLv: 5, cd: 3.0, mp: 10, mult: 13, hits: 1, color: '#f97316', desc: 'Katana slash with small fire burn.' },
+    { id: 'gale_twin_slash', short: 'Gale', key: '3', name: 'Gale Twin Slash', cls: 'Basic', slot: 'Basic', icon: '⚔️', vfx: 'cross', unlockLv: 10, cd: 3.2, mp: 12, mult: 18, hits: 2, color: '#4ade80', desc: 'Double sweeping wind-steel strike.' },
+    { id: 'spin_slash', short: 'Spin', key: '4', name: 'Spin Slash', cls: 'Core', slot: 'Core', icon: '🌀', vfx: 'vortex', unlockLv: 18, cd: 4.2, mp: 18, mult: 26, hits: 4, color: '#fbbf24', desc: 'Wide 360° whirlwind katana cleave.' },
+    { id: 'shadow_grip', short: 'Grip', key: '1', name: 'Shadow Grip', cls: 'Control', slot: 'Control', icon: '🌑', vfx: 'vortex', unlockLv: 12, cd: 4.6, mp: 18, mult: 20, hits: 2, color: '#a855f7', desc: 'Pull nearby enemies and slow 35%.', slowPct: 35 },
+    { id: 'void_bind', short: 'Bind', key: '2', name: 'Void Bind', cls: 'Control', slot: 'Control', icon: '🕳️', vfx: 'eclipse', unlockLv: 16, cd: 5.2, mp: 20, mult: 24, hits: 2, color: '#c084fc', desc: 'Root enemies inside a violet rift 2s.', rootSec: 2 },
+    { id: 'frost_seal', short: 'Frost', key: '3', name: 'Frost Seal', cls: 'Control', slot: 'Control', icon: '❄️', vfx: 'lightning', unlockLv: 20, cd: 5.4, mp: 20, mult: 26, hits: 2, color: '#7dd3fc', desc: 'Freeze enemies briefly and lower DEF.', freezeSec: 1.2 },
+    { id: 'crimson_awakening', short: 'Crimson', key: '4', name: 'Crimson Awakening', cls: 'Awakening', slot: 'Awakening', icon: '🔥', vfx: 'eclipse', unlockLv: 15, cd: 8.0, mp: 24, mult: 30, hits: 3, color: '#ef4444', desc: '+25% ATK & Crit Rate for 8s.', buffAtkPct: 25, buffSec: 8 },
+    { id: 'celestial_grace', short: 'Grace', key: '1', name: 'Celestial Grace', cls: 'Awakening', slot: 'Awakening', icon: '🌟', vfx: 'eclipse', unlockLv: 23, cd: 8.5, mp: 24, mult: 34, hits: 3, color: '#67e8f9', desc: 'Radiant shield + CDR surge for 8s.', healPct: 0.12 },
+    { id: 'void_ascendancy', short: 'Ascend', key: '2', name: 'Void Ascendancy', cls: 'Awakening', slot: 'Awakening', icon: '🌌', vfx: 'eclipse', unlockLv: 28, cd: 9.0, mp: 26, mult: 40, hits: 4, color: '#a78bfa', desc: 'Void aura converting DMG to Lifesteal.', healPct: 0.08 },
+    { id: 'shadow_tempest', short: 'Tempest', key: '3', name: 'Shadow Tempest', cls: 'Ultimate', slot: 'Ultimate', icon: '🌪️', vfx: 'vortex', unlockLv: 30, cd: 7.0, mp: 34, mult: 55, hits: 6, color: '#818cf8', desc: 'Multi-hit anime dash storm.' },
+    { id: 'abyssal_eclipse', short: 'Abyss', key: '4', name: 'Abyssal Eclipse', cls: 'Ultimate', slot: 'Ultimate', icon: '🌑', vfx: 'eclipse', unlockLv: 35, cd: 8.0, mp: 40, mult: 72, hits: 5, color: '#c084fc', desc: 'Full-screen void eclipse nuke.' },
+  ];
 
   const PASSIVE_SKILLS = [
-    { id: 'rune_api', name: 'Rune Api', ico: '🔥', unlockLv: 20, desc: 'ATK +6%', atk: 6, hp: 0, def: 0 },
-    { id: 'rune_jiwa', name: 'Rune Jiwa', ico: '💚', unlockLv: 30, desc: 'HP +8%', atk: 0, hp: 8, def: 0 },
-    { id: 'rune_baja', name: 'Rune Baja', ico: '🛡️', unlockLv: 45, desc: 'DEF +8%', atk: 0, hp: 0, def: 8 },
+    { id: 'passive_astral_edge', name: 'Astral Edge', ico: '🌟', unlockLv: 20, desc: '+12% ATK & +2% Crit per consecutive hit (max 5 stacks)', atk: 12.5, hp: 0, def: 0, crit: 2 },
+    { id: 'passive_void_fang', name: 'Void Fang', ico: '🌌', unlockLv: 30, desc: '+8% Lifesteal and +15% DMG vs bleeding targets', atk: 0, hp: 8, def: 0, lifesteal: 8 },
+    { id: 'passive_kagekiri_mastery', name: 'Kagekiri Mastery', ico: '🗡️', unlockLv: 45, desc: '-18% Skill Cooldown & +20% Ultimate DMG', atk: 0, hp: 0, def: 6.5, cdr: 18, ultDmg: 20 },
   ];
-  function passiveBonus() { const b = { atk: 0, hp: 0, def: 0 }; PASSIVE_SKILLS.forEach(p => { if ((state.passiveEquipped || []).includes(p.id) && state.level >= p.unlockLv) { b.atk += p.atk; b.hp += p.hp; b.def += p.def; } }); return b; }
+  function passiveBonus() { const b = { atk: 0, hp: 0, def: 0, crit: 0, lifesteal: 0, cdr: 0, ultDmg: 0 }; PASSIVE_SKILLS.forEach(p => { if ((state.passiveEquipped || []).includes(p.id) && state.level >= p.unlockLv) { b.atk += p.atk||0; b.hp += p.hp||0; b.def += p.def||0; b.crit += p.crit||0; b.lifesteal += p.lifesteal||0; b.cdr += p.cdr||0; b.ultDmg += p.ultDmg||0; } }); return b; }
   const SKILL_ICON_URIS = {
     vortex: "assets/img-273ef400857a.jpg",
     cross: "assets/img-b68ec6bb425f.jpg",
@@ -3903,7 +4110,7 @@
     dropQueue: [],
     training: { atk: 0, hp: 0, def: 0, luck: 0 },
     gulungan: 12, blessingUpgrade: null, // Blessing cooldown + scroll (29 Des)
-    passiveEquipped: ['rune_api', 'rune_jiwa', 'rune_baja'],
+    passiveEquipped: ['passive_astral_edge', 'passive_void_fang', 'passive_kagekiri_mastery'],
     autoBattle: { advance: true, hematMp: false, autoPotion: true },
     wardrobe: {}, wardrobeUnlocked: {}, profileAvatar: 'hero', // 'hero' | 'pet:fox|tiger|wolf'
     battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, // Battle Stone: maju lane -1, check-in harian +20
@@ -3992,7 +4199,7 @@
     if (g.block) g.block = blockForTier(rTier);
     if (g.lifesteal) g.lifesteal = 0.05;
     if (g.aspd) g.aspd = 0.9;
-    return g;
+    return applyFullEquipData(g);
   }
 
   function makeGear(slotObj, level, rarity) {
@@ -4023,8 +4230,8 @@
 
     const rIdx = RARITIES.findIndex(r => r.key === rarity.key);
     const baseName = slotObj.names[Math.min(slotObj.names.length - 1, rIdx)];
-    const name = rarity.key === 'celestial' ? `🌟 Celestial ${baseName}`
-      : rarity.key === 'voidborn' ? `🌌 Voidborn ${baseName}` : baseName;
+    const fullSet = FULL_EQUIP_SETS[rarity.key] && FULL_EQUIP_SETS[rarity.key][slotObj.key];
+    const name = fullSet ? `${rarity.key === 'celestial' ? '🌟' : '🌌'} ${fullSet.name}` : baseName;
     return {
       slot: slotObj.key,
       label: slotObj.label,
@@ -4043,6 +4250,7 @@
       dodge,
       lifesteal,
       aspd,
+      setId: fullSet ? fullSet.id : null, setStats: fullSet ? {...fullSet.stats} : null, setPassive: fullSet ? fullSet.passive : null,
       sellValue: Math.round(rarity.sell * (1 + level * 0.35) * Math.pow(1.02, level - 1)),
     };
   }
@@ -4221,7 +4429,8 @@
       else if(state.buildPath==='benteng'){def=Math.round(def*1.20); maxHp=Math.round(maxHp*1.20); block+=5;}
       else if(state.buildPath==='kilat'){aspd+=10; crit+=8; dodge+=5;}
     }
-    { const _rb = passiveBonus(); atk = Math.round(atk * (1 + _rb.atk / 100)); maxHp = Math.round(maxHp * (1 + _rb.hp / 100)); def = Math.round(def * (1 + _rb.def / 100)); } // Rune Passive draft
+    { const _fs = fullEquipTotals(); const _all=_fs.allStatsPct||0; atk=Math.round(atk*(1+((_fs.atkPct||0)+_all)/100)); def=Math.round(def*(1+((_fs.defPct||0)+_all)/100)); maxHp=Math.round(maxHp*(1+((_fs.hpPct||0)+_all)/100)); crit += _fs.critRatePct||0; critDmg += _fs.critDmgPct||0; dodge += _fs.dodgePct||0; lifesteal += _fs.lifestealPct||0; aspd += _fs.atkSpdPct||0; state._fullEquipStats=_fs; }
+    { const _rb = passiveBonus(); atk = Math.round(atk * (1 + _rb.atk / 100)); maxHp = Math.round(maxHp * (1 + _rb.hp / 100)); def = Math.round(def * (1 + _rb.def / 100)); crit += _rb.crit||0; lifesteal += _rb.lifesteal||0; } // Rune Passive draft
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -4369,7 +4578,7 @@
       if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
       if (typeof p.gulungan === 'number') state.gulungan = Math.max(0, p.gulungan|0);
       if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0 };
-      if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.filter(x => ['rune_api','rune_jiwa','rune_baja'].includes(x));
+      if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.map(x => ({rune_api:'passive_astral_edge',rune_jiwa:'passive_void_fang',rune_baja:'passive_kagekiri_mastery'}[x] || x)).filter(x => ['passive_astral_edge','passive_void_fang','passive_kagekiri_mastery'].includes(x));
       if (p.wardrobe && typeof p.wardrobe === 'object') state.wardrobe = p.wardrobe;
       if (p.wardrobeUnlocked && typeof p.wardrobeUnlocked === 'object') state.wardrobeUnlocked = p.wardrobeUnlocked;
       if (p.autoBattle && typeof p.autoBattle === 'object') state.autoBattle = { advance: p.autoBattle.advance !== false, hematMp: !!p.autoBattle.hematMp, autoPotion: !!p.autoBattle.autoPotion };
@@ -4398,12 +4607,12 @@
         SLOTS.forEach(sl => {
           if (p.gear[sl.key] && typeof p.gear[sl.key].atk === 'number') {
             state.gear[sl.key] = (p.attrTuningVersion || 0) < ATTR_TUNING_VERSION
-              ? migrateGearAttributes(p.gear[sl.key]) : p.gear[sl.key];
+              ? migrateGearAttributes(p.gear[sl.key]) : applyFullEquipData(p.gear[sl.key]);
           }
         });
       }
       const restoreGear = g => (g && typeof g === 'object' && typeof g.atk === 'number' && SLOTS.some(sl => sl.key === g.slot))
-        ? ((p.attrTuningVersion || 0) < ATTR_TUNING_VERSION ? migrateGearAttributes(g) : g) : null;
+        ? ((p.attrTuningVersion || 0) < ATTR_TUNING_VERSION ? migrateGearAttributes(g) : applyFullEquipData(g)) : null;
       state.pendingGear = restoreGear(p.pendingGear);
       state.dropQueue = Array.isArray(p.dropQueue) ? p.dropQueue.map(restoreGear).filter(Boolean).slice(0, 15) : [];
       const st = calcStats();
@@ -5092,15 +5301,15 @@
       return false;
     }
     if ((state.skillCds[sk.id] || 0) > 0) return false;
-    if (state.hero.mp < sk.mp) {
-      toast(`MP kurang untuk ${sk.short}! (${sk.mp} MP)`);
-      return false;
-    }
+    if (state.hero.mp < 1) { toast(`MP kurang untuk ${sk.short}!`); return false; }
     const alive = state.enemies.filter(e => e.hp > 0);
     if (alive.length === 0) return false;
 
-    state.hero.mp = Math.max(0, state.hero.mp - sk.mp);
-    state.skillCds[sk.id] = sk.cd;
+    const _pb = passiveBonus(); const _fs = fullEquipTotals(); const _mpCost = Math.max(1, Math.round(sk.mp * (1 - Math.min(60, (_fs.cdrPct||0)) / 100)));
+    if (state.hero.mp < _mpCost) { toast(`MP kurang untuk ${sk.short}! (${_mpCost} MP)`); return false; }
+    state.hero.mp = Math.max(0, state.hero.mp - _mpCost);
+    state.skillCds[sk.id] = Math.max(0.5, sk.cd * (1 - Math.min(60, (_pb.cdr||0) + (_fs.cdrPct||0)) / 100));
+    if (sk.slowPct || sk.rootSec || sk.freezeSec) alive.forEach(e => { if (sk.slowPct) e.slowTimer = Math.max(e.slowTimer||0, 2); if (sk.rootSec) e.stunTimer = Math.max(e.stunTimer||0, sk.rootSec); if (sk.freezeSec) e.freezeTimer = Math.max(e.freezeTimer||0, sk.freezeSec); });
     state.totalSkillsCast += 1;
     state.hero.spinAnim = 0.65;
     state.hero.spinColor = sk.color;
@@ -5164,7 +5373,7 @@
 
     const firstDelay = vt === 'crescent' ? 0.20 : vt === 'eclipse' ? 0.26 : (vt === 'beam_slash' || vt === 'fire_heavy_slash') ? 0.12 : 0.06;
     for (let h = 0; h < sk.hits; h++) {
-      state.pendingHits.push({ t: firstDelay + h * 0.11, mult: (sk.mult * skillRelicBonus(sk.id)) / sk.hits, color: sk.color });
+      const _ultMult = sk.cls === 'Ultimate' ? 1 + (_pb.ultDmg||0)/100 : 1; const _skillMult = 1 + ((_fs.skillDmgPct||0) + (alive.some(e=>e.kind==='boss') ? (_fs.bossDmgPct||0) : 0)) / 100; state.pendingHits.push({ t: firstDelay + h * 0.11, mult: (sk.mult * skillRelicBonus(sk.id) * _ultMult * _skillMult) / sk.hits, color: sk.color });
     }
     return true;
   }
@@ -5245,6 +5454,7 @@
       if (v > 0 || cv > 0) rows.push([lbl, `${fmtPct(v)}${suf}`, cmp ? Math.round((v - cv) * 100) / 100 : 0]);
     });
 
+    const _fd = g.setStats || (fullEquipFor(g)||{}).stats; if (_fd) Object.entries(_fd).forEach(([k,v]) => rows.push([k.replace(/Pct$/,'').toUpperCase(), `+${v}%`, 0]));
     el.innerHTML = rows.map(([lbl, val, diff]) => {
       let badge = '';
       if (cmp && diff !== 0) {
@@ -5252,7 +5462,7 @@
         badge = `<span style="color:${up ? '#4ade80' : '#f87171'};margin-left:4px">${up ? '▲' : '▼'}${fmtPct(Math.abs(diff))}</span>`;
       }
       return `<div class="gm-stat-row"><span style="color:#98a2bd">${lbl}</span><span>${val}${badge}</span></div>`;
-    }).join('');
+    }).join('') + ((g.setPassive || (fullEquipFor(g)||{}).passive) ? `<div class="gm-stat-row" style="display:block;color:#fde68a">✦ ${g.setPassive || fullEquipFor(g).passive}</div>` : '');
   }
 
 
@@ -5660,11 +5870,12 @@
   });
 
   const SKILL_DRAFT = [
-    { cat: 'Basic', ico: '⚔️', ids: ['impact_wave', 'triple_slash', 'heavy_slash'] },
-    { cat: 'Core', ico: '🌀', ids: ['rising_slash', 'cyclone_slash', 'line_drive'] },
-    { cat: 'Control', ico: '🎯', ids: ['coup_de_grace', 'finish_attack', 'infinity_edge'] },
-    { cat: 'Awakening', ico: '🌙', ids: ['moonlight_splitter', 'half_moon_slash'] },
-    { cat: 'Ultimate', ico: '👑', ids: ['moon_blade_dance', 'flash_stance'] },
+    { cat: 'BASIC', ico: '⚔️', ids: ['kage_slash', 'ember_cut', 'gale_twin_slash'] },
+    { cat: 'CORE', ico: '🌀', ids: ['impact_wave', 'triple_slash', 'spin_slash'] },
+    { cat: 'CONTROL', ico: '🎯', ids: ['shadow_grip', 'void_bind', 'frost_seal'] },
+    { cat: 'AWAKENING', ico: '🔥', ids: ['crimson_awakening', 'celestial_grace', 'void_ascendancy'] },
+    { cat: 'ULTIMATE', ico: '👑', ids: ['heavy_slash', 'shadow_tempest', 'abyssal_eclipse'] },
+    { cat: 'LANJUTAN', ico: '🌙', ids: ['rising_slash', 'cyclone_slash', 'line_drive', 'coup_de_grace', 'finish_attack', 'infinity_edge', 'moonlight_splitter', 'half_moon_slash', 'moon_blade_dance', 'flash_stance'] },
   ];
   function renderSkills() {
     sanitizeEquippedBar();
@@ -5684,21 +5895,21 @@
     const relicBarHtml = `<div class="relic-bar" style="margin:6px 0 0">${MYTH_BOSSES.map(mb => `
       <div class="relic-pill" title="${mb.relicName} (${mb.tierLabel})"><img src="${SPRITE_URIS[mb.bossKey]}" alt="${mb.relicName}" />
       <div class="rp-txt">${mb.relicName.replace('Relic ', '')}<br><span class="rp-cnt">x${(state.mythRelics && state.mythRelics[mb.relicKey]) || 0}</span></div></div>`).join('')}</div>`;
-    list.innerHTML = `<div class="draft-wrap">
+    list.innerHTML = `<div class="draft-wrap skills-fs-overlay">
       <div class="draft-head" style="background-image:linear-gradient(180deg,transparent 30%,rgba(13,17,38,.92)),url('${SKILLS_BG_URI}')"><div class="draft-title">Skills <span style="font-size:13px;color:#7dd3fc">ⓘ</span></div>
       <div class="draft-power">⚔️ ${fmt(st.power)} <span class="up">▲ Bar ${state.equippedBar.length}/4</span></div>
       <button type="button" class="btn-sm gold" id="btnAutoBattleMenu" style="margin-top:6px">🤖 Auto Battle</button></div>
       <div class="draft-body">
       ${SKILL_DRAFT.map(row => `<div class="draft-row"><div class="draft-cat"><span class="dc-ico">${row.ico}</span>${row.cat}</div>
         ${row.ids.map(id => cell(SKILLS.find(s => s.id === id))).join('')}
-        ${'<div></div>'.repeat(3 - row.ids.length)}</div>`).join('')}
+        ${'<div></div>'.repeat(Math.max(0, 3 - row.ids.length))}</div>`).join('')}
       <div class="draft-passive"><h4>Passive Skills</h4><div class="draft-passive-grid">
         ${PASSIVE_SKILLS.map(p => { const locked = state.level < p.unlockLv; const on = (state.passiveEquipped || []).includes(p.id) && !locked;
           return `<button type="button" class="draft-cell ${on ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-passive="${p.id}" title="${p.name}: ${p.desc}">
           <span class="hex">${locked ? '🔒' : p.ico}</span><div class="dname">${p.name}<br>${p.desc}</div>
           <div class="dtag">${locked ? 'Lv.' + p.unlockLv : on ? 'Equipped' : 'Pasang'}</div></button>`; }).join('')}
       </div></div>
-      <div class="draft-rune">RUNE &amp; RELIC BONUS&nbsp;|&nbsp; ATK ${rb.atk.toFixed(2)}%&nbsp;&nbsp; HP ${rb.hp.toFixed(2)}%&nbsp;&nbsp; DEF ${rb.def.toFixed(2)}%</div>
+      <div class="draft-rune">RUNE &amp; RELIC BONUS&nbsp;|&nbsp; ATK +${rb.atk.toFixed(1)}%&nbsp;&nbsp; HP +${rb.hp.toFixed(1)}%&nbsp;&nbsp; DEF +${rb.def.toFixed(1)}%</div>
       ${relicBarHtml}
       </div></div>`;
     const abBtn = document.getElementById('btnAutoBattleMenu');
