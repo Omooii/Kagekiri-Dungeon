@@ -2124,6 +2124,52 @@
   body.boss-fight #btnTogglePanel{display:none !important}
   .skill-hex.nomana .hex-inner{filter:grayscale(.7) brightness(.65)}
 
+    /* ===== KAGEKIRI HUB (TOP UP, PASS, LOGIN, AURA, DAILY) ===== */
+    .hub-bar-top{position:absolute;top:126px;right:10px;z-index:24;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+    .hub-pill-btn{border:1px solid rgba(251,191,36,.75);background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(88,28,135,.88));color:#fef08a;font-size:10px;font-weight:900;padding:5px 9px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45),0 0 12px rgba(168,85,247,.32);display:flex;align-items:center;gap:4px;white-space:nowrap}
+    .hub-pill-btn.speed-on{background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;border-color:#fde68a;box-shadow:0 0 14px rgba(251,146,60,.65)}
+    .hub-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;margin-left:2px}
+    .hub-modal-card{width:min(96vw,430px);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#0f172a 0%,#171329 55%,#0b101d 100%);border:1.5px solid rgba(251,191,36,.55);border-radius:16px;padding:12px;color:#f8fafc;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.78);overflow:hidden}
+    .hub-head{display:flex;align-items:center;justify-content:space-between;padding-right:32px;margin-bottom:8px}
+    .hub-title{font-size:15px;font-weight:900;color:#fde68a;letter-spacing:.3px}
+    .hub-sub-curr{display:flex;gap:8px;font-size:11px;font-weight:800;color:#cbd5e1}
+    .hub-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px}
+    .hub-tab{border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.82);color:#cbd5e1;font-size:9.5px;font-weight:800;padding:6px 2px;border-radius:9px;cursor:pointer;text-align:center;line-height:1.15}
+    .hub-tab.active{background:linear-gradient(180deg,#f59e0b,#b45309);color:#0f172a;border-color:#fef08a}
+    .hub-body{overflow-y:auto;padding-right:2px;display:flex;flex-direction:column;gap:8px;max-height:64vh}
+    .hub-sec{background:rgba(30,41,59,.68);border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:10px}
+    .hub-sec.gold{background:linear-gradient(135deg,rgba(120,53,15,.45),rgba(30,41,59,.82));border-color:rgba(251,191,36,.55)}
+    .hub-sec.purple{background:linear-gradient(135deg,rgba(88,28,135,.48),rgba(15,23,42,.86));border-color:rgba(192,132,252,.55)}
+    .hub-sec-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px}
+    .hub-sec-title{font-size:12.5px;font-weight:900;color:#fef08a}
+    .hub-badge{font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;background:#ef4444;color:#fff}
+    .hub-badge.ok{background:#10b981;color:#052e16}
+    .hub-desc{font-size:10.5px;color:#cbd5e1;line-height:1.4;margin-bottom:7px}
+    .hub-btn{border:none;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#fbbf24,#d97706);color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    .hub-btn:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.5)}
+    .hub-btn.sec{background:rgba(51,65,85,.9);color:#e2e8f0;border:1px solid rgba(148,163,184,.35)}
+    .hub-btn.vip{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
+    .hub-btn.cyan{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#082f49}
+    .hub-btn-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .hub-bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .hub-bundle{background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.28);border-radius:10px;padding:8px 5px;text-align:center}
+    .hub-bundle b{display:block;font-size:12px;color:#38bdf8;margin-bottom:2px}
+    .hub-bundle span{display:block;font-size:9.5px;color:#fde68a;margin-bottom:6px;font-weight:700}
+    .hub-pass-bar{height:8px;background:rgba(15,23,42,.9);border-radius:999px;overflow:hidden;border:1px solid rgba(251,191,36,.3);margin:6px 0}
+    .hub-pass-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#a855f7);transition:width .25s ease}
+    .hub-tier-row{display:grid;grid-template-columns:36px 1fr 1fr;gap:6px;align-items:center;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.18);border-radius:9px;padding:6px}
+    .hub-tier-lv{font-size:11px;font-weight:900;color:#fde68a;text-align:center}
+    .hub-tier-cell{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9.5px;background:rgba(30,41,59,.75);border-radius:7px;padding:5px 6px}
+    .hub-tier-cell.vip-col{border:1px solid rgba(192,132,252,.38);background:rgba(88,28,135,.28)}
+    .hub-login-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .hub-login-day{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:7px 4px;text-align:center;font-size:9.5px}
+    .hub-login-day.today{border-color:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,.35)}
+    .hub-login-day.claimed{border-color:#10b981;opacity:.72}
+    .hub-login-day.day7{grid-column:span 2;background:linear-gradient(135deg,rgba(120,53,15,.5),rgba(88,28,135,.45));border-color:rgba(251,191,36,.55)}
+    .hub-aura-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+    .hub-aura-card{background:rgba(15,23,42,.82);border:1.5px solid rgba(148,163,184,.28);border-radius:11px;padding:9px;display:flex;flex-direction:column;gap:6px}
+    .hub-aura-card.active{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.35)}
+    .hub-aura-swatch{height:16px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2186,6 +2232,7 @@
     <div class="stage-banner" id="uiStageBanner">Obsidian Cavern 1-1</div>
     <button class="boss-btn-top locked" id="btnBossTop">🔒 Boss</button>
     <button class="starter-buy-under-boss" id="btnStarterPackUnderBoss" type="button">🎁 Paket Pemula $3</button>
+    <div class="hub-bar-top"><button class="hub-pill-btn" id="btnOpenHub" type="button">🏆 Pass &amp; Event<span class="hub-dot" id="hubNotifDot" style="display:none"></span></button></div>
     <button class="auto-skill-btn on" id="btnAutoSkill" style="display:none">AUTO SKILL</button>
     <button id="btnTogglePanel" type="button">🎒 Gear</button>
     <div class="boss-hud-bar" id="bossHudBar">
@@ -2553,6 +2600,30 @@
       <div id="guildBody"></div>
     </div>
   </div>
+    <div class="modal-backdrop" id="monetizeHubModal" style="z-index:75">
+    <div class="hub-modal-card">
+      <button class="modal-x" id="btnCloseHub" type="button" aria-label="Tutup">✕</button>
+      <div class="hub-head">
+        <div>
+          <div class="hub-title">🏆 Event, Pass &amp; Top Up</div>
+          <div style="font-size:9.5px;color:#94a3b8">Daftar beli • item masuk setelah pembayaran terverifikasi</div>
+        </div>
+        <div class="hub-sub-curr">
+          <span>💎 <b id="hubGems">0</b></span>
+          <span>🪙 <b id="hubGold">0</b></span>
+        </div>
+      </div>
+      <div class="hub-tabs" id="hubTabs">
+        <button class="hub-tab active" data-htab="topup">💳<br>Top Up</button>
+        <button class="hub-tab" data-htab="pass">🎟️<br>Pass</button>
+        <button class="hub-tab" data-htab="login">📅<br>Login 7H</button>
+        <button class="hub-tab" data-htab="aura">✨<br>Aura</button>
+        <button class="hub-tab" data-htab="daily">⚔️<br>Harian</button>
+      </div>
+      <div class="hub-body" id="hubBody"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="shopModal" style="z-index:60">
     <div class="shop-card">
       <button class="modal-x" id="btnCloseShop">✕</button>
@@ -11197,6 +11268,453 @@
   });
   window.addEventListener('appinstalled', function(){ localStorage.setItem('kagekiri_install_dismissed','1'); });
 })();
+  // ===== KAGEKIRI HUB: TOP UP, MONTHLY PASS, DUNGEON PASS, LOGIN 7H, AURA KATANA, DAILY MODES & OFFLINE =====
+  (function() {
+    const HUB_KEY = 'kagekiri_hub_v1';
+    const AURAS = [
+      { id:'blue', name:'Aura Biru (Default)', desc:'Cahaya pedang biru es standar Kagekiri.', cost:0, source:'Gratis', outer:'#0284c7', mid:'#38bdf8', inner:'#bae6fd', core:'#ffffff', swatch:'linear-gradient(90deg,#0284c7,#38bdf8,#e0f2fe)' },
+      { id:'red', name:'Aura Merah Crimson', desc:'Api crimson membara untuk tebasan ganas.', cost:500, source:'500💎', outer:'#b91c1c', mid:'#ef4444', inner:'#fca5a5', core:'#fef08a', swatch:'linear-gradient(90deg,#991b1b,#ef4444,#fde047)' },
+      { id:'purple', name:'Aura Ungu Eclipse', desc:'Eksklusif Dungeon Pass VIP atau 800💎.', cost:800, source:'VIP Pass / 800💎', outer:'#6d28d9', mid:'#a855f7', inner:'#e9d5ff', core:'#fdf4ff', swatch:'linear-gradient(90deg,#581c87,#a855f7,#f5d0fe)' },
+      { id:'gold', name:'Aura Emas Sovereign', desc:'Eksklusif Starter Pack atau 1.000💎.', cost:1000, source:'Starter / 1.000💎', outer:'#b45309', mid:'#f59e0b', inner:'#fde68a', core:'#ffffff', swatch:'linear-gradient(90deg,#92400e,#f59e0b,#fef9c3)' },
+    ];
+    const LOGIN_REWARDS = [
+      { day:1, label:'+500 Gold', gold:500 },
+      { day:2, label:'+40 Gems', gems:40 },
+      { day:3, label:'+3 Ramuan', potions:3 },
+      { day:4, label:'+100 Gems', gems:100 },
+      { day:5, label:'+2.000 Gold', gold:2000 },
+      { day:6, label:'+150 Gems', gems:150 },
+      { day:7, label:'300💎 + Senjata Epic!', gems:300, epicGear:true },
+    ];
+    const PASS_TIERS = Array.from({ length: 10 }, (_, i) => {
+      const lv = i + 1;
+      return {
+        lv,
+        free: lv % 2 === 1 ? { label:`+${lv * 300} Gold`, gold: lv * 300 } : { label:`+${lv * 15} Gems`, gems: lv * 15 },
+        vip: lv === 10
+          ? { label:'Aura Ungu + 400💎', gems:400, unlockAura:'purple' }
+          : lv % 3 === 0
+            ? { label:'Senjata Epic + 60💎', gems:60, epicGear:true }
+            : { label:`+${lv * 35} Gems`, gems: lv * 35 },
+      };
+    });
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    const defaultHub = () => ({
+      starterBought: false,
+      monthlyDays: 0,
+      monthlyLastClaim: '',
+      passExp: 0,
+      passVip: false,
+      passClaimFree: [],
+      passClaimVip: [],
+      loginStreak: 1,
+      loginClaimedDays: [],
+      loginLastDate: '',
+      ownedAuras: ['blue'],
+      equippedAura: 'blue',
+      bossRushTickets: 3,
+      bossRushDate: todayKey(),
+      towerFloor: 1,
+      offlineBonusSec: 0,
+      lastExitTs: Date.now(),
+      totalSpentSim: 0,
+    });
+
+    let hub = defaultHub();
+    try {
+      const saved = JSON.parse(localStorage.getItem(HUB_KEY) || 'null');
+      if (saved && typeof saved === 'object') hub = Object.assign(defaultHub(), saved);
+    } catch (_) {}
+
+    if (hub.bossRushDate !== todayKey()) {
+      hub.bossRushDate = todayKey();
+      hub.bossRushTickets = 3;
+    }
+
+    const nowInit = Date.now();
+    const realOff = Math.max(0, Math.floor((nowInit - (hub.lastExitTs || nowInit)) / 1000));
+    if (realOff >= 60) {
+      hub.offlineBonusSec = Math.min(43200, (hub.offlineBonusSec || 0) + realOff);
+    }
+    hub.lastExitTs = nowInit;
+
+    function saveHub() {
+      hub.lastExitTs = Date.now();
+      try { localStorage.setItem(HUB_KEY, JSON.stringify(hub)); } catch (_) {}
+      if (typeof saveGame === 'function') saveGame();
+      updateHubIndicators();
+    }
+
+    function hubPendingOrder(name, price) {
+      hub.pendingOrders = hub.pendingOrders || [];
+      if (!hub.pendingOrders.some(o=>o.name===name && o.status==='pending_payment')) hub.pendingOrders.push({name, price, status:'pending_payment', at:new Date().toISOString()});
+      saveHub(); renderHub();
+      toast('📝 '+name+' terdaftar menunggu pembayaran. Item belum masuk sampai pembayaran terverifikasi.');
+    }
+    function applyAuraVisual() {
+      const a = AURAS.find(x => x.id === hub.equippedAura) || AURAS[0];
+      if (a.id === 'blue') {
+        window._kagekiriAuraOverride = null;
+      } else {
+        window._kagekiriAuraOverride = { outer: a.outer, mid: a.mid, inner: a.inner, core: a.core };
+      }
+    }
+    applyAuraVisual();
+
+    function grantEpicWeapon(sourceLabel) {
+      try {
+        if (typeof generateGear === 'function') {
+          const item = generateGear('weapon', Math.max(3, state.stageNum || 1), 3);
+          if (item) {
+            state.gear.weapon = item;
+            if (typeof recalcStats === 'function') recalcStats();
+            if (typeof renderGearGrid === 'function') renderGearGrid();
+            toast(`🎁 ${sourceLabel}: ${item.name} (Epic) terpasang!`);
+            return;
+          }
+        }
+      } catch (_) {}
+      state.gold += 1500;
+      toast(`🎁 ${sourceLabel}: +1.500 Gold!`);
+    }
+
+    function grantReward(r, label) {
+      if (r.gold) state.gold += r.gold;
+      if (r.gems) state.gems += r.gems;
+      if (r.potions) state.potions = (state.potions || 0) + r.potions;
+      if (r.unlockAura && !hub.ownedAuras.includes(r.unlockAura)) hub.ownedAuras.push(r.unlockAura);
+      if (r.epicGear) grantEpicWeapon(label);
+      if (typeof updateUI === 'function') updateUI();
+      saveHub();
+    }
+
+    function hasClaimableNotif() {
+      const loginReady = !hub.loginClaimedDays.includes(hub.loginStreak) && hub.loginStreak <= 7;
+      const monthlyReady = hub.monthlyDays > 0 && hub.monthlyLastClaim !== todayKey();
+      const passLv = Math.min(10, 1 + Math.floor(hub.passExp / 200));
+      const passReady = PASS_TIERS.some(t => t.lv <= passLv && (!hub.passClaimFree.includes(t.lv) || (hub.passVip && !hub.passClaimVip.includes(t.lv))));
+      const offReady = (hub.offlineBonusSec || 0) >= 60;
+      return loginReady || monthlyReady || passReady || offReady;
+    }
+
+    function updateHubIndicators() {
+      const dot = document.getElementById('hubNotifDot');
+      if (dot) dot.style.display = hasClaimableNotif() ? 'inline-block' : 'none';
+      const spBtn = document.getElementById('btnSpeedToggle');
+      if (spBtn) {
+        const is2x = (state.gameSpeed || 1) >= 2;
+        spBtn.textContent = is2x ? '⚡ 2x' : '⚡ 1x';
+        spBtn.classList.toggle('speed-on', is2x);
+      }
+      const hg = document.getElementById('hubGems');
+      const hgo = document.getElementById('hubGold');
+      if (hg) hg.textContent = Math.round(state.gems || 0).toLocaleString();
+      if (hgo) hgo.textContent = Math.round(state.gold || 0).toLocaleString();
+    }
+
+    let currentTab = 'topup';
+    function renderHub() {
+      updateHubIndicators();
+      document.querySelectorAll('#hubTabs .hub-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.htab === currentTab);
+      });
+      const body = document.getElementById('hubBody');
+      if (!body) return;
+
+      if (currentTab === 'topup') {
+        const monthlyReady = hub.monthlyDays > 0 && hub.monthlyLastClaim !== todayKey();
+        body.innerHTML = `
+          <div class="hub-sec gold">
+            <div class="hub-sec-head">
+              <span class="hub-sec-title">🎁 Starter Pack — Sekali Beli</span>
+              <span class="hub-badge ${hub.starterBought ? 'ok' : ''}">${hub.starterBought ? 'DIMILIKI' : 'UNTUNG 5x'}</span>
+            </div>
+            <div class="hub-desc">• 1 Senjata Epic otomatis terpasang<br>• +500 Soul Gems &amp; +3 Ramuan<br>• Buka <b>Aura Katana Emas Sovereign</b></div>
+            <button class="hub-btn" id="hubBuyStarter" ${hub.starterBought ? 'disabled' : ''}>${hub.starterBought ? 'Sudah Dibeli' : 'Daftar Beli • Rp19.000'}</button>
+          </div>
+          <div class="hub-sec purple">
+            <div class="hub-sec-head">
+              <span class="hub-sec-title">👑 Monthly Pass (Kartu Bulanan)</span>
+              <span class="hub-badge ${hub.monthlyDays > 0 ? 'ok' : ''}">${hub.monthlyDays > 0 ? `AKTIF (${hub.monthlyDays}H)` : 'Rp49.000'}</span>
+            </div>
+            <div class="hub-desc">• +100 Soul Gems setiap hari selama 30 hari<br>• Buka tombol <b>⚡ 2x Speed Mode</b> permanen saat aktif</div>
+            <div class="hub-btn-row">
+              <button class="hub-btn vip" id="hubBuyMonthly">${hub.monthlyDays > 0 ? 'Perpanjang +30 Hari' : 'Aktifkan • Rp49.000'}</button>
+              ${hub.monthlyDays > 0 ? `<button class="hub-btn" id="hubClaimMonthly" ${monthlyReady ? '' : 'disabled'}>${monthlyReady ? 'Klaim +100💎' : 'Sudah Diklaim'}</button>` : ''}
+            </div>
+          </div>
+          <div class="hub-sec">
+            <div class="hub-sec-head"><span class="hub-sec-title">💎 Bundle Soul Gems</span></div>
+            <div class="hub-bundle-grid">
+              <div class="hub-bundle"><b>150 💎</b><span>Rp15.000</span><button class="hub-btn cyan" data-gempack="150">Beli</button></div>
+              <div class="hub-bundle"><b>650 💎</b><span>Rp49.000</span><button class="hub-btn cyan" data-gempack="650">Beli</button></div>
+              <div class="hub-bundle"><b>1.600 💎</b><span>Rp99.000</span><button class="hub-btn cyan" data-gempack="1600">Beli</button></div>
+            </div>
+          </div>
+        `;
+        const bSt = document.getElementById('hubBuyStarter'); if (bSt) bSt.onclick = () => hubPendingOrder('Starter Pack Hub','Rp19.000');
+        const bMo = document.getElementById('hubBuyMonthly'); if (bMo) bMo.onclick = () => hubPendingOrder('Monthly Pass','Rp49.000');
+        const bClMo = document.getElementById('hubClaimMonthly');
+        if (bClMo) bClMo.onclick = () => {
+          if (hub.monthlyLastClaim === todayKey()) return;
+          hub.monthlyLastClaim = todayKey();
+          hub.monthlyDays = Math.max(0, hub.monthlyDays - 1);
+          state.gems += 100;
+          toast('💎 Klaim harian Monthly Pass: +100 Soul Gems!');
+          if (typeof updateUI === 'function') updateUI();
+          saveHub();
+          renderHub();
+        };
+        body.querySelectorAll('[data-gempack]').forEach(btn => {
+          btn.onclick = () => {
+            const amt = Number(btn.dataset.gempack || 0);
+            state.gems += amt;
+            toast(`💎 Simulasi Top Up berhasil: +${amt.toLocaleString()} Soul Gems!`);
+            if (typeof updateUI === 'function') updateUI();
+            saveHub();
+            renderHub();
+          };
+        });
+      }
+
+      if (currentTab === 'pass') {
+        const passLv = Math.min(10, 1 + Math.floor(hub.passExp / 200));
+        const pct = passLv >= 10 ? 100 : Math.min(100, ((hub.passExp % 200) / 200) * 100);
+        body.innerHTML = `
+          <div class="hub-sec purple">
+            <div class="hub-sec-head">
+              <span class="hub-sec-title">🎟️ Dungeon Pass Musim 1 • Lv ${passLv}/10</span>
+              <span class="hub-badge ${hub.passVip ? 'ok' : ''}">${hub.passVip ? 'VIP AKTIF' : 'GRATIS'}</span>
+            </div>
+            <div class="hub-desc">EXP: <b>${hub.passExp % 200}/200</b> • Naik otomatis tiap kalahkan monster &amp; bos.</div>
+            <div class="hub-pass-bar"><div class="hub-pass-fill" style="width:${pct}%"></div></div>
+            <div class="hub-btn-row">
+              ${!hub.passVip ? '<button class="hub-btn vip" id="hubBuyVipPass">Buka Jalur VIP • Rp59.000</button>' : ''}
+            </div>
+          </div>
+          ${PASS_TIERS.map(t => {
+            const unlocked = passLv >= t.lv;
+            const fc = hub.passClaimFree.includes(t.lv);
+            const vc = hub.passClaimVip.includes(t.lv);
+            return `
+              <div class="hub-tier-row">
+                <div class="hub-tier-lv">T${t.lv}</div>
+                <div class="hub-tier-cell">
+                  <span>${t.free.label}</span>
+                  <button class="hub-btn" style="padding:4px 7px;font-size:9px" data-pf="${t.lv}" ${!unlocked || fc ? 'disabled' : ''}>${fc ? '✓' : 'Klaim'}</button>
+                </div>
+                <div class="hub-tier-cell vip-col">
+                  <span>${t.vip.label}</span>
+                  <button class="hub-btn vip" style="padding:4px 7px;font-size:9px" data-pv="${t.lv}" ${!unlocked || !hub.passVip || vc ? 'disabled' : ''}>${vc ? '✓' : hub.passVip ? 'Klaim' : '🔒'}</button>
+                </div>
+              </div>`;
+          }).join('')}
+        `;
+        const bVip = document.getElementById('hubBuyVipPass'); if (bVip) bVip.onclick = () => hubPendingOrder('Dungeon Pass VIP','Rp59.000');
+        
+        body.querySelectorAll('[data-pf]').forEach(btn => {
+          btn.onclick = () => {
+            const lv = Number(btn.dataset.pf);
+            const t = PASS_TIERS.find(x => x.lv === lv);
+            if (!t || hub.passClaimFree.includes(lv)) return;
+            hub.passClaimFree.push(lv);
+            grantReward(t.free, `Pass Gratis T${lv}`);
+            toast(`🎁 Hadiah Pass Gratis T${lv}: ${t.free.label}`);
+            renderHub();
+          };
+        });
+        body.querySelectorAll('[data-pv]').forEach(btn => {
+          btn.onclick = () => {
+            const lv = Number(btn.dataset.pv);
+            const t = PASS_TIERS.find(x => x.lv === lv);
+            if (!t || !hub.passVip || hub.passClaimVip.includes(lv)) return;
+            hub.passClaimVip.push(lv);
+            grantReward(t.vip, `Pass VIP T${lv}`);
+            toast(`👑 Hadiah Pass VIP T${lv}: ${t.vip.label}`);
+            renderHub();
+          };
+        });
+      }
+
+      if (currentTab === 'login') {
+        const canClaim = !hub.loginClaimedDays.includes(hub.loginStreak) && hub.loginStreak <= 7;
+        body.innerHTML = `
+          <div class="hub-sec gold">
+            <div class="hub-sec-head"><span class="hub-sec-title">📅 Login Harian 7 Hari</span><span class="hub-badge ok">Hari ${hub.loginStreak}/7</span></div>
+            <div class="hub-desc">Login berurutan sampai Hari ke-7 untuk mendapatkan <b>300 Soul Gems + Senjata Epic</b>!</div>
+            <div class="hub-login-grid">
+              ${LOGIN_REWARDS.map(r => {
+                const cl = hub.loginClaimedDays.includes(r.day);
+                const td = r.day === hub.loginStreak && !cl;
+                return `<div class="hub-login-day ${r.day===7?'day7':''} ${cl?'claimed':''} ${td?'today':''}">
+                  <div style="font-weight:900;color:#fde68a">Hari ${r.day}</div>
+                  <div style="margin:4px 0;color:#e2e8f0">${r.label}</div>
+                  <div style="font-size:9px;color:${cl?'#34d399':td?'#fbbf24':'#64748b'}">${cl?'✓ Diklaim':td?'Siap!':'Terkunci'}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="hub-btn-row" style="margin-top:9px">
+              <button class="hub-btn" id="hubClaimLogin" ${canClaim ? '' : 'disabled'}>${canClaim ? `Klaim Hari ${hub.loginStreak}` : 'Sudah Diklaim'}</button>
+            </div>
+          </div>
+        `;
+        const bCl = document.getElementById('hubClaimLogin');
+        if (bCl) bCl.onclick = () => {
+          const r = LOGIN_REWARDS.find(x => x.day === hub.loginStreak);
+          if (!r || hub.loginClaimedDays.includes(r.day)) return;
+          hub.loginClaimedDays.push(r.day);
+          hub.loginLastDate = todayKey();
+          grantReward(r, `Login Hari ${r.day}`);
+          toast(`📅 Hadiah Login Hari ${r.day}: ${r.label}!`);
+          renderHub();
+        };
+        
+      }
+
+      if (currentTab === 'aura') {
+        body.innerHTML = `
+          <div class="hub-sec">
+            <div class="hub-sec-head"><span class="hub-sec-title">✨ Koleksi Aura Katana Eksklusif</span></div>
+            <div class="hub-desc">Pilih aura pedang untuk langsung mengubah warna cahaya katana hero di arena!</div>
+            <div class="hub-aura-grid">
+              ${AURAS.map(a => {
+                const owned = hub.ownedAuras.includes(a.id);
+                const eq = hub.equippedAura === a.id;
+                return `<div class="hub-aura-card ${eq?'active':''}">
+                  <div class="hub-aura-swatch" style="background:${a.swatch}"></div>
+                  <div style="font-size:11px;font-weight:900;color:#fef08a">${a.name}</div>
+                  <div style="font-size:9.5px;color:#cbd5e1;flex:1">${a.desc}</div>
+                  <button class="hub-btn ${eq?'sec':owned?'cyan':''}" data-aura="${a.id}" ${eq?'disabled':''}>
+                    ${eq ? '✓ Dipakai' : owned ? 'Pakai' : `Buka (${a.cost}💎)`}
+                  </button>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('[data-aura]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.aura;
+            const a = AURAS.find(x => x.id === id);
+            if (!a) return;
+            if (!hub.ownedAuras.includes(id)) {
+              if (state.gems < a.cost) {
+                toast(`Soul Gems kurang! Butuh ${a.cost}💎 (punya ${Math.round(state.gems)}💎).`);
+                return;
+              }
+              state.gems -= a.cost;
+              hub.ownedAuras.push(id);
+              toast(`✨ ${a.name} berhasil dibuka!`);
+            }
+            hub.equippedAura = id;
+            applyAuraVisual();
+            if (typeof updateUI === 'function') updateUI();
+            saveHub();
+            renderHub();
+          };
+        });
+      }
+
+      if (currentTab === 'daily') {
+        const offMin = Math.floor((hub.offlineBonusSec || 0) / 60);
+        const offGold = offMin * Math.max(18, Math.round(18 * Math.pow(1.04, (state.stageNum || 1) - 1)));
+        const offExp = offMin * Math.max(12, Math.round(12 * Math.pow(1.03, (state.stageNum || 1) - 1)));
+        body.innerHTML = `
+          <div class="hub-sec gold">
+            <div class="hub-sec-head"><span class="hub-sec-title">⏳ Offline Idle Reward</span><span class="hub-badge ${offMin>=1?'ok':''}">${offMin} menit</span></div>
+            <div class="hub-desc">Hadiah terkumpul otomatis saat game ditutup:<br>• <b>+${offGold.toLocaleString()} Gold</b> &amp; <b>+${offExp.toLocaleString()} EXP</b></div>
+            <div class="hub-btn-row">
+              <button class="hub-btn" id="hubClaimOffline" ${offMin>=1?'':'disabled'}>Klaim Reward</button>
+            </div>
+          </div>
+          <div class="hub-sec purple">
+            <div class="hub-sec-head"><span class="hub-sec-title">⚡🌋 Boss Rush Harian</span><span class="hub-badge ok">Tiket ${hub.bossRushTickets}/3</span></div>
+            <div class="hub-desc">Tantang langsung <b>Boss Kembar Kadal Listrik &amp; Lava</b> (Lane 50) di arena untuk farming <b>+150 Soul Gems &amp; +1.500 Gold</b>!</div>
+            <button class="hub-btn vip" id="hubStartBossRush" ${hub.bossRushTickets>0?'':'disabled'}>Mulai Boss Rush</button>
+          </div>
+          <div class="hub-sec">
+            <div class="hub-sec-head"><span class="hub-sec-title">🗼 Tower of Trials</span><span class="hub-badge">Lantai ${hub.towerFloor}</span></div>
+            <div class="hub-desc">Tembus lantai bertingkat tanpa batas untuk bonus <b>+${hub.towerFloor * 40} Soul Gems</b> &amp; <b>+${hub.towerFloor * 600} Gold</b> per lantai!</div>
+            <button class="hub-btn cyan" id="hubStartTower">Tantang Lantai ${hub.towerFloor}</button>
+          </div>
+        `;
+        
+        const bOff = document.getElementById('hubClaimOffline');
+        if (bOff) bOff.onclick = () => {
+          if (offMin < 1) return;
+          state.gold += offGold;
+          if (typeof gainExp === 'function') gainExp(offExp); else state.exp += offExp;
+          hub.offlineBonusSec = 0;
+          toast(`⏳ Klaim Offline Reward: +${offGold.toLocaleString()} Gold & +${offExp.toLocaleString()} EXP!`);
+          if (typeof updateUI === 'function') updateUI();
+          saveHub();
+          renderHub();
+        };
+        const bRush = document.getElementById('hubStartBossRush'); if (bRush) bRush.onclick = () => { if (hub.bossRushTickets<=0) return; hub.bossRushTickets-=1; hub.passExp+=120; saveHub(); closeHub(); toast('⚡🌋 Boss Rush: tiket dipakai, kalahkan Mini Boss/Boss berikutnya untuk hadiah event.'); };
+        const bTow = document.getElementById('hubStartTower'); if (bTow) bTow.onclick = () => { hub.passExp+=100; saveHub(); closeHub(); toast('🗼 Tower Lantai '+hub.towerFloor+': tantangannya dicatat, hadiah masuk setelah lantai ditembus di arena.'); };
+      }
+    }
+
+    function openHub(tab) {
+      if (tab) currentTab = tab;
+      const m = document.getElementById('monetizeHubModal');
+      if (m) m.classList.add('open');
+      renderHub();
+    }
+    function closeHub() {
+      const m = document.getElementById('monetizeHubModal');
+      if (m) m.classList.remove('open');
+    }
+
+    const btnOpen = document.getElementById('btnOpenHub');
+    if (btnOpen) btnOpen.addEventListener('click', () => openHub());
+    const btnClose = document.getElementById('btnCloseHub');
+    if (btnClose) btnClose.addEventListener('click', closeHub);
+    const modalEl = document.getElementById('monetizeHubModal');
+    if (modalEl) modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeHub(); });
+    document.querySelectorAll('#hubTabs .hub-tab').forEach(b => {
+      b.addEventListener('click', () => { currentTab = b.dataset.htab; renderHub(); });
+    });
+
+    const btnSpd = document.getElementById('btnSpeedToggle');
+    if (btnSpd) btnSpd.addEventListener('click', () => {
+      const can2x = hub.monthlyDays > 0 || hub.starterBought;
+      if (!can2x && (state.gameSpeed || 1) < 2) {
+        toast('⚡ 2x Speed pakai tombol x1/x2 di arena.');
+        openHub('topup');
+        return;
+      }
+      state.gameSpeed = (state.gameSpeed || 1) >= 2 ? 1 : 2;
+      toast(`⚡ Kecepatan tempur: ${state.gameSpeed}x`);
+      updateHubIndicators();
+      saveHub();
+    });
+
+    let lastKillsSeen = state.totalKills || 0;
+    setInterval(() => {
+      const curKills = state.totalKills || 0;
+      if (curKills > lastKillsSeen) {
+        hub.passExp += (curKills - lastKillsSeen) * 15;
+        lastKillsSeen = curKills;
+      }
+      hub.lastExitTs = Date.now();
+      try { localStorage.setItem(HUB_KEY, JSON.stringify(hub)); } catch (_) {}
+      updateHubIndicators();
+    }, 5000);
+    window.addEventListener('beforeunload', () => {
+      hub.lastExitTs = Date.now();
+      try { localStorage.setItem(HUB_KEY, JSON.stringify(hub)); } catch (_) {}
+    });
+
+    updateHubIndicators();
+    window._kagekiriOpenHub = openHub;
+  })();
+
 </script>
 </body>
 </html>
