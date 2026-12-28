@@ -2727,7 +2727,7 @@
     boss: () => {
       if (muted || !audioCtx) return;
       // Dramatic war horn + timpani boom
-      playTone(110, 104, 0.72, 'sawtooth', 0.26, 0);
+      playTone(110, 104, 0.72, 'triangle', 0.26, 0);
       playTone(164.8, 162, 0.65, 'triangle', 0.09, 0.02);
       playNoise(0.4, 240, 60, 1.0, 0.32, 'lowpass');
       playTone(82, 30, 0.62, 'sine', 0.42, 0);
@@ -2752,7 +2752,7 @@
       // Hantaman senjata Orc/monster yang berat dan nyata
       playNoise(0.14, 720, 95, 1.1, 0.42, 'lowpass');
       playNoise(0.08, 2200, 620, 1.6, 0.22, 'bandpass');
-      playTone(165, 42, 0.18, 'sawtooth', 0.20);
+      playTone(165, 42, 0.18, 'triangle', 0.22);
       playTone(98, 30, 0.20, 'sine', 0.34);
     },
     orcWeapon: () => {
@@ -2761,16 +2761,16 @@
       const v = 0.88 + Math.random() * 0.22;
       playNoise(0.16, 980 * v, 110 * v, 1.2, 0.46, 'lowpass');
       playNoise(0.07, 2600 * v, 840 * v, 1.9, 0.26, 'bandpass');
-      playTone(190 * v, 44, 0.17, 'sawtooth', 0.22);
+      playTone(190 * v, 44, 0.17, 'triangle', 0.24);
       playTone(108 * v, 28, 0.22, 'sine', 0.36);
     },
     monsterSkill: () => {
       if (muted || !audioCtx) return;
-      // Raungan & dentuman skill monster / Boss
-      playTone(135, 58, 0.38, 'sawtooth', 0.28, 0);
-      playTone(92, 34, 0.45, 'square', 0.14, 0.02);
-      playNoise(0.42, 1600, 140, 1.0, 0.48, 'lowpass');
-      playTone(86, 26, 0.48, 'sine', 0.40, 0.05);
+      // Raungan boss dalam: noise rendah + dentuman, tanpa dengung ngeng
+      playNoise(0.5, 420, 90, 0.9, 0.52, 'lowpass');
+      playNoise(0.35, 900, 220, 1.2, 0.26, 'bandpass', masterSfx, 0.04);
+      playTone(82, 34, 0.55, 'sine', 0.44);
+      playTone(55, 28, 0.6, 'triangle', 0.30, 0.05);
     },
     fire: () => {
       if (muted || !audioCtx) return;
@@ -2801,8 +2801,8 @@
       // Gangsing: angin muter naik-turun 2 putaran
       playNoise(0.45, 500, 2800, 2.2, 0.42, 'bandpass');
       playNoise(0.45, 2800, 600, 2.2, 0.42, 'bandpass', masterSfx, 0.42);
-      playTone(300, 900, 0.4, 'sawtooth', 0.10);
-      playTone(900, 280, 0.4, 'sawtooth', 0.10, 0.42);
+      playTone(220, 440, 0.4, 'triangle', 0.08);
+      playTone(440, 200, 0.4, 'triangle', 0.08, 0.42);
       [0.15,0.4,0.65].forEach(d=>playTone(180,45,0.14,'sine',0.26,d));
     },
     hit: () => {
@@ -2819,7 +2819,7 @@
     },
     summon: () => {
       if (muted || !audioCtx) return;
-      playTone(196, 392, 0.35, 'sawtooth', 0.16);
+      playTone(196, 392, 0.35, 'triangle', 0.18);
       playTone(147, 294, 0.35, 'triangle', 0.14, 0.08);
       playNoise(0.4, 300, 900, 1.5, 0.26, 'bandpass');
     },
