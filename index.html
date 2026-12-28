@@ -6192,59 +6192,121 @@
     const petColor = ap ? ap.def.color : '#7dd3fc';
     const sp = PET_SPRITE_IMGS[petId];
     const isMoving = Boolean(state.gameStarted && state.isMarching && (state.hero.isRunning || state.pendingPortalMode));
-    const walkFreq = petId === 'tiger' ? 9.5 : 12.0;
-    const phase = isMoving ? time * walkFreq : time * 3.0;
-    const stride = isMoving ? Math.sin(phase) : 0;
-    const bounce = isMoving ? Math.abs(stride) * 5.5 : 0;
-    const tilt = isMoving ? stride * 0.065 : Math.sin(phase) * 0.008;
-    const sx = isMoving ? 1.0 + (0.5 - Math.abs(stride)) * 0.06 : 1.0 + Math.sin(phase) * 0.015;
-    const sy = isMoving ? 1.0 - (0.5 - Math.abs(stride)) * 0.07 : 1.0 - Math.sin(phase) * 0.015;
+    // Gait per pet (fraksi sprite profil): ekor di kiri, kaki belakang & depan.
+    const GAIT = {
+      fox:   { freq: 11.0, tailCut: 0.235, legTop: 0.60, rear: [0.265, 0.405], front: [0.655, 0.795], amp: 1.0 },
+      tiger: { freq: 8.6,  tailCut: 0.275, legTop: 0.57, rear: [0.295, 0.450], front: [0.705, 0.855], amp: 0.82 },
+      wolf:  { freq: 10.2, tailCut: 0.195, legTop: 0.58, rear: [0.255, 0.415], front: [0.685, 0.845], amp: 0.94 }
+    };
+    const gait = GAIT[petId] || GAIT.fox;
+    // Blend amplitudo jalan supaya mulai/berhenti mulus, tidak menyentak.
+    state.compWalkBlend = (state.compWalkBlend || 0) + ((isMoving ? 1 : 0) - (state.compWalkBlend || 0)) * 0.12;
+    const blend = state.compWalkBlend;
+    const phase = time * gait.freq;
+    const stride = Math.sin(phase);
+    // Bob trot: badan naik 2x per siklus langkah, bukan melompat 1x.
+    const bob = blend * (0.5 - 0.5 * Math.cos(phase * 2)) * 3.4 * gait.amp
+              + (1 - blend) * Math.sin(time * 2.6) * 0.7;
+    const tilt = blend * stride * 0.028 + (1 - blend) * Math.sin(time * 2.6) * 0.006;
+    const squash = blend * Math.cos(phase * 2) * 0.018;
     const lungeP = Math.min(1, state.compLunge || 0);
     const lunge = Math.sin(lungeP * Math.PI) * 36;
     const drawH = petId === 'tiger' ? 62 : (petId === 'wolf' ? 60 : 58);
     const x = state.compX - 6 + lunge;
-    const y = groundY + 4 - bounce;
+    const y = groundY + 4 - bob;
 
     ctx.save();
     ctx.translate(x, groundY + 4);
 
-    // Grounded contact shadow on arena floor
+    // Bayangan kontak: menyusut saat badan terangkat bob.
     ctx.fillStyle = 'rgba(0,0,0,0.46)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, (isMoving ? 28 - bounce * 0.9 : 27), Math.max(4, 7 - bounce * 0.35), 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 28 - bob * 1.1, Math.max(4, 7 - bob * 0.45), 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Subtle soft elemental aura hugging the floor under the pet
+    // Glow elemen lembut di lantai bawah pet.
     const glow = ctx.createRadialGradient(0, -drawH * 0.42, 4, 0, -drawH * 0.42, 42);
     glow.addColorStop(0, petColor + '38');
     glow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = glow;
     ctx.beginPath(); ctx.ellipse(0, -drawH * 0.42, 42, 30, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Dust puffs behind paws when walking/running
-    if (isMoving) {
+    // Debu dari telapak yang menapak, bergantian kaki belakang/depan.
+    if (blend > 0.25) {
       ctx.fillStyle = 'rgba(226,232,240,0.34)';
       for (let d = 0; d < 2; d++) {
-        const dp = (time * 3.5 + d * 0.5) % 1;
-        ctx.globalAlpha = (1 - dp) * 0.45;
+        const dp = (time * gait.freq / (Math.PI * 2) + d * 0.5) % 1;
+        ctx.globalAlpha = (1 - dp) * 0.4 * blend;
         ctx.beginPath();
-        ctx.arc(-18 - dp * 20, -2 - dp * 7, 3.2 + dp * 3.5, 0, Math.PI * 2);
+        ctx.arc((d ? 14 : -16) - dp * 16, -1 - dp * 6, 2.6 + dp * 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
 
-    // Draw full-body 2D anime pet sprite planted firmly at paws
-    ctx.translate(0, -bounce);
-    ctx.rotate(tilt);
-    ctx.scale(sx, sy);
     if (sp && sp.complete && sp.naturalWidth > 0) {
       const drawW = drawH * (sp.naturalWidth / sp.naturalHeight);
-      ctx.drawImage(sp, -drawW * 0.5, -drawH, drawW, drawH);
+      const iw = sp.naturalWidth, ih = sp.naturalHeight;
+      const X = f => -drawW * 0.5 + f * drawW;      // fraksi -> x tujuan
+      const Y = f => -drawH + f * drawH;            // fraksi -> y tujuan
+      const slice = (fx, fy, fw, fh, dx, dy) => {
+        if (fw <= 0 || fh <= 0) return;
+        ctx.drawImage(sp, fx * iw, fy * ih, fw * iw, fh * ih,
+                      X(fx) + dx, Y(fy) + dy, fw * drawW, fh * drawH);
+      };
+      ctx.translate(0, -bob);
+      ctx.rotate(tilt);
+      ctx.scale(1 + squash, 1 - squash);
+
+      // 1) EKOR: irisan kiri berputar di pangkalnya, tertinggal fase dari
+      //    langkah (lag) supaya mengalir; idle tetap bergoyang pelan.
+      const tailSway = blend * Math.sin(phase - 1.15) * 0.075
+                     + (1 - blend) * Math.sin(time * 2.2) * 0.045;
+      ctx.save();
+      ctx.translate(X(gait.tailCut), Y(0.58));
+      ctx.rotate(tailSway);
+      ctx.translate(-X(gait.tailCut), -Y(0.58));
+      slice(0, 0, gait.tailCut + 0.03, 1, 0, 0);
+      ctx.restore();
+
+      // 2) KAKI: tiap pasangan dibagi kaki jauh/dekat; trot diagonal —
+      //    belakang-dekat + depan-jauh sefase, pasangan lain berlawanan.
+      //    Kaki terangkat melangkah maju, kaki menapak terdorong ke belakang.
+      const legSlice = (range, half, phaseOff, dark) => {
+        const mid = (range[0] + range[1]) / 2;
+        const fx = half === 0 ? range[0] : mid;
+        const fw = (range[1] - range[0]) / 2 + 0.012;
+        const s = Math.sin(phase + phaseOff), c = Math.cos(phase + phaseOff);
+        const lift = Math.max(0, s) * 3.2 * gait.amp * blend;
+        // Kaki berayun berputar di pangkal paha (bukan geser gambar):
+        // melangkah maju saat terangkat, terdorong ke belakang saat menapak.
+        ctx.save();
+        if (dark) ctx.globalAlpha = 0.88;
+        ctx.translate(X(fx + fw / 2), Y(gait.legTop - 0.02));
+        ctx.rotate(s * 0.17 * gait.amp * blend);
+        ctx.translate(-X(fx + fw / 2), -Y(gait.legTop - 0.02));
+        slice(fx, gait.legTop - 0.07, fw, 1 - gait.legTop + 0.07, c * 1.6 * blend, -lift + bob * 0.55);
+        ctx.restore();
+      };
+      legSlice(gait.rear, 0, Math.PI, true);    // belakang jauh
+      legSlice(gait.front, 0, 0, true);         // depan jauh
+
+      // 3) Segmen perut di antara kaki (statis mengikuti badan).
+      const bellyY = gait.legTop - 0.07, bellyH = 1 - bellyY;
+      slice(gait.tailCut, bellyY, gait.rear[0] - gait.tailCut, bellyH, 0, bob * 0.55);
+      slice(gait.rear[1], bellyY, gait.front[0] - gait.rear[1], bellyH, 0, bob * 0.55);
+      slice(gait.front[1], bellyY, 1 - gait.front[1], bellyH, 0, bob * 0.55);
+
+      // 4) BADAN + kepala di atas garis kaki (menutup pangkal kaki).
+      slice(gait.tailCut, 0, 1 - gait.tailCut, gait.legTop + 0.045, 0, 0);
+
+      // 5) Kaki dekat di depan badan.
+      legSlice(gait.rear, 1, 0, false);         // belakang dekat
+      legSlice(gait.front, 1, Math.PI, false);  // depan dekat
     }
     ctx.restore();
 
-    // Compact level pill floating softly above the pet's back
+    // Pil level melayang lembut di atas punggung pet.
     if (ap) {
       const ly = y - drawH - 9;
       ctx.save();
