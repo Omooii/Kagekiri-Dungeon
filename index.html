@@ -2071,6 +2071,29 @@
   .myth-item-rew{font-size:10px;color:#fde68a;font-weight:800;margin-top:3px}
   .btn-upgrade-relic{background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#7dd3fc!important;box-shadow:0 3px 0 #0c4a6e!important;color:#fff!important}
 
+  /* ===== BOSS FIGHT UI (referensi Tatang 28 Des): nama+HP+timer atas, orb HP/MP bawah, skill hexagon ===== */
+  .boss-hud-bar{top:30px;left:10px;right:10px;background:linear-gradient(180deg,rgba(12,8,18,.88),rgba(12,8,18,.62));border:1.5px solid rgba(245,185,66,.75);border-radius:12px;padding:5px 10px 6px;box-shadow:0 6px 20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+  .bhb-top{align-items:center;gap:8px}
+  #bhbName{flex:1;text-align:center;font-size:13px;letter-spacing:.4px;color:#fff;text-shadow:0 2px 0 #000,0 0 12px rgba(239,68,68,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bhbHpText{font-size:10px;color:#fecaca;white-space:nowrap}
+  .bhb-timer{font-size:11px;font-weight:900;color:#fde68a;background:rgba(0,0,0,.65);border:1.5px solid #f5b942;border-radius:999px;padding:1px 8px;white-space:nowrap;text-shadow:0 1px 2px #000}
+  .bhb-track{height:16px;border-radius:8px;border-color:#f5b942}
+  .bhb-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(0,0,0,.55) 34px 36px);pointer-events:none}
+  .skill-hex-row{display:none;justify-content:center;gap:7px;margin-top:5px;pointer-events:auto}
+  body.boss-fight .skill-hex-row{display:flex}
+  body.boss-fight .orb{width:54px !important;height:54px !important;border-color:#f5b942 !important;box-shadow:0 0 14px rgba(245,185,66,.45),0 0 0 2px #090a0d,inset 0 4px 10px rgba(0,0,0,.75) !important}
+  body.boss-fight .orb-label{font-size:9px !important}
+  .skill-hex{position:relative;width:46px;height:52px;border:none;padding:0;background:linear-gradient(180deg,#f5b942,#92600a);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);cursor:pointer;font-family:inherit;flex-shrink:0}
+  .skill-hex .hex-inner{position:absolute;inset:2.5px;background:#141827;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .skill-hex .hex-inner img{width:100%;height:100%;object-fit:cover}
+  .skill-hex .hex-cd{position:absolute;left:0;right:0;bottom:0;background:rgba(4,6,14,.78);pointer-events:none}
+  .skill-hex .hex-cd-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;text-shadow:0 2px 3px #000;pointer-events:none}
+  .skill-hex .hex-mp{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:8px;font-weight:900;color:#93c5fd;text-shadow:0 1px 2px #000;pointer-events:none}
+  .skill-hex.ready{filter:drop-shadow(0 0 7px rgba(253,224,71,.95));animation:hexReady 1s ease-in-out infinite}
+  @keyframes hexReady{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .skill-hex.locked{filter:grayscale(1);opacity:.55}
+  .skill-hex.nomana .hex-inner{filter:grayscale(.7) brightness(.65)}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0c10" />
@@ -2137,6 +2160,7 @@
     <div class="boss-hud-bar" id="bossHudBar">
       <div class="bhb-top">
         <span id="bhbName">👹 Iron Horn Warden</span>
+        <span class="bhb-timer" id="bhbTimer">⏱ 00:00</span>
         <span id="bhbHpText">0 / 0</span>
       </div>
       <div class="bhb-track">
@@ -2189,6 +2213,7 @@
           <div class="exp-bar-text" id="uiExpText">0 / 120</div>
         </div>
       </div>
+      <div class="skill-hex-row" id="skillHexRow"></div>
     </div>
     <div class="orb orb-mp">
       <div class="orb-fill" id="uiMpFill" style="height:100%"></div>
@@ -5338,6 +5363,50 @@
     renderSkillBar4();
   }
 
+
+  // ===== BOSS FIGHT UI: timer + skill hexagon row =====
+  let bossFightKey = '', bossFightT0 = 0, skillHexSig = '';
+  function updateBossFightUI(aliveBosses) {
+    const inBoss = aliveBosses.length > 0;
+    document.body.classList.toggle('boss-fight', inBoss);
+    const timerEl = document.getElementById('bhbTimer');
+    if (inBoss) {
+      const key = state.bossStage + ':' + state.stageNum + ':' + aliveBosses.map(b => b.name).join('+');
+      if (key !== bossFightKey) { bossFightKey = key; bossFightT0 = Date.now(); }
+      const sec = Math.max(0, Math.floor((Date.now() - bossFightT0) / 1000));
+      if (timerEl) timerEl.textContent = '⏱ ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    } else { bossFightKey = ''; if (timerEl) timerEl.textContent = '⏱ 00:00'; }
+    const row = document.getElementById('skillHexRow');
+    if (!row || !inBoss) return;
+    const sig = state.equippedBar.join(',') + '|' + state.level;
+    if (sig !== skillHexSig) {
+      skillHexSig = sig;
+      row.innerHTML = state.equippedBar.map(id => {
+        const sk = SKILLS.find(x => x.id === id) || SKILLS[0];
+        const locked = state.level < sk.unlockLv;
+        return `<button class="skill-hex ${locked ? 'locked' : ''}" data-hex="${sk.id}" title="${sk.name} Lv.${getSkillLv(sk.id)}">
+          <span class="hex-inner">${skillImgTag(sk, locked, 20)}</span>
+          <span class="hex-cd" id="hexcd-${sk.id}"></span>
+          <span class="hex-cd-txt" id="hexcdt-${sk.id}"></span>
+          <span class="hex-mp">${locked ? 'Lv.' + sk.unlockLv : sk.mp + ' MP'}</span>
+        </button>`;
+      }).join('');
+      row.querySelectorAll('.skill-hex').forEach(btn => btn.addEventListener('click', () => castActiveSkill(btn.dataset.hex)));
+    }
+    state.equippedBar.forEach(id => {
+      const sk = SKILLS.find(x => x.id === id) || SKILLS[0];
+      const cd = state.skillCds[sk.id] || 0;
+      const btn = row.querySelector(`[data-hex="${sk.id}"]`);
+      const fill = document.getElementById('hexcd-' + sk.id);
+      const txt = document.getElementById('hexcdt-' + sk.id);
+      if (fill) fill.style.height = (cd > 0 ? Math.min(100, (cd / sk.cd) * 100) : 0) + '%';
+      if (txt) txt.textContent = cd > 0 ? Math.ceil(cd) : '';
+      if (btn) {
+        btn.classList.toggle('ready', cd <= 0 && state.level >= sk.unlockLv && state.hero.mp >= sk.mp);
+        btn.classList.toggle('nomana', cd <= 0 && state.hero.mp < sk.mp);
+      }
+    });
+  }
   function renderSkillBar4() {    return;
     const bar = document.getElementById('skillBar4');
     const barSkills = state.equippedBar.map(id => SKILLS.find(x => x.id === id) || SKILLS[0]);
@@ -5544,7 +5613,7 @@
       const totalHp = aliveBosses.reduce((s, b) => s + Math.max(0, b.hp), 0);
       const totalMax = aliveBosses.reduce((s, b) => s + b.maxHp, 0);
       const totalDisp = aliveBosses.reduce((s, b) => s + Math.max(0, b.displayHp), 0);
-      document.getElementById('bhbName').textContent = `⚡ Kadal Listrik & 🌋 Kadal Lava (Lane ${state.stageNum}) • ${state.bossStage === 'mini' ? 'MINI BOSS' : 'BOSS KEMBAR'}`;
+      document.getElementById('bhbName').textContent = `⚡🌋 Kadal Kembar • ${state.bossStage === 'mini' ? 'MINI BOSS' : 'BOSS KEMBAR'}`;
       document.getElementById('bhbFill').style.filter = 'saturate(1.3)';
       document.getElementById('bhbHpText').textContent = `${Math.round(totalHp).toLocaleString()} / ${totalMax.toLocaleString()}`;
       document.getElementById('bhbFill').style.width = `${Math.max(0, (totalHp / totalMax) * 100)}%`;
@@ -5554,7 +5623,7 @@
     } else if (activeBoss) {
       bossHud.classList.add('show');
       const prefix = activeBoss.isMythBoss ? '🐉 Mitologi:' : activeBoss.isMiniBoss ? '⚔️ Mini Boss:' : activeBoss.bossKey === 'boss_electric_lizard' ? '⚡' : activeBoss.bossKey === 'boss_lava_lizard' ? '🌋' : '👹';
-      document.getElementById('bhbName').textContent = `${prefix} ${activeBoss.name} (Lane ${state.stageNum}) ${'◆'.repeat(activeBoss.bossPhase||1)}${'◇'.repeat(3-(activeBoss.bossPhase||1))} Fase ${activeBoss.bossPhase||1}`;
+      document.getElementById('bhbName').textContent = `${prefix} ${activeBoss.name} ${'◆'.repeat(activeBoss.bossPhase||1)}${'◇'.repeat(3-(activeBoss.bossPhase||1))}`;
       document.getElementById('bhbFill').style.filter = (activeBoss.bossPhase||1)===3 ? 'hue-rotate(-35deg) saturate(1.6)' : (activeBoss.bossPhase||1)===2 ? 'saturate(1.35)' : '';
       document.getElementById('bhbHpText').textContent = `${Math.max(0, Math.round(activeBoss.hp)).toLocaleString()} / ${activeBoss.maxHp.toLocaleString()}`;
       document.getElementById('bhbFill').style.width = `${Math.max(0, (activeBoss.hp / activeBoss.maxHp) * 100)}%`;
@@ -5564,6 +5633,7 @@
     } else {
       bossHud.classList.remove('show');
     }
+    updateBossFightUI(aliveBosses);
 
     const hpPct = Math.max(0, Math.min(100, (state.hero.hp / state.hero.maxHp) * 100));
     const mpPct = Math.max(0, Math.min(100, (state.hero.mp / state.hero.maxMp) * 100));
