@@ -2359,8 +2359,11 @@
           <button class="castle-zone" data-floor="God's Temple" style="left:18%;top:31%;width:64%;height:16%" aria-label="God's Temple terkunci">
             <span class="cz-ribbon locked">⚔️ God's Temple <span class="cz-lock">🔒 Terkunci</span></span>
           </button>
-          <button class="castle-zone" data-floor="Gallery" style="left:14%;top:48%;width:72%;height:16%" aria-label="Gallery terkunci">
+          <button class="castle-zone" data-floor="Gallery" style="left:4%;top:48%;width:44%;height:16%" aria-label="Gallery terkunci">
             <span class="cz-ribbon locked">🖼️ Gallery <span class="cz-lock">🔒 Terkunci</span></span>
+          </button>
+          <button class="castle-zone" data-floor="Duel Arena" style="left:52%;top:48%;width:44%;height:16%" aria-label="Duel Arena terkunci, tempat Relic upgrade skill">
+            <span class="cz-ribbon locked">⚔️ Duel Arena <span class="cz-lock">🔒 Terkunci</span></span>
           </button>
           <button class="castle-zone open-shop" id="castleShopBtn" style="left:4%;top:66%;width:48%;height:31%" aria-label="Buka Shop">
             <span class="cz-ribbon shop-open">🍺 Shop <span class="cz-badge" id="shopBadge">!</span></span>
@@ -9827,7 +9830,7 @@
   if (castleGuildBtn) castleGuildBtn.addEventListener('click',()=>{ ensureAudio(); openGuild(); });
 
   // Castle floors + 3D tilt
-  document.querySelectorAll('[data-floor]').forEach(el => el.addEventListener('click', () => toast(`🔒 ${el.dataset.floor} terkunci — menunggu ide.`)));
+  document.querySelectorAll('[data-floor]').forEach(el => el.addEventListener('click', () => toast(el.dataset.floor==='Duel Arena' ? '🔒 Duel Arena terkunci — tempat Relic untuk upgrade skill. Duel 1 lawan 1 & 4 lawan 4 dibuka saat server online siap.' : `🔒 ${el.dataset.floor} terkunci — menunggu ide.`)));
   const castleShopBtn = document.getElementById('castleShopBtn');
   if (castleShopBtn) castleShopBtn.addEventListener('click', () => { ensureAudio(); openShop(); });
 
