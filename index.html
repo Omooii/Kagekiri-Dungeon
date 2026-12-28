@@ -3323,14 +3323,14 @@
   function T(k){ return (I18N[lang()]||I18N.id)[k] || k; }
   const FAQ_ITEMS = {
     id:[
-      ['Cara main?','Ketuk heksagon emas untuk maju. Hero bertarung otomatis, skill menyala sendiri. Selesaikan 20 Orc per wave, lalu lawan Mini Boss dan Boss.'],
+      ['Cara main?','Ketuk heksagon emas untuk maju. Hero bertarung otomatis, skill menyala sendiri. Selesaikan Orc per wave (20, Lane 60: 50, Lane 100: 75), lalu lawan Mini Boss dan Boss.'],
       ['Skin Hidup itu apa?','ON: penampilan hero berubah mengikuti tier atribut tertinggi (Bronze sampai Voidborn). OFF: main karakter awal. Atur di Profil (ketuk gambar hero di atas).'],
       ['Aura kaki & Paket Pemula?','Aura kaki (Api/Cahaya/Petir) dibeli di Shop > Gift Pack, menambah stat. Paket Pemula $3 dan Diamond Shop: daftar dulu, item dikirim setelah pembayaran terverifikasi.'],
       ['Save saya di mana?','Save tersimpan otomatis di perangkat ini. UID di Profil adalah identitas akunmu di perangkat ini. Export Save di Pengaturan untuk cadangan.'],
       ['Ganti bahasa?','Profil atau Pengaturan > Bahasa: Indonesia / English.'],
     ],
     en:[
-      ['How to play?','Tap the golden hexagon to advance. The hero fights automatically and skills fire on their own. Clear 20 Orcs per wave, then face the Mini Boss and Boss.'],
+      ['How to play?','Tap the golden hexagon to advance. The hero fights automatically and skills fire on their own. Clear Orcs per wave (20, Lane 60: 50, Lane 100: 75), then face the Mini Boss and Boss.'],
       ['What is Living Skin?','ON: hero appearance follows your highest gear tier (Bronze to Voidborn). OFF: original character. Toggle it in Profile (tap the hero picture on top).'],
       ['Foot aura & Starter Pack?','Foot auras (Fire/Light/Lightning) are bought in Shop > Gift Pack and add stats. Starter Pack $3 and Diamond Shop: register first, items are sent after payment is verified.'],
       ['Where is my save?','Your save is stored automatically on this device. The UID in Profile is your account identity on this device. Use Export Save in Settings for a backup.'],
@@ -3577,6 +3577,8 @@
   const MAX_LANES = 300;
   const LANES_PER_CHAPTER = 50;
   const ORCS_PER_WAVE = 20;
+  // Tatang 28 Des: Lane 60 prajurit naik 50/wave, Lane 100 = 75/wave.
+  function orcsPerWave(lane){ lane=Math.max(1,lane|0); return lane>=100?75:lane>=60?50:20; }
   const MAX_ACTIVE_ORCS = 5;
 
   const CHAPTERS = [
@@ -4568,9 +4570,9 @@
       }
     } else {
       state.bossStage = 'none';
-      state.waveTotal = ORCS_PER_WAVE;
+      state.waveTotal = orcsPerWave(state.stageNum);
       state.waveKilled = 0;
-      state.waveRemaining = ORCS_PER_WAVE;
+      state.waveRemaining = state.waveTotal;
       state.enemies = [];
       const initCount = Math.min(MAX_ACTIVE_ORCS, state.waveRemaining);
       for (let i = 0; i < initCount; i++) {
@@ -8841,7 +8843,7 @@
       return;
     }
     if (!state.bossUnlocked && state.pendingPortalMode !== 'red') {
-      toast(`Terkunci! Selesaikan W1–W${state.maxWaves} (20 Orc/wave) dulu.`);
+      toast(`Terkunci! Selesaikan W1–W${state.maxWaves} (Orc/wave) dulu.`);
       return;
     }
     state.bossUnlocked = false;
