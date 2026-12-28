@@ -4146,7 +4146,9 @@
   function enemyAtkFor(kind, lane, wave) {
     const base = { goblin: 22, slime: 21, orc_archer: 27, goblin_shield: 24, knight: 28, orc_brute: 34, boss: 46 }[kind] ?? 25;
     // Attack monster meningkat berurutan tiap lane: +5,2%/lane.
-    return Math.round(base * Math.pow(1.052, lane - 1) * (1 + (wave - 1) * 0.05));
+    // Tatang 28 Des: serangan Orc prajurit 2x lipat, boss damage 5x lipat.
+    const dmgMult = kind === 'boss' ? 5 : 2;
+    return Math.round(base * dmgMult * Math.pow(1.052, lane - 1) * (1 + (wave - 1) * 0.05));
   }
   function enemyDefFor(kind, lane, wave) {
     const base = { goblin: 6, slime: 5, orc_archer: 8, goblin_shield: 11, knight: 14, orc_brute: 12, boss: 22 }[kind] ?? 8;
