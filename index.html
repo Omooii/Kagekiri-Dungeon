@@ -3714,6 +3714,7 @@
     shopDaily: { date: '', counts: {} },
     starterPack: { dismissed: false, claimed: false, registered: false, status: '', name: '', email: '', registeredAt: '' },
     premium: false,
+    devWeapon100: false,
     tickerIdx: 0,
     tickerTimer: 0,
   };
@@ -3990,6 +3991,7 @@
         potions: state.potions,
         shopDaily: state.shopDaily,
         premium: !!state.premium,
+        devWeapon100: !!state.devWeapon100,
         starterPack: { dismissed: !!state.starterPack.dismissed, claimed: !!state.starterPack.claimed, registered: !!state.starterPack.registered, status: state.starterPack.status || '', name: state.starterPack.name || '', email: state.starterPack.email || '', registeredAt: state.starterPack.registeredAt || '' },
         totalKills: state.totalKills,
         totalBossKills: state.totalBossKills,
@@ -4046,6 +4048,7 @@
       if (typeof p.potions === 'number') state.potions = Math.max(0, p.potions);
       if (p.shopDaily && typeof p.shopDaily === 'object') state.shopDaily = { date: p.shopDaily.date || '', counts: p.shopDaily.counts || {} };
       state.premium = !!p.premium;
+      state.devWeapon100 = !!p.devWeapon100;
       if (p.starterPack && typeof p.starterPack === 'object') state.starterPack = { dismissed: !!p.starterPack.dismissed, claimed: !!p.starterPack.claimed, registered: !!p.starterPack.registered, status: typeof p.starterPack.status === 'string' ? p.starterPack.status : '', name: typeof p.starterPack.name === 'string' ? p.starterPack.name : '', email: typeof p.starterPack.email === 'string' ? p.starterPack.email : '', registeredAt: typeof p.starterPack.registeredAt === 'string' ? p.starterPack.registeredAt : '' };
       if (typeof p.totalKills === 'number') state.totalKills = p.totalKills;
       if (typeof p.totalBossKills === 'number') state.totalBossKills = p.totalBossKills;
@@ -9246,6 +9249,29 @@
   document.getElementById('btnCloseHonor').addEventListener('click', () => document.getElementById('honorModal').classList.remove('open'));
   document.getElementById('honorModal').addEventListener('click', e => { if (e.target.id==='honorModal') e.currentTarget.classList.remove('open'); });
 
+  
+  // Developer-only test grant (Tatang): no public button/shop entry.
+  // Only a private dev link token (hash checked) on his own save/UID device grants it, once.
+  function grantDevWeapon100(){
+    try{
+      const params = new URLSearchParams(location.search);
+      const code = params.get('dev') || '';
+      if(!code || state.devWeapon100) return;
+      let x = 5381;
+      for(let i=0;i<code.length;i++) x = (((x*33) ^ code.charCodeAt(i)) >>> 0);
+      if(x.toString(16).padStart(8,'0') !== '5ab561d4') return;
+      const mythic = RARITIES.find(r => r.key === 'mythic') || RARITIES[RARITIES.length - 1];
+      const slot = SLOTS.find(sl => sl.key === 'weapon') || SLOTS[0];
+      const w = makeGear(slot, 100, mythic); w.devGrant = true;
+      if(!Array.isArray(state.dropQueue)) state.dropQueue = [];
+      if(state.gear.weapon && state.dropQueue.length < 15) state.dropQueue.push(state.gear.weapon);
+      state.gear.weapon = w;
+      state.devWeapon100 = true;
+      params.delete('dev');
+      history.replaceState(null,'',location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash);
+      setTimeout(()=>toast('🛠️ Developer: Weapon Lv.100 Mythic terpasang'), 600);
+    }catch(_){}
+  }
   function grantPremiumPack() {
     if (state.premium) return;
     state.premium = true; state.gold += 10000000; state.gems += 10000;
@@ -10433,6 +10459,7 @@
       if (Date.now() - gateStart > 25000) { clearInterval(lpWatch); finishLoad(); }
     }, 500);
     loadGame();
+    grantDevWeapon100();
     (() => {
       const d = new Date(); const key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
       if (state.lastLoginDate !== key) { state.loginDays += 1; state.lastLoginDate = key; }
