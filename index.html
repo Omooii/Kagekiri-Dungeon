@@ -2771,7 +2771,7 @@
     <button class="nav-btn" data-tab="skills"><span class="nav-ico"><img src="assets/img-8b628e832e7a.webp" alt="Skills"></span>Skills</button>
     <div class="hex-center-wrap">
       <button class="hex-action-btn ready" id="btnHexAction" aria-label="Serang / Skill" title="Kembali ke Gear / Skill Cepat">⚔️<span class="hex-cd-overlay" id="uiHexCdFill"></span><span class="hex-cd-text" id="uiHexCdText"></span></button>
-      <div class="hex-badge" id="uiHexCount">0</div>
+      <div class="hex-badge" id="uiHexCount" title="Battle Stone — berkurang 1 tiap maju Lane dungeon">🪨 20</div>
     </div>
     <button class="nav-btn" data-tab="adventure"><span class="nav-ico"><img src="assets/img-b14d4ae95f95.webp" alt="Adventure"></span>Adventure</button>
     <button class="nav-btn" data-tab="castle"><span class="nav-ico"><img src="assets/img-4a71cf147b0b.webp" alt="Castle"></span>Castle</button>
@@ -3179,6 +3179,53 @@
     SPRITES[k] = img;
   });
 
+
+  // ===== SKIN PERMANEN (file Tatang 29 Des: Uji Coba Skin Permanen) =====
+  // Sprite run1/run2/stance + atk 4-frame persis file Tatang. Hanya tampil
+  // bila skin dimiliki & terpasang; lepas = kembali Skin Hidup/karakter awal.
+  const PERM_SKIN_URIS = {"assassin": {"name": "Assassin Kagekiri", "bladeGlow": "#9333ea", "particle": "#a855f7", "aura": "rgba(168,85,247,0.36)", "run1": "assets/img-permskin-assassin-run1.webp", "run2": "assets/img-permskin-assassin-run2.webp", "stance": "assets/img-permskin-assassin-stance.webp", "atk": "assets/img-permskin-assassin-atk.webp", "thumb": "assets/img-permskin-assassin-thumb.webp"}, "celestial": {"name": "Celestial Knight", "bladeGlow": "#22d3ee", "particle": "#fde047", "aura": "rgba(34,211,238,0.36)", "run1": "assets/img-permskin-celestial-run1.webp", "run2": "assets/img-permskin-celestial-run2.webp", "stance": "assets/img-permskin-celestial-stance.webp", "atk": "assets/img-permskin-celestial-atk.webp", "thumb": "assets/img-permskin-celestial-thumb.webp"}, "voidborn": {"name": "Voidborn Assassin", "bladeGlow": "#c026d3", "particle": "#e879f9", "aura": "rgba(217,70,239,0.42)", "run1": "assets/img-permskin-voidborn-run1.webp", "run2": "assets/img-permskin-voidborn-run2.webp", "stance": "assets/img-permskin-voidborn-stance.webp", "atk": "assets/img-permskin-voidborn-atk.webp", "thumb": "assets/img-permskin-voidborn-thumb.webp"}};
+  const PERM_SKIN_IMGS = {};
+  Object.keys(PERM_SKIN_URIS).forEach(id => {
+    const pack = { flash: {} };
+    ['run1','run2','stance','atk','thumb'].forEach(k => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const fc = document.createElement('canvas');
+          fc.width = img.naturalWidth; fc.height = img.naturalHeight;
+          const fx = fc.getContext('2d');
+          fx.drawImage(img, 0, 0);
+          fx.globalCompositeOperation = 'source-in';
+          fx.fillStyle = '#ffffff'; fx.fillRect(0, 0, fc.width, fc.height);
+          pack.flash[k] = fc;
+        } catch (_) {}
+      };
+      img.src = PERM_SKIN_URIS[id][k];
+      pack[k] = img;
+    });
+    PERM_SKIN_IMGS[id] = pack;
+  });
+  // Demo coba skin premium (29 Des): 60 detik, tidak tersimpan, tidak memberi kepemilikan.
+  let demoPermSkinId = null, demoPermSkinUntil = 0, demoPrevBar = null;
+  function activePermSkinId(){
+    try {
+      if (demoPermSkinId && Date.now() < demoPermSkinUntil) return demoPermSkinId;
+      const id = state.equippedPermSkin;
+      return (id && state.permSkins && state.permSkins[id]) ? id : null;
+    } catch (_) { return null; }
+  }
+  function equippedPermSkinPack(){
+    try {
+      const id = activePermSkinId();
+      if (!id) return null;
+      const pack = PERM_SKIN_IMGS[id];
+      if (!pack) return null;
+      const ready = ['run1','run2','stance','atk'].every(k => pack[k] && pack[k].complete && pack[k].naturalWidth > 0);
+      return ready ? Object.assign({ id }, PERM_SKIN_URIS[id], pack) : null;
+    } catch (_) { return null; }
+  }
+  window.__PERM_SKIN_URIS = PERM_SKIN_URIS;
+
   // ===== CUSTOM CEL-SHADED ANIME SVG ICONS =====
   const SVG_ICONS = {
     weapon: `<img src="assets/img-46cee991e32b.png" class="anime-gear-img" alt="weapon" />`,
@@ -3389,6 +3436,13 @@
       playNoise(0.07, 2600 * v, 840 * v, 1.9, 0.26, 'bandpass');
       playTone(190 * v, 44, 0.17, 'sawtooth', 0.22);
       playTone(108 * v, 28, 0.22, 'sine', 0.36);
+    },
+    hellfire: () => {
+      if (muted || !audioCtx) return;
+      // Raungan Triple Hellfire Breath Cerberus (file Tatang)
+      playTone(125, 48, 0.52, 'sawtooth', 0.22);
+      playNoise(0.55, 1300, 220, 0.85, 0.46, 'lowpass');
+      playTone(84, 30, 0.55, 'sine', 0.38, 0.08);
     },
     monsterSkill: () => {
       if (muted || !audioCtx) return;
@@ -3778,6 +3832,16 @@
     const _petAv = profileAvatarPetId();
     if (_petAv && pimg) { const uri = petPortraitUri(_petAv); if (pimg.src !== uri) pimg.src = uri; el.innerHTML='';
       const av=document.getElementById('heroProfileAvatar'); if(av)av.title='Profil — Avatar Pet'; return; }
+    const _permAv = (typeof activePermSkinId==='function') ? activePermSkinId() : null;
+    if (_permAv && pimg && typeof PERM_SKIN_URIS !== 'undefined' && PERM_SKIN_URIS[_permAv]) {
+      const uri = PERM_SKIN_URIS[_permAv].thumb;
+      // pimg.src absolut; bandingkan akhiran untuk asset, persis untuk data URI
+      if (!pimg.src.endsWith(uri) && pimg.src !== uri) pimg.src = uri;
+      el.innerHTML='';
+      const av=document.getElementById('heroProfileAvatar');
+      if(av)av.title='Profil Hero — Skin Permanen '+PERM_SKIN_URIS[_permAv].name;
+      return;
+    }
     const th=tierHeroImg();
     if(th&&pimg){ if(pimg.src!==TIER_HERO_URIS[th.idx])pimg.src=TIER_HERO_URIS[th.idx]; el.innerHTML='';
       const av=document.getElementById('heroProfileAvatar');
@@ -3911,7 +3975,8 @@
     const th=on?tierHeroImg():null;
     const pimg=document.getElementById('heroProfileImg');
     const _petAv2 = profileAvatarPetId();
-    const imgSrc=_petAv2?petPortraitUri(_petAv2):(th?TIER_HERO_URIS[th.idx]:(pimg&&_profileOrigSrc?_profileOrigSrc:(pimg?pimg.src:'')));
+    const _permAv2=(typeof activePermSkinId==='function'&&typeof PERM_SKIN_URIS!=='undefined')?activePermSkinId():null;
+    const imgSrc=_petAv2?petPortraitUri(_petAv2):(_permAv2?PERM_SKIN_URIS[_permAv2].thumb:(th?TIER_HERO_URIS[th.idx]:(pimg&&_profileOrigSrc?_profileOrigSrc:(pimg?pimg.src:''))));
     const _petDefs=[['fox','🦊 Kitsune',250],['tiger','🐯 Kurogane',380],['wolf','🐺 Fenrir',320]];
     const _avatarPicker=`<div style="font-size:12px;color:#fde68a;font-weight:800;margin:10px 0 4px">🖼️ Avatar Profil</div>
       <div class="profile-skin-row">
@@ -3991,8 +4056,19 @@
     { id: 'moon_blade_dance', short: 'Dance', key: '4', name: 'Moon Blade Dance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '✨', vfx: 'vortex', unlockLv: 85, cd: 6.2, mp: 36, mult: 90, hits: 6, color: '#818cf8', desc: 'Tarian pedang cahaya bulan 6 hit super cepat.' },
     { id: 'flash_stance', short: 'Eclipse', key: '1', name: 'Flash Stance', cls: 'Lunar Knight', slot: 'Lunar Knight', icon: '💫', vfx: 'eclipse', unlockLv: 100, cd: 7.2, mp: 42, mult: 115, hits: 5, color: '#c084fc', desc: 'Ultimate legendaris Lunar Knight yang menghancurkan seluruh ruang.' },
 
+    // SKIN PREMIUM (file __1 Tatang 29 Des): 1 skill khas tiap skin, total 3.
+    // Hanya aktif saat skin-nya terpasang (milik permanen) atau sedang Demo 60 detik.
+    { id: 'skin_shadow_cross_fang', short: 'ShadowFang', key: '1', name: 'Shadow Cross Fang', cls: 'Skin Premium', slot: 'Assassin Kagekiri', icon: '🌑', vfx: 'skin_ult', skin: 'assassin', unlockLv: 1, cd: 7.0, mp: 26, mult: 48, hits: 3, color: '#a855f7', desc: 'Skill Assassin Kagekiri: tebasan X ungu + petir bayangan + speedline. Aktif saat skin Assassin terpasang / Demo.' },
+    { id: 'skin_celestial_judgment', short: 'Judgment', key: '2', name: 'Celestial Judgment', cls: 'Skin Premium', slot: 'Celestial Knight', icon: '🌟', vfx: 'skin_ult', skin: 'celestial', unlockLv: 1, cd: 8.0, mp: 30, mult: 52, hits: 2, color: '#38bdf8', healPct: 0.08, desc: 'Skill Celestial Knight: pilar cahaya langit emas-cyan + cincin suci + bintang, memulihkan 8% HP. Aktif saat skin Celestial terpasang / Demo.' },
+    { id: 'skin_void_eclipse_rift', short: 'VoidRift', key: '3', name: 'Void Eclipse Rift', cls: 'Skin Premium', slot: 'Voidborn Assassin', icon: '🌌', vfx: 'skin_ult', skin: 'voidborn', unlockLv: 1, cd: 9.0, mp: 34, mult: 68, hits: 4, color: '#e879f9', slowPct: 40, desc: 'Skill Voidborn Assassin: vortex kehampaan + robekan dimensi magenta yang memperlambat musuh. Aktif saat skin Voidborn terpasang / Demo.' },
+
   ];
 
+  function skillUnlocked(sk){
+    if (!sk || state.level < sk.unlockLv) return false;
+    if (sk.skin) return activePermSkinId() === sk.skin;
+    return true;
+  }
   const PASSIVE_SKILLS = [
     { id: 'rune_api', name: 'Rune Api', ico: '🔥', unlockLv: 20, desc: 'ATK +6%', atk: 6, hp: 0, def: 0 },
     { id: 'rune_jiwa', name: 'Rune Jiwa', ico: '💚', unlockLv: 30, desc: 'HP +8%', atk: 0, hp: 8, def: 0 },
@@ -4503,8 +4579,9 @@
     }
     { const _fs = fullEquipTotals(); const _all=_fs.allStatsPct||0; atk=Math.round(atk*(1+((_fs.atkPct||0)+_all)/100)); def=Math.round(def*(1+((_fs.defPct||0)+_all)/100)); maxHp=Math.round(maxHp*(1+((_fs.hpPct||0)+_all)/100)); crit += _fs.critRatePct||0; critDmg += _fs.critDmgPct||0; dodge += _fs.dodgePct||0; lifesteal += _fs.lifestealPct||0; aspd += _fs.atkSpdPct||0; state._fullEquipStats=_fs; }
     { const _rb = passiveBonus(); atk = Math.round(atk * (1 + _rb.atk / 100)); maxHp = Math.round(maxHp * (1 + _rb.hp / 100)); def = Math.round(def * (1 + _rb.def / 100)); crit += _rb.crit||0; lifesteal += _rb.lifesteal||0; } // Rune Passive draft
-    { const _ps={assassin:{atk:12,crit:5},celestial:{def:12,hp:12},voidborn:{atk:18,crit:8}}[state.equippedPermSkin];
-      if(_ps && state.permSkins && state.permSkins[state.equippedPermSkin]){
+    { const _psId=(typeof activePermSkinId==='function')?activePermSkinId():null;
+      const _ps={assassin:{atk:12,crit:5},celestial:{def:12,hp:12},voidborn:{atk:18,crit:8}}[_psId];
+      if(_ps){
         if(_ps.atk)atk=Math.round(atk*(1+_ps.atk/100)); if(_ps.def)def=Math.round(def*(1+_ps.def/100));
         if(_ps.hp)maxHp=Math.round(maxHp*(1+_ps.hp/100)); if(_ps.crit)crit+=_ps.crit; } } // Skin Permanen
     { try{ const _cp=state.companion; const _pd=_cp&&_cp.activeId&&_cp.pets?_cp.pets[_cp.activeId]:null;
@@ -4586,7 +4663,7 @@
   // dan auto-cast tidak punya skill. Ganti slot terkunci dengan skill yang
   // sudah terbuka (Impact Wave api kembali), jangan ubah bar yang valid.
   function sanitizeEquippedBar() {
-    const unlocked = SKILLS.filter(sk => state.level >= sk.unlockLv);
+    const unlocked = SKILLS.filter(sk => skillUnlocked(sk));
     if (!unlocked.length) return;
     let bar = Array.isArray(state.equippedBar) ? [...state.equippedBar] : [];
     bar = bar.filter((id, i) => SKILLS.some(sk => sk.id === id) && bar.indexOf(id) === i);
@@ -4595,18 +4672,18 @@
     bar = bar.slice(0, 4);
     for (let i = 0; i < bar.length; i++) {
       const sk = SKILLS.find(x => x.id === bar[i]);
-      if (sk && state.level >= sk.unlockLv) continue;
+      if (sk && skillUnlocked(sk)) continue;
       const repl = unlocked.find(c => !bar.includes(c.id))
-        || SKILLS.find(c => state.level < c.unlockLv && !bar.includes(c.id));
+        || SKILLS.find(c => !c.skin && state.level < c.unlockLv && !bar.includes(c.id));
       if (repl) bar[i] = repl.id;
     }
-    if (!bar.some(id => { const sk = SKILLS.find(x => x.id === id); return sk && state.level >= sk.unlockLv; })) {
+    if (!bar.some(id => { const sk = SKILLS.find(x => x.id === id); return sk && skillUnlocked(sk); })) {
       bar[0] = unlocked[0].id;
     }
     state.equippedBar = bar;
     const eq = SKILLS.find(x => x.id === state.equippedSkillId);
-    if (!eq || state.level < eq.unlockLv) {
-      state.equippedSkillId = bar.find(id => { const sk = SKILLS.find(x => x.id === id); return sk && state.level >= sk.unlockLv; }) || unlocked[0].id;
+    if (!eq || !skillUnlocked(eq)) {
+      state.equippedSkillId = bar.find(id => { const sk = SKILLS.find(x => x.id === id); return sk && skillUnlocked(sk); }) || unlocked[0].id;
     }
   }
   function loadGame() {
@@ -4939,7 +5016,7 @@
           passives: [ { id:'eight_heads', name:'🐍 Eight Heads', desc:'regen deras & counter', regenPct:0.004, counterChance:0.18 },
                       { id:'venom_skin', name:'☠️ Venom Skin', desc:'thorns racun', thornsPct:0.018, critResist:20 } ] },
         myth30_cerberus: { actives: [
-            { id:'hellfire_bite', name:'🔥 Triple Hellfire Bite', mult:3.5, pctHp:0.02, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#f97316', effect:'heavy', multi:3, bleed:true },
+            { id:'hellfire_breath', name:'🔥 Triple Hellfire Breath', mult:3.5, pctHp:0.02, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#f97316', effect:'hellfire_breath', multi:3, bleed:true },
             { id:'magma_howl', name:'🌋 Magma Howl', mult:4.5, pctHp:0.032, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#ef4444', effect:'slam', stun:0.7 },
             { id:'inferno_fan', name:'🛡️ Inferno Guard', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#fdba74', effect:'bulwark', shieldPct:0.075, healPct:0.025, rage:true } ],
           passives: [ { id:'hell_hound', name:'🔥 Hell Hound', desc:'thorns api & enrage', thornsPct:0.02, enrage:0.4 },
@@ -5426,9 +5503,188 @@
     else SFX.hit();
   }
 
+  // VFX ultimate per skin — disalin persis dari file __1 Tatang (29 Des).
+  function drawSkinUltimateVfx(skinId, targetX, groundY, p, t) {
+    // p goes 0 -> 1 over the skill cast duration
+    const fade = p < 0.72 ? Math.min(1, p / 0.14) : Math.max(0, (1 - p) / 0.28);
+    if (fade <= 0.01) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    if (skinId === 'assassin') {
+      // Shadow Cross Fang: Violet X-slashes + lightning arcs + phantom dash streaks
+      const cy = groundY - 48;
+      // Diagonal X-cuts
+      const slash = (ang, len, wid, col, alpha) => {
+        ctx.save();
+        ctx.translate(targetX, cy);
+        ctx.rotate(ang);
+        ctx.globalAlpha = alpha * fade;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(-len, 0);
+        ctx.quadraticCurveTo(0, -wid, len, 0);
+        ctx.quadraticCurveTo(0, wid, -len, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+      const ext = 68 + p * 44;
+      slash(-0.68, ext, 13 * fade, '#7e22ce', 0.85);
+      slash(-0.68, ext * 0.92, 5 * fade, '#f3e8ff', 0.95);
+      if (p > 0.12) {
+        slash(0.68, ext * 0.96, 12 * fade, '#a855f7', 0.85);
+        slash(0.68, ext * 0.88, 4.5 * fade, '#ffffff', 0.95);
+      }
+      if (p > 0.24) {
+        slash(0.0, ext * 1.12, 8 * fade, '#c084fc', 0.75);
+      }
+      // Jagged purple lightning bolts crackling around X center
+      ctx.strokeStyle = '#e9d5ff';
+      ctx.lineWidth = 2.2;
+      ctx.globalAlpha = fade * 0.9;
+      for (let b = 0; b < 3; b++) {
+        ctx.beginPath();
+        let lx = targetX + (b - 1) * 26;
+        let ly = cy - 42;
+        ctx.moveTo(lx, ly);
+        for (let s = 1; s <= 5; s++) {
+          lx += Math.sin(t * 48 + b * 7 + s * 3.1) * 18;
+          ly += 18;
+          ctx.lineTo(lx, ly);
+        }
+        ctx.stroke();
+      }
+      // Speedline streaks
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = fade * 0.55;
+      for (let i = 0; i < 6; i++) {
+        const sy = cy - 52 + i * 20;
+        const sx = targetX - 95 + ((t * 500 + i * 40) % 70);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 68, sy - 8); ctx.stroke();
+      }
+    } else if (skinId === 'celestial') {
+      // Celestial Judgment: Golden-cyan sky pillar + sacred ring + 4-point star sparkles
+      const beamW = (34 + Math.sin(p * Math.PI) * 32) * fade;
+      const grad = ctx.createLinearGradient(targetX - beamW, 0, targetX + beamW, 0);
+      grad.addColorStop(0, 'rgba(34,211,238,0)');
+      grad.addColorStop(0.28, 'rgba(56,189,248,0.55)');
+      grad.addColorStop(0.5, 'rgba(254,249,195,0.95)');
+      grad.addColorStop(0.72, 'rgba(251,191,36,0.55)');
+      grad.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.globalAlpha = fade * 0.85;
+      ctx.fillStyle = grad;
+      ctx.fillRect(targetX - beamW, 0, beamW * 2, groundY + 4);
+
+      // Expanding sacred ground ring
+      const ringR = 26 + p * 74;
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 4 * fade;
+      ctx.globalAlpha = fade * 0.9;
+      ctx.beginPath(); ctx.ellipse(targetX, groundY, ringR, ringR * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#67e8f9';
+      ctx.lineWidth = 2.5 * fade;
+      ctx.beginPath(); ctx.ellipse(targetX, groundY, ringR * 0.72, ringR * 0.2, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Sweeping cyan-gold crescent arc
+      ctx.save();
+      ctx.translate(targetX - 18, groundY - 46);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 14 * fade;
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = fade * 0.85;
+      ctx.beginPath(); ctx.arc(0, 0, 56 + p * 26, -1.35, 0.95); ctx.stroke();
+      ctx.strokeStyle = '#fef9c3';
+      ctx.lineWidth = 5 * fade;
+      ctx.beginPath(); ctx.arc(0, 0, 56 + p * 26, -1.25, 0.85); ctx.stroke();
+      ctx.restore();
+
+      // Twinkling 4-point stars
+      for (let i = 0; i < 6; i++) {
+        const ang = t * 2.5 + i * (Math.PI * 2 / 6);
+        const sx = targetX + Math.cos(ang) * (24 + p * 46);
+        const sy = groundY - 12 - p * 88 - (i % 3) * 18;
+        const sr = 6 * fade;
+        ctx.fillStyle = i % 2 === 0 ? '#fef9c3' : '#67e8f9';
+        ctx.globalAlpha = fade;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - sr * 1.4); ctx.lineTo(sx + sr * 0.35, sy - sr * 0.35);
+        ctx.lineTo(sx + sr * 1.4, sy); ctx.lineTo(sx + sr * 0.35, sy + sr * 0.35);
+        ctx.lineTo(sx, sy + sr * 1.4); ctx.lineTo(sx - sr * 0.35, sy + sr * 0.35);
+        ctx.lineTo(sx - sr * 1.4, sy); ctx.lineTo(sx - sr * 0.35, sy - sr * 0.35);
+        ctx.closePath(); ctx.fill();
+      }
+    } else if (skinId === 'voidborn') {
+      // Void Eclipse Rift: Cosmic vortex + jagged dimensional tear + magenta-violet shards
+      const cy = groundY - 50;
+      ctx.globalCompositeOperation = 'source-over';
+      // Dark eclipse core
+      ctx.globalAlpha = fade * 0.65;
+      const eg = ctx.createRadialGradient(targetX, cy, 8, targetX, cy, 58 + p * 24);
+      eg.addColorStop(0, 'rgba(9,3,22,0.95)');
+      eg.addColorStop(0.55, 'rgba(88,28,135,0.55)');
+      eg.addColorStop(1, 'rgba(88,28,135,0)');
+      ctx.fillStyle = eg;
+      ctx.beginPath(); ctx.arc(targetX, cy, 58 + p * 24, 0, Math.PI * 2); ctx.fill();
+
+      ctx.globalCompositeOperation = 'lighter';
+      // Orbiting vortex rings
+      for (let i = 0; i < 3; i++) {
+        ctx.strokeStyle = i === 0 ? '#f0abfc' : (i === 1 ? '#c026d3' : '#a855f7');
+        ctx.lineWidth = (i === 0 ? 3.5 : 6) * fade;
+        ctx.globalAlpha = fade * 0.85;
+        ctx.beginPath();
+        ctx.ellipse(targetX, cy, 42 + i * 16 + p * 18, 16 + i * 4, -0.3 + i * 0.45, t * (6 - i * 2), t * (6 - i * 2) + Math.PI * 1.55);
+        ctx.stroke();
+      }
+
+      // Jagged dimensional rift slash tearing across
+      const rLen = 74 + p * 54;
+      ctx.save();
+      ctx.translate(targetX, cy);
+      ctx.rotate(-0.28);
+      ctx.fillStyle = '#e879f9';
+      ctx.globalAlpha = fade * 0.92;
+      ctx.beginPath();
+      ctx.moveTo(-rLen, 0);
+      ctx.lineTo(-rLen * 0.45, -14 * fade);
+      ctx.lineTo(0, -6 * fade);
+      ctx.lineTo(rLen * 0.45, -18 * fade);
+      ctx.lineTo(rLen, 0);
+      ctx.lineTo(rLen * 0.42, 12 * fade);
+      ctx.lineTo(0, 18 * fade);
+      ctx.lineTo(-rLen * 0.42, 10 * fade);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(-rLen * 0.82, 0);
+      ctx.quadraticCurveTo(0, -5 * fade, rLen * 0.82, 0);
+      ctx.quadraticCurveTo(0, 5 * fade, -rLen * 0.82, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Cosmic shard burst
+      for (let i = 0; i < 8; i++) {
+        const a = t * 3 + i * (Math.PI * 2 / 8);
+        const rad = 22 + p * 78;
+        const sx = targetX + Math.cos(a) * rad;
+        const sy = cy + Math.sin(a) * rad * 0.65;
+        ctx.fillStyle = i % 2 === 0 ? '#fae8ff' : '#d946ef';
+        ctx.globalAlpha = fade;
+        ctx.beginPath(); ctx.arc(sx, sy, 3.2 * fade, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function castActiveSkill(skillId) {
     ensureAudio();
     const sk = SKILLS.find(s => s.id === (skillId || state.equippedSkillId)) || SKILLS[0];
+    if (sk.skin && activePermSkinId() !== sk.skin) {
+      toast(`🔒 ${sk.name} khusus skin ${sk.slot} — pasang skin-nya atau tekan Demo di menu Skin Permanen.`);
+      return false;
+    }
     if (state.level < sk.unlockLv) {
       toast(`${sk.name} terkunci! Butuh Lv.${sk.unlockLv}`);
       return false;
@@ -5444,7 +5700,8 @@
     state.skillCds[sk.id] = Math.max(0.5, sk.cd * (1 - Math.min(60, (_pb.cdr||0) + (_fs.cdrPct||0)) / 100));
     if (sk.slowPct || sk.rootSec || sk.freezeSec) alive.forEach(e => { if (sk.slowPct) e.slowTimer = Math.max(e.slowTimer||0, 2); if (sk.rootSec) e.stunTimer = Math.max(e.stunTimer||0, sk.rootSec); if (sk.freezeSec) e.freezeTimer = Math.max(e.freezeTimer||0, sk.freezeSec); });
     state.totalSkillsCast += 1;
-    state.hero.spinAnim = 0.65;
+    state.hero.spinDur = sk.skin ? 0.78 : 0.55; // skill skin __1: 0,78 dtk; skill biasa 0,55 dtk
+    state.hero.spinAnim = state.hero.spinDur;
     state.hero.spinColor = sk.color;
     if (sk.healPct) { const _hpGain = Math.round(state.hero.maxHp * sk.healPct); state.hero.hp = Math.min(state.hero.maxHp, state.hero.hp + _hpGain); addFloat(state.hero.x || 86, canvasHeight * 0.44, `+${_hpGain} HP`, '#34d399', 15); }
     state.hitstop = 0.04;
@@ -5455,7 +5712,13 @@
     const groundY = canvasHeight * 0.84;
 
     const vt = sk.vfx || 'vortex';
-    if (vt === 'cross') {
+    if (vt === 'skin_ult') {
+      // SFX persis file __1 Tatang per skin
+      if (sk.skin === 'assassin') { SFX.cross(); SFX.slash(); }
+      else if (sk.skin === 'celestial') { SFX.tempest(); SFX.crit(); }
+      else { SFX.eclipse(); }
+      state.vfx.push({ type: 'skin_ult', skin: sk.skin, x: targetX, y: groundY, life: 0.78, maxLife: 0.78, color: sk.color });
+    } else if (vt === 'cross') {
       SFX.cross(); SFX.slash();
       state.vfx.push({ type: 'cross', x: targetX, y: groundY - 48, life: 0.56, maxLife: 0.56, color: '#f97316', isFire: sk.cls === 'Warrior', seed: Math.random() * 100 });
       if (sk.cls === 'Warrior') {
@@ -6009,6 +6272,7 @@
     { cat: 'CONTROL', ico: '🎯', ids: ['coup_de_grace', 'finish_attack', 'infinity_edge'] },
     { cat: 'AWAKENING', ico: '🔥', ids: ['moonlight_splitter', 'half_moon_slash', 'moon_blade_dance'] },
     { cat: 'ULTIMATE', ico: '👑', ids: ['flash_stance'] },
+    { cat: 'SKIN PREMIUM', ico: '👑', ids: ['skin_shadow_cross_fang', 'skin_celestial_judgment', 'skin_void_eclipse_rift'] },
   ];
   function renderSkills() {
     sanitizeEquippedBar();
@@ -6017,12 +6281,12 @@
     const st = calcStats();
     const rb = passiveBonus();
     const cell = (sk) => {
-      const locked = state.level < sk.unlockLv;
+      const locked = !skillUnlocked(sk);
       const inBar = state.equippedBar.includes(sk.id);
       return `<button type="button" class="draft-cell ${inBar && !locked ? 'equipped' : ''} ${locked ? 'locked' : ''}" data-skill="${sk.id}" title="${sk.name}">
         <span class="hex">${locked ? '🔒' : skillImgTag(sk, false, 26)}</span>
         <div class="dname">${sk.name}</div>
-        <div class="dtag">${locked ? 'Lv.' + sk.unlockLv : inBar ? 'Equipped' : 'Lv.' + getSkillLv(sk.id)}</div>
+        <div class="dtag">${locked ? (sk.skin ? 'Skin/Demo' : 'Lv.' + sk.unlockLv) : inBar ? 'Equipped' : 'Lv.' + getSkillLv(sk.id)}</div>
       </button>`;
     };
     const relicBarHtml = `<div class="relic-bar" style="margin:6px 0 0">${MYTH_BOSSES.map(mb => `
@@ -6063,8 +6327,8 @@
         ensureAudio();
         const sk = SKILLS.find(s => s.id === el.dataset.skill);
         state.selectedSkillId = sk.id;
-        const locked = state.level < sk.unlockLv;
-        document.getElementById('smSlot').textContent = `${sk.cls.toUpperCase()} • ${locked ? `UNLOCK LV.${sk.unlockLv}` : 'UNLOCKED'}`;
+        const locked = !skillUnlocked(sk);
+        document.getElementById('smSlot').textContent = `${sk.cls.toUpperCase()} • ${locked ? (sk.skin ? 'PASANG SKIN / DEMO' : `UNLOCK LV.${sk.unlockLv}`) : 'UNLOCKED'}`;
         document.getElementById('smName').textContent = sk.name;
         const sLv = getSkillLv(sk.id);
         const effMult = sk.mult * skillRelicBonus(sk.id);
@@ -6080,7 +6344,7 @@
           upBtn.style.opacity = upBtn.disabled ? '0.55' : '1';
         }
         const btn = document.getElementById('btnEquipSkill');
-        if (locked) { btn.disabled = true; btn.textContent = `Terkunci (Lv.${sk.unlockLv})`; }
+        if (locked) { btn.disabled = true; btn.textContent = sk.skin ? 'Terkunci (Skin/Demo)' : `Terkunci (Lv.${sk.unlockLv})`; }
         else { btn.disabled = false; btn.textContent = state.equippedBar.includes(sk.id) ? 'Gunakan Sekarang' : 'Pasang ke Bar'; }
         document.getElementById('skillModal').classList.add('open');
       });
@@ -6123,12 +6387,12 @@
       skillHexSig = sig;
       row.innerHTML = state.equippedBar.map(id => {
         const sk = SKILLS.find(x => x.id === id) || SKILLS[0];
-        const locked = state.level < sk.unlockLv;
+        const locked = !skillUnlocked(sk);
         return `<button class="skill-hex ${locked ? 'locked' : ''}" data-hex="${sk.id}" title="${sk.name} Lv.${getSkillLv(sk.id)}">
           <span class="hex-inner">${skillImgTag(sk, locked, 20)}</span>
           <span class="hex-cd" id="hexcd-${sk.id}"></span>
           <span class="hex-cd-txt" id="hexcdt-${sk.id}"></span>
-          <span class="hex-mp">${locked ? 'Lv.' + sk.unlockLv : sk.mp + ' MP'}</span>
+          <span class="hex-mp">${locked ? (sk.skin ? 'Skin' : 'Lv.' + sk.unlockLv) : sk.mp + ' MP'}</span>
         </button>`;
       }).join('');
       row.querySelectorAll('.skill-hex').forEach(btn => btn.addEventListener('click', () => castActiveSkill(btn.dataset.hex)));
@@ -6142,7 +6406,7 @@
       if (fill) fill.style.height = (cd > 0 ? Math.min(100, (cd / sk.cd) * 100) : 0) + '%';
       if (txt) txt.textContent = cd > 0 ? Math.ceil(cd) : '';
       if (btn) {
-        btn.classList.toggle('ready', cd <= 0 && state.level >= sk.unlockLv && state.hero.mp >= sk.mp);
+        btn.classList.toggle('ready', cd <= 0 && skillUnlocked(sk) && state.hero.mp >= sk.mp);
         btn.classList.toggle('nomana', cd <= 0 && state.hero.mp < sk.mp);
       }
     });
@@ -6169,6 +6433,7 @@
 
   // ===== BATTLE STONE (Tatang 29 Des): check-in harian, habis = tidak bisa maju =====
   const BSTONE_MAX = 99, BSTONE_CHECKIN = 20, BSTONE_BUY_GEMS = 20, BSTONE_BUY_AMT = 20;
+  function updateBattleStoneBadge() { const el = document.getElementById('uiHexCount'); if (el) { const n = state.battleStones || 0; el.textContent = n > 0 ? '🪨 ' + n : '🪨 0 STANDBY'; el.style.background = n > 0 ? '' : '#7f1d1d'; el.style.color = n > 0 ? '' : '#fecaca'; el.title = n > 0 ? 'Battle Stone — berkurang 1 tiap maju Lane dungeon' : 'Battle Stone habis — posisi STANDBY, farming Lane ini, tidak bisa maju'; } }
   function checkBattleStoneRefill() {
     if ((state.battleStones || 0) <= 0 && state.battleStoneRefillAt && Date.now() >= state.battleStoneRefillAt) {
       state.battleStones = BSTONE_CHECKIN; state.battleStoneRefillAt = 0;
@@ -6704,26 +6969,82 @@
     // gerak/bertarung di bawah tidak bercabang berdasarkan tier.
     const _tierSet = tierSpriteSet();
     const spriteSet = _tierSet || { hero: SPRITES.hero, hero_run: SPRITES.hero_run, hero_run_2: SPRITES.hero_run_2, rig_body: HERO_RIG_BODY, rig_arm: HERO_RIG_ARM, flash: FLASH_CANVASES };
+    const _perm = equippedPermSkinPack();
+    // TEBASAN HERO AWAL = KODE ASSASSIN PERSIS (29 Des, koreksi Tatang:
+    // sebelumnya cuma warna ungu, pose masih rig kecil jadi terasa beda).
+    // Frame atk yang sama: _atkP<0.22 wind-up, <0.52 tebas, <0.78
+    // follow-through, sisanya recover; tinggi frame 112 seperti atk
+    // Assassin (hero awal 98), afterimage frame-0 hanya di frame 1,
+    // shadow ungu blur 14, crescent bersama di bawah. Yang beda hanya
+    // sprite: hero awal memakai rig badan+lengan aslinya, dipose per
+    // frame meniru sheet atk Assassin (pedang naik -> tebas -> rendah
+    // -> recover), bukan sprite Assassin-nya.
+    const _atkPShared = h.spinAnim > 0 ? Math.max(0, Math.min(1, 1 - h.spinAnim / (h.spinDur || 0.55))) : slashP;
+    const _atkFrameShared = _atkPShared < 0.22 ? 0 : _atkPShared < 0.52 ? 1 : _atkPShared < 0.78 ? 2 : 3;
+    const _assassinSlash = !_perm && (h.slashAnim > 0 || isCastingSkill);
+    const _pose = [
+      { lean: -0.07, dx: -6, dy: 2, arm: -1.18 },
+      { lean: 0.13, dx: 10, dy: 4, arm: 0.52 },
+      { lean: 0.17, dx: 14, dy: 5, arm: 0.88 },
+      { lean: 0.05, dx: 6, dy: 3, arm: 0.34 },
+    ][_atkFrameShared];
+    const _slashScale = _assassinSlash ? 112 / 98 : 1;
+    if (_assassinSlash) {
+      armAngle = _pose.arm;
+      skin.weapon = Object.assign({}, skin.weapon, { bladeOuter: '#7e22ce', bladeMid: '#9333ea', bladeInner: '#a855f7', bladeCore: '#f5d0fe' });
+    }
     const useRun = !isIdlePose && isWalking && h.slashAnim <= 0 && h.spinAnim <= 0 && spriteSet.hero_run && spriteSet.hero_run_2;
     const runFrameIdx = Math.floor(h.walkPhase * 5) % 2;
     const baseKey = useRun ? (runFrameIdx === 0 ? 'hero_run' : 'hero_run_2') : 'hero';
-    const img = h.hurtFlash > 0 && spriteSet.flash[baseKey] ? spriteSet.flash[baseKey] : spriteSet[baseKey];
-    window.__kagekiriHeroDebug = { tier: _tierSet ? _tierSet.idx : null, useRun: !!useRun, runFrameIdx, stride, bob, sx, sy, tilt, armAngle, lunge, slashP, isWalking, isIdlePose, isCastingSkill };
+    const img = _perm ? _perm.stance : (h.hurtFlash > 0 && spriteSet.flash[baseKey] ? spriteSet.flash[baseKey] : spriteSet[baseKey]);
+    window.__kagekiriHeroDebug = { permSkin: _perm ? _perm.id : null, tier: _tierSet ? _tierSet.idx : null, useRun: !!useRun, runFrameIdx, stride, bob, sx, sy, tilt, armAngle, lunge, slashP, atkFrame: _atkFrameShared, assassinSlash: _assassinSlash, isWalking, isIdlePose, isCastingSkill };
     const drawH = 98;
     if (img && (img.naturalWidth || img.width)) {
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
       const drawW = drawH * (iw / ih);
       ctx.save();
-      ctx.scale(sx, sy);
-      ctx.rotate(tilt);
-      if (useRun) {
+      ctx.scale(sx * _slashScale, sy * _slashScale);
+      ctx.rotate(tilt + (_assassinSlash ? _pose.lean : 0));
+      if (_assassinSlash) ctx.translate(_pose.dx, _pose.dy);
+      if (useRun && !_perm) {
         ctx.save();
         ctx.globalAlpha = 0.24;
         ctx.drawImage(img, -drawW * 0.48 - 14, -drawH + 8, drawW, drawH);
         ctx.restore();
       }
-      const useArmRig = !useRun && !isCastingSkill && spriteSet.rig_body.complete && spriteSet.rig_body.naturalWidth > 0 && spriteSet.rig_arm.complete && spriteSet.rig_arm.naturalWidth > 0;
+      if (_perm) {
+        // Skin Permanen Tatang: run1/run2 saat lari, stance siap tempur,
+        // atk 4-frame saat tebas/skill. Rumus bob/lunge/tilt/squash sama.
+        const _atkP = h.spinAnim > 0 ? Math.max(0, Math.min(1, 1 - h.spinAnim / (h.spinDur || 0.55))) : slashP;
+        const _frame = _atkP < 0.22 ? 0 : _atkP < 0.52 ? 1 : _atkP < 0.78 ? 2 : 3;
+        ctx.shadowColor = _perm.bladeGlow; ctx.shadowBlur = (h.slashAnim > 0 || isCastingSkill) ? 14 : 6;
+        if (h.slashAnim > 0 || isCastingSkill) {
+          const _sheet = h.hurtFlash > 0 && _perm.flash.atk ? _perm.flash.atk : _perm.atk;
+          const _fw = (_sheet.naturalWidth || _sheet.width) / 4, _fh = _sheet.naturalHeight || _sheet.height;
+          const _dh = 112;
+          if (_frame === 1) { ctx.save(); ctx.globalAlpha = 0.28; ctx.drawImage(_sheet, 0, 0, _fw, _fh, -_dh * 0.5 - 12, -_dh + 14, _dh, _dh); ctx.restore(); }
+          ctx.drawImage(_sheet, _frame * _fw, 0, _fw, _fh, -_dh * 0.5, -_dh + 14, _dh, _dh);
+        } else if (useRun) {
+          const _rk = runFrameIdx === 0 ? 'run1' : 'run2';
+          const _ri = h.hurtFlash > 0 && _perm.flash[_rk] ? _perm.flash[_rk] : _perm[_rk];
+          const _dh = 108, _dw = _dh * ((_ri.naturalWidth || _ri.width) / (_ri.naturalHeight || _ri.height));
+          ctx.save(); ctx.globalAlpha = 0.20; ctx.drawImage(_ri, -_dw * 0.5 - 12, -_dh + 10, _dw, _dh); ctx.restore();
+          ctx.drawImage(_ri, -_dw * 0.5, -_dh + 10, _dw, _dh);
+        } else {
+          const _si = h.hurtFlash > 0 && _perm.flash.stance ? _perm.flash.stance : _perm.stance;
+          const _dh = 104, _dw = _dh * ((_si.naturalWidth || _si.width) / (_si.naturalHeight || _si.height));
+          ctx.drawImage(_si, -_dw * 0.5, -_dh + 8, _dw, _dh);
+        }
+        ctx.shadowBlur = 0;
+      }
+      if (_assassinSlash && _atkFrameShared === 1) {
+        // Afterimage persis Assassin: frame wind-up di belakang frame
+        // tebas, alpha 0.28, geser -12, shadow ungu blur 14.
+        ctx.save(); ctx.globalAlpha = 0.28; ctx.shadowColor = '#9333ea'; ctx.shadowBlur = 14;
+        ctx.drawImage(img, -drawW * 0.48 - 12, -drawH + 6, drawW, drawH); ctx.restore();
+      }
+      const useArmRig = !_perm && !useRun && (!isCastingSkill || _assassinSlash) && spriteSet.rig_body.complete && spriteSet.rig_body.naturalWidth > 0 && spriteSet.rig_arm.complete && spriteSet.rig_arm.naturalWidth > 0;
       if (useArmRig) {
         const dx = -drawW * 0.48, dy = -drawH + 6;
         // Layer 1: Badan, kepala, syal & kaki diam tegak
@@ -6736,7 +7057,7 @@
         ctx.rotate(armAngle);
         ctx.drawImage(spriteSet.rig_arm, -drawW * HERO_RIG_PIVOT.x, -drawH * HERO_RIG_PIVOT.y, drawW, drawH);
         ctx.restore();
-      } else {
+      } else if (!_perm) {
         ctx.drawImage(img, -drawW * 0.48, -drawH + 6, drawW, drawH);
       }
       ctx.restore();
@@ -6749,16 +7070,18 @@
     }
 
     // Bilah pedang 2D anime: cahaya biru ramping dilapisi api merah & biru (aura tipis & rapi)
-    {
+    // Skin Permanen: senjata sudah di sprite, jangan tambah bilah terpisah.
+    if (!_perm) {
       const slashing = h.slashAnim > 0;
       const flick = 1 + Math.sin(time * 48) * 0.03 + Math.sin(time * 29 + 1.1) * 0.02;
       const blade = useRun
         ? { gx: -13, gy: -37, ang: 2.53, len: 50 }
         : { gx: 15, gy: -35, ang: -0.80, len: 52 };
       ctx.save();
-      ctx.scale(sx, sy);
-      ctx.rotate(tilt);
-      if (!useRun && !isCastingSkill) {
+      ctx.scale(sx * _slashScale, sy * _slashScale);
+      ctx.rotate(tilt + (_assassinSlash ? _pose.lean : 0));
+      if (_assassinSlash) ctx.translate(_pose.dx, _pose.dy);
+      if (!useRun && (!isCastingSkill || _assassinSlash)) {
         // Ikut rotasi sendi lengan saat santai maupun serangan biasa agar aura menempel pas di bilah!
         const rDrawW = 98 * (340 / 330);
         const rPx = -rDrawW * 0.48 + rDrawW * HERO_RIG_PIVOT.x;
@@ -6849,6 +7172,74 @@
         ctx.beginPath();
         ctx.arc(px, py, (slashing ? 1.8 : 1.4) * (1 - pT * 0.5), 0, Math.PI * 2);
         ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ===== EFEK TEBASAN NYATA (29 Des) =====
+    // Crescent swoosh berlapis mengikuti fase tebasan: wind-up tipis,
+    // tebas utama lebar + inti putih, follow-through memudar. Trail
+    // afterimage, speed-line, dan percikan di titik kena. Warna skin
+    // permanen bila terpasang, selain itu warna tier senjata.
+    if (h.slashAnim > 0 || h.spinAnim > 0) {
+      const _sp = h.spinAnim > 0 ? Math.max(0, Math.min(1, 1 - h.spinAnim / (h.spinDur || 0.55))) : slashP;
+      const _glow = _perm ? _perm.bladeGlow : '#9333ea'; // Hero awal: efek tebasan Assassin
+      const _part = _perm ? _perm.particle : '#a855f7';
+      const _big = h.spinAnim > 0;
+      // Kurva intensitas: naik tajam saat tebas, turun di follow-through
+      const _inten = _sp < 0.22 ? _sp / 0.22 * 0.35 : _sp < 0.58 ? 0.35 + ((_sp - 0.22) / 0.36) * 0.65 : Math.max(0, 1 - (_sp - 0.58) / 0.42);
+      const _sweep = -1.25 + _sp * 2.15; // sudut sapuan pedang
+      ctx.save();
+      ctx.translate(16, -52);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      // Speed-lines radial mengikuti arah sapuan
+      ctx.strokeStyle = _part;
+      for (let i = 0; i < 7; i++) {
+        const a = _sweep - 0.55 + i * 0.16;
+        const r0 = 34 + (i % 3) * 9, r1 = r0 + 26 * _inten + 10;
+        ctx.globalAlpha = 0.28 * _inten;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0 * 0.82);
+        ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1 * 0.82);
+        ctx.stroke();
+      }
+      // Crescent berlapis: luar glow lebar, tengah warna, inti putih tipis
+      const _R = _big ? 86 : 68;
+      const _layers = [
+        [_R, (_big ? 30 : 22) * _inten, _glow, 0.30],
+        [_R - 4, (_big ? 19 : 14) * _inten, _part, 0.55],
+        [_R - 8, (_big ? 10 : 7) * _inten, '#ffffff', 0.90],
+      ];
+      _layers.forEach(([r, w, col, al]) => {
+        if (w < 0.6) return;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = al * _inten;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, r * 0.80, 0, _sweep - 0.95, _sweep + 0.18);
+        ctx.stroke();
+      });
+      // Ujung bilah: kilau titik + percikan beterbangan saat kena
+      const _tx = Math.cos(_sweep) * _R, _ty = Math.sin(_sweep) * _R * 0.80;
+      const _tg = ctx.createRadialGradient(_tx, _ty, 1, _tx, _ty, 20 * _inten + 4);
+      _tg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      _tg.addColorStop(0.35, _glow + 'aa');
+      _tg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = _inten;
+      ctx.fillStyle = _tg;
+      ctx.beginPath(); ctx.arc(_tx, _ty, 20 * _inten + 4, 0, Math.PI * 2); ctx.fill();
+      if (_sp > 0.3 && _sp < 0.85) {
+        for (let i = 0; i < 10; i++) {
+          const a = _sweep + (Math.sin(i * 37.7 + Math.floor(time * 24)) * 0.9);
+          const d = 52 + ((i * 23 + Math.floor(time * 90)) % 38);
+          ctx.globalAlpha = 0.85 * _inten;
+          ctx.fillStyle = i % 3 ? _part : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * d, Math.sin(a) * d * 0.8, 1.4 + (i % 3) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       ctx.restore();
     }
@@ -6985,15 +7376,15 @@
       : 0;
 
     // 4-Phase Anime Attack Telegraph (heavy wind-up -> explosive snap chop -> follow-through hold -> smooth recover)
-    const atkDurVal = e.atkDur || (isBoss ? 0.48 : 0.28);
+    const atkDurVal = e.atkDur || (isBoss ? 0.34 : 0.20);
     const atkP = e.atkAnim > 0 ? Math.max(0, Math.min(1, 1 - e.atkAnim / atkDurVal)) : 0;
     let lunge = spinLunge, atkTilt = 0, upperArmSwing = 0, weaponArmSwing = 0, legLean = 0, atkStretchX = 1, atkStretchY = 1;
     let showEnemySlash = false;
     const isClawBoss = isBoss && (e.bossKey === 'boss_spiky_lizard' || e.bossKey === 'boss_lava_lizard');
     const isLightningBoss = isBoss && (e.bossKey === 'boss_electric_lizard' || e.bossKey === 'boss_lizard');
     if (e.atkAnim > 0 && !isSpinning) {
-      if (atkP < 0.32) {
-        const u = atkP / 0.32;
+      if (atkP < 0.22) {
+        const u = atkP / 0.22;
         const ease = u * u * (3 - 2 * u); // smoothstep anticipation
         lunge += ease * (isBoss ? 17 : 8.5);
         atkTilt = ease * (isBoss ? 0.11 : 0.08);
@@ -7002,8 +7393,8 @@
         legLean = ease * (isBoss ? 0.06 : 0.04);
         atkStretchX = 1 - 0.055 * ease;
         atkStretchY = 1 + 0.075 * ease;
-      } else if (atkP < 0.54) {
-        const u = (atkP - 0.32) / 0.22;
+      } else if (atkP < 0.40) {
+        const u = (atkP - 0.22) / 0.18;
         const snap = 1 - Math.pow(1 - u, 3.6); // explosive chop snap!
         lunge += (isBoss ? 17 : 8.5) - snap * (isBoss ? 62 : 30);
         atkTilt = (isBoss ? 0.11 : 0.08) - snap * (isBoss ? 0.24 : 0.20);
@@ -7013,8 +7404,8 @@
         atkStretchX = 1 + 0.13 * Math.sin(u * Math.PI);
         atkStretchY = 1 - 0.10 * Math.sin(u * Math.PI);
         showEnemySlash = u >= 0.12;
-      } else if (atkP < 0.72) {
-        const u = (atkP - 0.54) / 0.18;
+      } else if (atkP < 0.58) {
+        const u = (atkP - 0.40) / 0.18;
         const hold = Math.sin(u * Math.PI) * 0.05;
         lunge += -(isBoss ? 45 : 21.5) - hold * 12;
         atkTilt = -(isBoss ? 0.13 : 0.12) - hold * 0.5;
@@ -7025,7 +7416,7 @@
         atkStretchY = 1 - 0.04 * (1 - u);
         showEnemySlash = true;
       } else {
-        const u = (atkP - 0.72) / 0.28;
+        const u = (atkP - 0.58) / 0.42;
         const ease = Math.pow(1 - u, 2.0);
         lunge += -(isBoss ? 45 : 21.5) * ease;
         atkTilt = -(isBoss ? 0.13 : 0.12) * ease;
@@ -7695,9 +8086,20 @@
     state._frameDt = dt;
 
     // Timers
+    if (demoPermSkinId && Date.now() >= demoPermSkinUntil) {
+      demoPermSkinId = null; demoPermSkinUntil = 0;
+      if (demoPrevBar) { state.equippedBar = demoPrevBar; demoPrevBar = null; }
+      sanitizeEquippedBar();
+      const s2 = calcStats(); state.hero.maxHp = s2.maxHp; state.hero.hp = Math.min(state.hero.hp, s2.maxHp);
+      toast('⏱ Demo skin selesai — kembali seperti semula. Beli permanen di menu Skin Permanen.');
+      updateUI();
+    }
     SKILLS.forEach(sk => { if (state.skillCds[sk.id] > 0) state.skillCds[sk.id] = Math.max(0, state.skillCds[sk.id] - dt); });
-    if (state.hero.slashAnim > 0) state.hero.slashAnim = Math.max(0, state.hero.slashAnim - dt);
-    if (state.hero.spinAnim > 0) state.hero.spinAnim = Math.max(0, state.hero.spinAnim - dt);
+    // Animasi tebasan basic/skill memakai waktu nyata (x gameSpeed),
+    // tidak ikut melambat hitstop — persis kecepatan kode ZIP Tatang.
+    const animDt = rawDt * (state.gameSpeed || 1);
+    if (state.hero.slashAnim > 0) state.hero.slashAnim = Math.max(0, state.hero.slashAnim - animDt);
+    if (state.hero.spinAnim > 0) state.hero.spinAnim = Math.max(0, state.hero.spinAnim - animDt);
     if (state.hero.hurtFlash > 0) state.hero.hurtFlash = Math.max(0, state.hero.hurtFlash - dt);
     if (state.hero.slowTimer > 0) state.hero.slowTimer = Math.max(0, state.hero.slowTimer - dt);
     if (state.hero.stunTimer > 0) state.hero.stunTimer = Math.max(0, state.hero.stunTimer - dt);
@@ -7847,7 +8249,7 @@
                 toast(`🪨 Battle Stone habis — tidak bisa maju Lane. Beli di Adventure, check-in harian, atau tunggu refill 24 jam (sisa ~${_rh} jam). Farming Lane ${state.stageNum}.`);
                 saveGame();
               } else if (state.stageNum < MAX_LANES) {
-                state.battleStones -= 1;
+                state.battleStones -= 1; updateBattleStoneBadge(); toast('🪨 Battle Stone -1 (sisa ' + state.battleStones + ')');
                 if (state.battleStones <= 0) { state.battleStoneRefillAt = Date.now() + 24 * 3600000; toast('🪨 Battle Stone terakhir dipakai — refill 24 jam, atau beli/check-in di Adventure.'); }
                 state.stageNum += 1;
                 state.maxUnlockedLane = Math.max(state.maxUnlockedLane, state.stageNum);
@@ -7916,7 +8318,7 @@
           sanitizeEquippedBar();
           const readyPool = state.equippedBar
             .map(id => SKILLS.find(s => s.id === id))
-            .filter(sk => sk && state.level >= sk.unlockLv && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp + ((state.autoBattle && state.autoBattle.hematMp) ? 25 : 0));
+            .filter(sk => sk && skillUnlocked(sk) && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp + ((state.autoBattle && state.autoBattle.hematMp) ? 25 : 0));
           if (readyPool.length > 0) {
             const chosen = readyPool[0];
             if (castActiveSkill(chosen.id)) {
@@ -8004,8 +8406,8 @@
         };
 
         alive.forEach(e => {
-          if (e.atkAnim > 0) e.atkAnim = Math.max(0, e.atkAnim - dt);
-          if (e.spinTimer > 0) e.spinTimer = Math.max(0, e.spinTimer - dt);
+          if (e.atkAnim > 0) e.atkAnim = Math.max(0, e.atkAnim - animDt); // ayunan senjata musuh tidak ikut melambat hitstop
+          if (e.spinTimer > 0) e.spinTimer = Math.max(0, e.spinTimer - animDt);
           if (e.stunCd > 0) e.stunCd = Math.max(0, e.stunCd - dt);
           // ===== BOSS POLISH (Tatang 23:14): entrance + fase 70/40% =====
           if (e.kind === 'boss' && e.hp > 0) {
@@ -8039,7 +8441,7 @@
                 const sk = e.telegraph.skill;
                 e.telegraph = null;
                 sk.cdLeft = sk.cd * (e.kind==='boss' ? ((e.bossPhase||1)===3 ? 0.68 : (e.bossPhase||1)===2 ? 0.85 : 1) : 1);
-                e.atkDur = e.kind === 'boss' ? 0.52 : 0.35;
+                e.atkDur = e.kind === 'boss' ? 0.38 : 0.25;
                 e.atkAnim = e.atkDur;
                 if (sk.effect === 'bulwark') {
                   const enraged = e.hp / e.maxHp <= 0.5;
@@ -8074,7 +8476,31 @@
                   } else {
                     state.shake = Math.max(state.shake, sk.effect === 'slam' ? 9 : 5);
                   }
-                  if (e.bossKey === 'boss_electric_lizard') {
+                  if (sk.effect === 'hellfire_breath') {
+                    // Cerberus Triple Hellfire Breath (file Tatang): 3 bola api
+                    // dari 3 kepala, tengah paling besar, menyebar vertikal.
+                    state.skyFlash = { color: '#f97316', alpha: 0.22, life: 0.24, maxLife: 0.24 };
+                    state.shake = Math.max(state.shake, 9);
+                    e.atkDur = 0.74; e.atkAnim = 0.74;
+                    const _phMult = (e.kind==='boss' && (e.bossPhase||1)===3 ? (state.stageNum<=10?1.08:1.18) : e.kind==='boss' && (e.bossPhase||1)===2 ? (state.stageNum<=10?1.04:1.08) : 1);
+                    for (let hi = 0; hi < 3; hi++) {
+                      state.projectiles.push({
+                        kind: 'hellfire',
+                        x: e.x - 32,
+                        y: canvasHeight * 0.84 - 58 - (hi - 1) * 28,
+                        vx: -340 - hi * 40,
+                        vy: (hi - 1) * 18,
+                        r: 14 + (hi === 1 ? 6 : 0),
+                        color: '#f97316',
+                        skMult: (sk.mult * _phMult) / 3,
+                        enemy: e,
+                        life: 1.2,
+                        opts: { pctHp: ((sk.pctHp || 0) * ((e.bossPhase||1)===3 ? 1.2 : 1)) / 3, bleed: sk.bleed, effect: sk.effect },
+                      });
+                    }
+                    addBurst(e.x - 32, canvasHeight * 0.84 - 58, '#fb923c', 18);
+                    addBurst(e.x - 32, canvasHeight * 0.84 - 58, '#fde047', 10);
+                  } else if (e.bossKey === 'boss_electric_lizard') {
                     // Kadal Listrik: sambaran petir langit + busur listrik ke hero!
                     state.skyFlash = { color: '#38bdf8', alpha: 0.24, life: 0.22, maxLife: 0.22 };
                     state.shake = Math.max(state.shake, sk.id === 'volt_tempest' ? 10 : 7);
@@ -8239,14 +8665,15 @@
                     state.vfx.push({ type: sk.effect === 'slam' || sk.effect === 'bash' ? 'impact_ring' : 'cross', x: heroX + 6, y: canvasHeight * 0.84 - (sk.effect === 'slam' ? 8 : 44), life: e.kind==='boss'?0.6:0.42, maxLife: e.kind==='boss'?0.6:0.42, color: sk.color });
                     if (e.kind==='boss') addBurst(heroX+6, canvasHeight*0.66, sk.color, 18);
                   }
-                  if (sk.effect !== 'summon_bulls' && sk.effect !== 'summon_lizards') {
+                  if (sk.effect !== 'summon_bulls' && sk.effect !== 'summon_lizards' && sk.effect !== 'hellfire_breath') {
                     const hits = sk.multi || 1;
                     for (let mh = 0; mh < hits; mh++) applyHeroHit(e, (sk.mult * (e.kind==='boss' && (e.bossPhase||1)===3 ? (state.stageNum<=10?1.08:1.18) : e.kind==='boss' && (e.bossPhase||1)===2 ? (state.stageNum<=10?1.04:1.08) : 1)) / hits, sk.color, { pctHp: ((sk.pctHp || 0) * (e.kind==='boss' && (e.bossPhase||1)===3 ? 1.2 : 1)) / hits, slam: sk.effect === 'slam', pierce: sk.effect === 'pierce', effect: sk.effect, bleed: sk.bleed, stun: sk.stun, freezeDur: sk.freezeDur, slowDur: sk.slowDur, mpDrain: sk.mpDrain, defShred: sk.defShred, bossHeal: sk.bossHeal });
                   }
                 }
                 // Suara skill boss sesuai elemennya (Tatang 28 Des)
                 if (sk.spinWhirl) SFX.whirlwind();
-                if (e.bossKey === 'boss_electric_lizard' || sk.effect === 'summon_lizards') SFX.lightning();
+                if (sk.effect === 'hellfire_breath') SFX.hellfire();
+                else if (e.bossKey === 'boss_electric_lizard' || sk.effect === 'summon_lizards') SFX.lightning();
                 else if (e.bossKey === 'boss_frost' || sk.freezeDur) SFX.freeze();
                 else if (e.bossKey === 'boss_lava_lizard' || sk.effect === 'summon_bulls' || /lava|magma|inferno|molten|crimson/i.test(sk.name||'')) SFX.fire();
                 else if (!sk.spinWhirl) SFX.monsterSkill();
@@ -8291,7 +8718,7 @@
           if (!(e.kind==='boss' && e.entranceTimer > 0) && e.x <= heroX + (e.kind === 'orc_archer' || e.isTwinBoss ? 235 : 155)) {
             e.atkCd -= dt;
             if (e.atkCd <= 0) {
-              e.atkDur = e.kind === 'boss' ? 0.48 : 0.28;
+              e.atkDur = e.kind === 'boss' ? 0.34 : 0.20;
               e.atkAnim = e.atkDur;
               e.atkCd = e.kind === 'boss' ? 1.3 : e.kind === 'orc_archer' ? 1.65 : 1.55;
               let skMult = 1.0;
@@ -8314,7 +8741,7 @@
                 // Basic attack vivid slash arc + immediate impact
                 if (!isSkillCast) {
                   const bColor = e.kind === 'boss' ? (e.bossGlow || '#f59e0b').replace(/0\.\d+\)/, '0.95)') : e.kind === 'orc_brute' ? '#a3e635' : e.kind === 'knight' ? '#c084fc' : e.kind === 'goblin_shield' ? '#fbbf24' : '#f87171';
-                  state.vfx.push({ type: 'enemy_slash', x: heroX + 18, y: canvasHeight * 0.84 - (e.kind === 'boss' ? 50 : 38), life: 0.22, maxLife: 0.22, color: bColor });
+                  state.vfx.push({ type: 'enemy_slash', x: heroX + 18, y: canvasHeight * 0.84 - (e.kind === 'boss' ? 50 : 38), life: 0.16, maxLife: 0.16, color: bColor });
                 }
                 applyHeroHit(e, skMult, skColor);
               }
@@ -8326,15 +8753,20 @@
         for (let pi = state.projectiles.length - 1; pi >= 0; pi--) {
           const pr = state.projectiles[pi];
           pr.x += pr.vx * dt;
+          pr.y += (pr.vy || 0) * dt;
           pr.life -= dt;
+          if (pr.kind === 'hellfire' && Math.random() < 0.8) {
+            state.particles.push({ x: pr.x + 14, y: pr.y + (Math.random() - 0.5) * 14, vx: 40 + Math.random() * 50, vy: -20 - Math.random() * 30, r: 4, color: Math.random() < 0.5 ? '#fde047' : '#f97316', life: 0.25, maxLife: 0.25 });
+          }
           if (pr.kind === 'fire_arrow' && Math.random() < 0.7) {
             state.particles.push({ x: pr.x + 8, y: pr.y, vx: 30, vy: -18 - Math.random() * 20, r: 2.5, color: '#fb923c', life: 0.22, maxLife: 0.22 });
           }
           if (pr.x <= heroX + 16) {
-            applyHeroHit(pr.enemy, pr.skMult, pr.color);
-            if (pr.kind === 'fire_arrow') {
+            applyHeroHit(pr.enemy, pr.skMult, pr.color, pr.opts || {});
+            if (pr.kind === 'fire_arrow' || pr.kind === 'hellfire') {
               state.vfx.push({ type: 'impact_ring', x: heroX + 8, y: pr.y, life: 0.30, maxLife: 0.30, color: '#f97316' });
-              state.shake = Math.max(state.shake, 4.0);
+              state.shake = Math.max(state.shake, pr.kind === 'hellfire' ? 6.0 : 4.0);
+              if (pr.kind === 'hellfire') addBurst(heroX + 8, pr.y, '#fb923c', 12);
             }
             state.projectiles.splice(pi, 1);
           } else if (pr.life <= 0) {
@@ -8793,7 +9225,10 @@
       ctx.save();
       ctx.globalAlpha = a;
 
-      if (v.type === 'burn_zone') {
+      if (v.type === 'skin_ult') {
+        ctx.globalAlpha = 1;
+        drawSkinUltimateVfx(v.skin, v.x, v.y, p, t);
+      } else if (v.type === 'burn_zone') {
         // Area tanah terbakar: pijar luas + lidah api di seluruh zona + bara naik
         const fp = Math.max(0, Math.min(1, v.life / 0.7)); // memudar di akhir
         const W2 = (v.w || 220) / 2;
@@ -9607,6 +10042,23 @@
     state.projectiles.forEach(pr => {
       ctx.save();
       ctx.translate(pr.x, pr.y);
+      if (pr.kind === 'hellfire') {
+        // Bola api Hellfire Breath: inti putih-kuning, badan oranye-merah, ekor api
+        const fr = pr.r || 14;
+        ctx.shadowColor = '#f97316'; ctx.shadowBlur = 22;
+        const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, fr);
+        fg.addColorStop(0, '#fff7ed'); fg.addColorStop(0.35, '#fde047');
+        fg.addColorStop(0.7, '#f97316'); fg.addColorStop(1, 'rgba(185,28,28,0.15)');
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(0, 0, fr, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(249,115,22,0.55)';
+        ctx.beginPath();
+        ctx.moveTo(fr * 0.6, -fr * 0.55); ctx.lineTo(fr * 2.6, 0); ctx.lineTo(fr * 0.6, fr * 0.55);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+        return;
+      }
       const isFire = pr.kind === 'fire_arrow';
       if (isFire) {
         ctx.shadowColor = '#f97316';
@@ -9869,7 +10321,7 @@
     if (!state.selectedSkillId) return;
     const id = state.selectedSkillId;
     const sk = SKILLS.find(x => x.id === id);
-    if (!sk || state.level < sk.unlockLv) return;
+    if (!sk || !skillUnlocked(sk)) return;
     document.getElementById('skillModal').classList.remove('open');
     if (state.equippedBar.includes(id)) {
       castActiveSkill(id);
@@ -9959,7 +10411,7 @@
     const progEl = document.getElementById('uiMissionProg');
     const rewEl = document.getElementById('uiMissionReward');
     const hexBadge = document.getElementById('uiHexCount');
-    if (hexBadge) hexBadge.textContent = state.totalKills;
+    if (hexBadge) { hexBadge.textContent = '🪨 ' + (state.battleStones || 0); hexBadge.title = 'Battle Stone — berkurang 1 tiap maju Lane dungeon'; }
 
     // Live cooldown overlay on the Golden Hexagon button
     const hexBtnEl = document.getElementById('btnHexAction');
@@ -9968,7 +10420,7 @@
     if (hexBtnEl && hexCdFill && hexCdText) {
       const unlockedBar = state.equippedBar
         .map(id => SKILLS.find(s => s.id === id))
-        .filter(sk => sk && state.level >= sk.unlockLv);
+        .filter(sk => sk && skillUnlocked(sk));
       if (unlockedBar.length > 0) {
         const anyReady = unlockedBar.some(sk => (state.skillCds[sk.id] || 0) <= 0.05);
         if (anyReady) {
@@ -10117,7 +10569,7 @@
       if (_wasMarching && wasOnGear) {
         const ready = state.equippedBar
           .map(id => SKILLS.find(s => s.id === id))
-          .filter(sk => sk && state.level >= sk.unlockLv && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp);
+          .filter(sk => sk && skillUnlocked(sk) && (state.skillCds[sk.id] || 0) <= 0 && state.hero.mp >= sk.mp);
         if (ready.length > 0) {
           castActiveSkill(ready[0].id);
         } else {
@@ -10796,7 +11248,7 @@
     {id:'zeus',zone:'Olympus',myth:'Yunani',name:'Zeus',element:'Lightning / Light',baseHp:12000,baseAtk:420,skill:'Thunder Judgment',drop:'Celestial Shards & Gear',relicKey:'dragon',glow:'rgba(56,189,248,.65)',x:20,y:27},
     {id:'anubis',zone:'Duat Pyramid',myth:'Mesir',name:'Anubis',element:'Soul / Curse',baseHp:16000,baseAtk:490,skill:'Scales of Doom',drop:'ATK/DEF Runes & Soul Gems',relicKey:'phoenix',glow:'rgba(45,212,191,.65)',x:20,y:52},
     {id:'orochi',zone:'Orochi Shrine',myth:'Jepang',name:'Yamata-no-Orochi',element:'Poison / Spirit',baseHp:14500,baseAtk:460,skill:'Eightfold Venom Flame',drop:'Relics & Skill Scrolls',relicKey:'kitsune',glow:'rgba(74,222,128,.65)',x:78,y:27},
-    {id:'cerberus',zone:'Hades Abyss',myth:'Yunani',name:'Cerberus',element:'Hellfire / Dark',baseHp:18500,baseAtk:540,skill:'Triple Hellfire Bite',drop:'Voidborn Shards & Gear',relicKey:'dragon',glow:'rgba(249,115,22,.7)',x:50,y:42},
+    {id:'cerberus',zone:'Hades Abyss',myth:'Yunani',name:'Cerberus',element:'Hellfire / Dark',baseHp:18500,baseAtk:540,skill:'Triple Hellfire Breath',drop:'Voidborn Shards & Gear',relicKey:'dragon',glow:'rgba(249,115,22,.7)',x:50,y:42},
     {id:'fenrir',zone:'Asgard Trial',myth:'Nordik',name:'Fenrir',element:'Frost / Chains',baseHp:21000,baseAtk:590,skill:'Ragnarok Howl',drop:'Passive Slots & Relic EXP',relicKey:'kitsune',glow:'rgba(125,211,252,.7)',x:79,y:52},
     {id:'medusa',zone:'Hydra Caldera',myth:'Yunani',name:'Medusa',element:'Venom / Stone',baseHp:23500,baseAtk:620,skill:'Petrifying Gaze',drop:'Transmogrify & Rare Aura',relicKey:'phoenix',glow:'rgba(163,230,53,.65)',x:73,y:67},
   ];
@@ -11021,26 +11473,39 @@
       });
     } else if (kind==='skin'){
       const SKINS=[
-        {id:'assassin',name:'🌑 Assassin Kagekiri',desc:'Jubah assassin gelap + katana ungu. ATK +12%, CRIT +5%.',price:1500},
-        {id:'celestial',name:'🌟 Celestial Knight',desc:'Zirah putih-emas-cyan Celestial. DEF +12%, HP +12%.',price:2500},
-        {id:'voidborn',name:'🌌 Voidborn Assassin',desc:'Assassin kehampaan ungu gelap. ATK +18%, CRIT +8%.',price:4000},
+        {id:'assassin',name:'🌑 Assassin Kagekiri',desc:'Jubah assassin gelap + katana ungu. ATK +12%, CRIT +5%. Skill: 🌑 Shadow Cross Fang.',price:1500,skillId:'skin_shadow_cross_fang'},
+        {id:'celestial',name:'🌟 Celestial Knight',desc:'Zirah putih-emas-cyan Celestial. DEF +12%, HP +12%. Skill: 🌟 Celestial Judgment (+8% HP).',price:2500,skillId:'skin_celestial_judgment'},
+        {id:'voidborn',name:'🌌 Voidborn Assassin',desc:'Assassin kehampaan ungu gelap. ATK +18%, CRIT +8%. Skill: 🌌 Void Eclipse Rift.',price:4000,skillId:'skin_void_eclipse_rift'},
       ];
       state.permSkins=state.permSkins||{};
       body.innerHTML = `<img src="${TOP_LOGOS.skin}" style="width:100%;height:150px;object-fit:cover;border-radius:14px;border:2px solid #b45309">
         <p class="tm-sub" style="margin:8px 0">Diamond kamu: <b>${state.gems}💎</b> • Skin terpasang: <b>${state.equippedPermSkin||'tidak ada'}</b>. Sekali beli permanen, bisa ganti/lepas kapan saja.</p>`
         + SKINS.map(sk=>{ const owned=!!state.permSkins[sk.id]; const eq=state.equippedPermSkin===sk.id;
-          return `<div class="tm-row"><div class="grow"><b>${sk.name}</b><p>${sk.desc}</p><p><b style="color:#fde68a">${owned?'✅ Permanen milikmu':'💎 '+sk.price+' Diamond'}</b></p></div>
+          return `<div class="tm-row"><img src="${PERM_SKIN_URIS[sk.id].thumb}" alt="${sk.name}" style="width:44px;height:66px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid ${eq?'#facc15':'#475569'};flex-shrink:0"><div class="grow"><b>${sk.name}</b><p>${sk.desc}</p><p><b style="color:#fde68a">${owned?'✅ Permanen milikmu':'💎 '+sk.price+' Diamond'}</b></p></div>
           ${owned?`<button class="btn-sm ${eq?'':'gold'}" data-skin-eq="${sk.id}">${eq?'Lepas':'Pasang'}</button>`
-                 :`<button class="btn-sm gold" data-skin-buy="${sk.id}">Beli Permanen</button>`}</div>`;}).join('');
+                 :`<div style="display:flex;flex-direction:column;gap:6px"><button class="btn-sm" data-skin-demo="${sk.id}">▶ Demo 60 dtk</button><button class="btn-sm gold" data-skin-buy="${sk.id}">Beli Permanen</button></div>`}</div>`;}).join('')
+        + '<p class="tm-sub" style="margin:8px 0">▶ Demo: coba skin + skill khasnya 60 detik di arena (skill masuk slot 1 bar). Demo tidak memberi kepemilikan dan tidak tersimpan.</p>';
+      body.querySelectorAll('[data-skin-demo]').forEach(btn=>btn.addEventListener('click',()=>{
+        const sk=SKINS.find(x=>x.id===btn.dataset.skinDemo); if(!sk)return;
+        if(!demoPermSkinId) demoPrevBar=[...state.equippedBar];
+        demoPermSkinId=sk.id; demoPermSkinUntil=Date.now()+60000;
+        state.equippedBar=[sk.skillId,...demoPrevBar.filter(id=>id!==sk.skillId)].slice(0,4);
+        state.skillCds[sk.skillId]=0;
+        document.getElementById('topMenuModal').classList.remove('open');
+        const s2=calcStats(); state.hero.maxHp=s2.maxHp; state.hero.hp=Math.min(state.hero.hp,s2.maxHp);
+        toast('▶ DEMO '+sk.name+' 60 detik — skill khasnya di slot 1, lawan Orc untuk melihatnya!');
+        updateUI();
+      }));
       body.querySelectorAll('[data-skin-buy]').forEach(btn=>btn.addEventListener('click',()=>{
         const sk=SKINS.find(x=>x.id===btn.dataset.skinBuy); if(!sk||state.permSkins[sk.id])return;
         if(state.gems<sk.price){toast('💎 Diamond kurang — '+sk.name+' = '+sk.price+'💎 (punya '+state.gems+').');return;}
-        state.gems-=sk.price; state.permSkins[sk.id]=true; state.equippedPermSkin=sk.id;
+        state.gems-=sk.price; state.permSkins[sk.id]=true; state.equippedPermSkin=sk.id; demoPermSkinId=null; demoPermSkinUntil=0; demoPrevBar=null;
         SFX.victory(); toast('✨ Skin Permanen '+sk.name+' terpasang selamanya!');
         saveGame(); updateUI(); openTopMenu('skin');
       }));
       body.querySelectorAll('[data-skin-eq]').forEach(btn=>btn.addEventListener('click',()=>{
         const id=btn.dataset.skinEq;
+        demoPermSkinId=null; demoPermSkinUntil=0; if(demoPrevBar){state.equippedBar=demoPrevBar;demoPrevBar=null;}
         state.equippedPermSkin = state.equippedPermSkin===id ? null : id;
         toast(state.equippedPermSkin?'✨ Skin Permanen terpasang!':'Skin Permanen dilepas.');
         saveGame(); updateUI(); openTopMenu('skin');
@@ -11949,7 +12414,7 @@
       updateAutoBtn();
       saveGame();
     })();
-    setInterval(saveGame, 5000);
+    setInterval(updateBattleStoneBadge, 1000); setInterval(saveGame, 5000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
     window.addEventListener('beforeunload', saveGame);
     resizeCanvas();
