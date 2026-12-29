@@ -2208,7 +2208,12 @@
   body.boss-fight #btnBossTop,
   body.boss-fight .starter-buy-under-boss{display:none !important}
   body.boss-fight .arena-wrap{flex:1 1 auto !important;min-height:0 !important;border-bottom:none !important}
-  body.boss-fight .boss-hud-bar{top:10px !important}
+  body.boss-fight .boss-hud-bar{top:8px !important;left:16% !important;right:16% !important;padding:3px 8px 4px !important;border-radius:10px !important;opacity:.94}
+  body.boss-fight #bhbName{font-size:11px !important}
+  body.boss-fight .bhb-track{height:10px !important}
+  body.boss-fight #bhbSkills{display:none !important}
+  body.boss-fight .bhb-timer{font-size:9px !important;padding:0 6px !important}
+  body.boss-fight #bhbHpText{font-size:9px !important}
   body.boss-fight .orb-strip{padding:18px 14px calc(10px + env(safe-area-inset-bottom)) !important;gap:12px !important}
   body.boss-fight .orb{width:64px !important;height:64px !important}
   body.boss-fight .skill-hex{width:56px;height:64px}
@@ -4261,7 +4266,7 @@
     passiveEquipped: ['rune_api', 'rune_jiwa', 'rune_baja'],
     autoBattle: { advance: true, hematMp: false, autoPotion: true },
     wardrobe: {}, wardrobeUnlocked: {}, profileAvatar: 'hero', // 'hero' | 'pet:fox|tiger|wolf'
-    battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, advKeys: 0, petEssence: 0, advDaily: {date:'',used:0}, dragonDaily: {date:'',used:0}, mailClaimed: {}, noticeRead: {}, dailyTasks: null, signinDate: '', signinDays: 0, permSkins: {}, equippedPermSkin: null, gearUpgrade: null, // Battle Stone: maju lane -1, check-in harian +20
+    battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, advKeys: 0, advUnlocked: {}, petEssence: 0, advDaily: {date:'',used:0}, dragonDaily: {date:'',used:0}, mailClaimed: {}, noticeRead: {}, dailyTasks: null, signinDate: '', signinDays: 0, permSkins: {}, equippedPermSkin: null, gearUpgrade: null, // Battle Stone: maju lane -1, check-in harian +20
     gear: {},
     hero: {
       x: 110,
@@ -4633,7 +4638,7 @@
         gameSpeed: state.gameSpeed,
         autoSellWeak: state.autoSellWeak,
         mythRelics: state.mythRelics,
-        bestMythPhase: state.bestMythPhase || {},
+        bestMythPhase: state.bestMythPhase || {}, advUnlocked: state.advUnlocked || {},
         fightTokens: state.fightTokens || 0, advKeys: state.advKeys||0, petEssence: state.petEssence||0, advDaily: state.advDaily||{date:'',used:0}, dragonDaily: state.dragonDaily||{date:'',used:0}, mailClaimed: state.mailClaimed||{}, noticeRead: state.noticeRead||{}, dailyTasks: state.dailyTasks||null, signinDate: state.signinDate||'', signinDays: state.signinDays||0, permSkins: state.permSkins||{}, equippedPermSkin: state.equippedPermSkin||null, gearUpgrade: state.gearUpgrade||null,
         mythClears: state.mythClears,
         skillLevels: state.skillLevels,
@@ -4737,6 +4742,7 @@
       if (p.bestMythPhase && typeof p.bestMythPhase === 'object') state.bestMythPhase = p.bestMythPhase;
       if (typeof p.fightTokens === 'number') state.fightTokens = Math.max(0, p.fightTokens|0);
       if (typeof p.advKeys === 'number') state.advKeys = Math.max(0, p.advKeys|0);
+      if (p.advUnlocked && typeof p.advUnlocked === 'object') state.advUnlocked = p.advUnlocked;
       if (typeof p.petEssence === 'number') state.petEssence = Math.max(0, p.petEssence|0);
       if (p.advDaily && typeof p.advDaily==='object') state.advDaily = {date:p.advDaily.date||'', used:Math.max(0,p.advDaily.used|0)};
       if (p.dragonDaily && typeof p.dragonDaily==='object') state.dragonDaily = {date:p.dragonDaily.date||'', used:Math.max(0,p.dragonDaily.used|0)};
@@ -5169,6 +5175,7 @@
   }
 
   function spawnWave(isBoss = false) {
+    if (isStoneStandby()) { enterStoneStandby(); updateUI(); return; }
     const ch = CHAPTERS[state.chapterIdx];
     state.bossActive = isBoss;
     const w = canvasWidth || 400;
@@ -5680,6 +5687,7 @@
   }
 
   function castActiveSkill(skillId) {
+    if (isStoneStandby()) { toast('🪨 STANDBY — Battle Stone habis, hero tidak bertarung. Isi Stone dulu (check-in / beli / refill).'); return false; }
     ensureAudio();
     const sk = SKILLS.find(s => s.id === (skillId || state.equippedSkillId)) || SKILLS[0];
     if (sk.skin && activePermSkinId() !== sk.skin) {
@@ -6434,7 +6442,28 @@
 
   // ===== BATTLE STONE (Tatang 29 Des): check-in harian, habis = tidak bisa maju =====
   const BSTONE_MAX = 99, BSTONE_CHECKIN = 20, BSTONE_BUY_GEMS = 20, BSTONE_BUY_AMT = 20;
-  function updateBattleStoneBadge() { const el = document.getElementById('uiHexCount'); if (el) { const n = state.battleStones || 0; el.textContent = n > 0 ? '🪨 ' + n : '🪨 0 STANDBY'; el.style.background = n > 0 ? '' : '#7f1d1d'; el.style.color = n > 0 ? '' : '#fecaca'; el.title = n > 0 ? 'Battle Stone — berkurang 1 tiap maju Lane dungeon' : 'Battle Stone habis — posisi STANDBY, farming Lane ini, tidak bisa maju'; } }
+  function updateBattleStoneBadge() { const el = document.getElementById('uiHexCount'); if (el) { const n = state.battleStones || 0; el.textContent = n > 0 ? '🪨 ' + n : '🪨 0 STANDBY'; el.style.background = n > 0 ? '' : '#7f1d1d'; el.style.color = n > 0 ? '' : '#fecaca'; el.title = n > 0 ? 'Battle Stone — berkurang 1 tiap maju Lane dungeon' : 'Battle Stone habis — STANDBY di area belakang, tidak melawan Orc'; } }
+  // STANDBY sungguhan (Tatang 29 Des 20:03): Stone habis = hero balik
+  // ke area belakang, TIDAK melawan Orc dungeon sama sekali (bukan
+  // farming lane yang sama). Mode khusus Adventure/Ujian Naga/Mitologi/
+  // Tantangan Harian tidak ikut berhenti — itu bukan dungeon Orc.
+  function isSpecialFight() { return ['myth30','dragon25','myth','daily'].includes(state.bossStage); }
+  function isStoneStandby() { return (state.battleStones || 0) <= 0 && !isSpecialFight() && !state.pendingPortalMode; }
+  function enterStoneStandby() {
+    if (!isStoneStandby()) return false;
+    if (!state.battleStoneRefillAt) state.battleStoneRefillAt = Date.now() + 24 * 3600000;
+    const first = !state._stoneStandby;
+    state._stoneStandby = true;
+    state.isMarching = false;
+    state.hero.isRunning = false; state.hero.slashAnim = 0; state.hero.spinAnim = 0;
+    state.hero.bleedTimer = 0; state.hero.stunTimer = 0; state.hero.slowTimer = 0;
+    state.enemies = []; state.projectiles = []; state.pendingHits = [];
+    state.bossActive = false; state.bossUnlocked = false;
+    if (['mini','main','twin'].includes(state.bossStage)) state.bossStage = 'none';
+    if (first && state.gameStarted) toast('🪨 Battle Stone habis — STANDBY di area belakang. Tidak melawan Orc sampai Stone terisi (check-in / beli / refill 24 jam).');
+    updateBattleStoneBadge();
+    return true;
+  }
   function checkBattleStoneRefill() {
     if ((state.battleStones || 0) <= 0 && state.battleStoneRefillAt && Date.now() >= state.battleStoneRefillAt) {
       state.battleStones = BSTONE_CHECKIN; state.battleStoneRefillAt = 0;
@@ -6451,7 +6480,7 @@
     const rh = Math.floor(remainMs / 3600000), rm = Math.floor(remainMs % 3600000 / 60000);
     return `<div class="chapter-card" style="border-color:#f59e0b"><div>
       <div class="chapter-title">🪨 Battle Stone: ${state.battleStones || 0}</div>
-      <div class="chapter-meta">Maju ke Lane berikutnya memakai 1 Battle Stone. Habis = tidak bisa maju, farming lane ini. Check-in harian +${BSTONE_CHECKIN}, beli ${BSTONE_BUY_AMT} = ${BSTONE_BUY_GEMS}💎, atau tunggu refill 24 jam${remainMs ? ` (sisa ${rh}j ${rm}m)` : ''}.</div>
+      <div class="chapter-meta">Maju ke Lane berikutnya memakai 1 Battle Stone. Habis = STANDBY di area belakang, tidak melawan Orc. Check-in harian +${BSTONE_CHECKIN}, beli ${BSTONE_BUY_AMT} = ${BSTONE_BUY_GEMS}💎, atau tunggu refill 24 jam${remainMs ? ` (sisa ${rh}j ${rm}m)` : ''}.</div>
       </div><div style="display:flex;flex-direction:column;gap:5px">
       <button class="btn-sm gold" id="btnBStoneCheckin" ${claimed ? 'disabled' : ''}>${claimed ? '✅ Check-in' : '📅 Check-in +' + BSTONE_CHECKIN}</button>
       <button class="btn-sm" id="btnBStoneBuy">🪨 Beli +${BSTONE_BUY_AMT} (${BSTONE_BUY_GEMS}💎)</button></div></div>`;
@@ -7047,11 +7076,11 @@
         // Afterimage persis Assassin: frame wind-up di belakang frame
         // tebas, alpha 0.28, geser -12, shadow ungu blur 14.
         ctx.save(); ctx.globalAlpha = 0.28; ctx.shadowColor = '#9333ea'; ctx.shadowBlur = 14;
-        ctx.drawImage(img, -drawW * 0.48 - 12, -drawH + 6, drawW, drawH); ctx.restore();
+        ctx.drawImage(img, -drawW * 0.48 - 12, -drawH + 11, drawW, drawH); ctx.restore();
       }
       const useArmRig = !_perm && !useRun && (!isCastingSkill || _assassinSlash) && spriteSet.rig_body.complete && spriteSet.rig_body.naturalWidth > 0 && spriteSet.rig_arm.complete && spriteSet.rig_arm.naturalWidth > 0;
       if (useArmRig) {
-        const dx = -drawW * 0.48, dy = -drawH + 6;
+        const dx = -drawW * 0.48, dy = -drawH + 11;
         // Layer 1: Badan, kepala, syal & kaki diam tegak
         ctx.drawImage(spriteSet.rig_body, dx, dy, drawW, drawH);
         // Layer 2: Lengan kanan + katana berputar di sendi bahu/siku
@@ -7063,7 +7092,7 @@
         ctx.drawImage(spriteSet.rig_arm, -drawW * HERO_RIG_PIVOT.x, -drawH * HERO_RIG_PIVOT.y, drawW, drawH);
         ctx.restore();
       } else if (!_perm) {
-        ctx.drawImage(img, -drawW * 0.48, -drawH + 6, drawW, drawH);
+        ctx.drawImage(img, -drawW * 0.48, -drawH + 11, drawW, drawH);
       }
       ctx.restore();
     } else {
@@ -7276,7 +7305,7 @@
   function drawMythFullbody(e, img, drawW, drawH, time, walking) {
     const id = String(e.bossKey || '').replace('myth30_', '');
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-    const X = f => -drawW * 0.5 + f * drawW, Y = f => -drawH + 6 + f * drawH;
+    const X = f => -drawW * 0.5 + f * drawW, Y = f => -drawH + 11 + f * drawH;
     const slice = (fx, fy, fw, fh, dx, dy) => { if (fw > 0 && fh > 0) ctx.drawImage(img, fx * iw, fy * ih, fw * iw, fh * ih, X(fx) + dx, Y(fy) + dy, fw * drawW, fh * drawH); };
     e._walkBlend = (e._walkBlend || 0) + ((walking ? 1 : 0) - (e._walkBlend || 0)) * 0.14;
     const blend = e._walkBlend;
@@ -7479,7 +7508,7 @@
     const deathP = dying ? Math.max(0, Math.min(1, 1 - (e.deadTimer || 0) / 0.45)) : 0;
     ctx.save();
     if (dying) ctx.globalAlpha = 1 - deathP;
-    ctx.translate(e.x + lunge + recoil + deathP * 16, groundY - bob + deathP * 10);
+    ctx.translate(e.x + lunge + recoil + deathP * 16, groundY - (isBoss ? bob * 0.25 : bob) + deathP * 10);
     if (dying) ctx.rotate(deathP * 0.85);
 
     // Pulsing menacing ground aura ring for Bosses
@@ -7542,7 +7571,7 @@
     const shScale = Math.max(0.55, 1 - bob * 0.016);
     ctx.fillStyle = 'rgba(0,0,0,0.48)';
     ctx.beginPath();
-    ctx.ellipse(0, bob + 3, (isBoss ? 48 : 26) * shScale, (isBoss ? 11 : 7) * shScale, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, (isBoss ? bob * 0.25 : bob) + 4, (isBoss ? 72 : 26) * shScale, (isBoss ? 14 : 7) * shScale, 0, 0, Math.PI * 2);
     ctx.fill();
     // Arena ambient rim glow reflected on the floor beneath each fighter
     const chGlow = CHAPTERS[state.chapterIdx];
@@ -7577,7 +7606,7 @@
             ? e.kind
             : 'goblin';
     const img = isHit && FLASH_CANVASES[spriteKey] ? FLASH_CANVASES[spriteKey] : SPRITES[spriteKey];
-    const drawH = isBoss ? (e.isMiniBoss ? 124 : e.isTwinBoss ? 136 : 142) : e.kind === 'bull_minion' ? 76 : e.kind === 'electric_minion' ? 70 : e.kind === 'orc_brute' ? 104 : e.kind === 'orc_archer' ? 92 : e.kind === 'knight' ? 88 : e.kind === 'goblin_shield' ? 82 : 76;
+    const drawH = isBoss ? (e.isMythBoss ? 198 : e.isMiniBoss ? 158 : e.isTwinBoss ? 174 : 188) : e.kind === 'bull_minion' ? 76 : e.kind === 'electric_minion' ? 70 : e.kind === 'orc_brute' ? 104 : e.kind === 'orc_archer' ? 92 : e.kind === 'knight' ? 88 : e.kind === 'goblin_shield' ? 82 : 76;
     if (img && (img.naturalWidth || img.width)) {
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
@@ -7639,12 +7668,12 @@
           ctx.save();
           ctx.globalAlpha = (0.14 + (2 - gi) * 0.08) * (0.4 + 0.6 * spinSpeed);
           ctx.scale((gc >= 0 ? 1 : -1) * (minW + (1 - minW) * Math.abs(gc)), 1);
-          ctx.drawImage(img, -drawW / 2, -drawH + 6, drawW, drawH);
+          ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
           ctx.restore();
         });
         ctx.save();
         ctx.scale(spinScaleX, 1);
-        ctx.drawImage(img, -drawW / 2, -drawH + 6, drawW, drawH);
+        ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
         ctx.restore();
 
         // Centrifugal horizontal speed-blur ribbons across waist/shoulders at peak RPM
@@ -7669,7 +7698,7 @@
         const splitY = 0.59;
         const armSplitX = 0.40; // weapon/front arm extends on the left side facing hero
         const overlapY = 0.12;  // generous overlap eliminates any hip seam during rotation
-        const srcSplit = ih * splitY, dstSplit = -drawH + 6 + drawH * splitY;
+        const srcSplit = ih * splitY, dstSplit = -drawH + 11 + drawH * splitY;
         // 1. Bracing lower legs leaning naturally with the lunge
         ctx.save();
         ctx.translate(0, 6);
@@ -7704,7 +7733,7 @@
         const dstOverlap = drawH * 0.08;
         const legSwing = -Math.sin(phaseW) * (isBoss ? 0.17 : 0.15);
         const torsoSway = Math.sin(phaseW) * (isBoss ? 0.022 : 0.018);
-        const srcSplit = ih * splitY, dstSplit = -drawH + 6 + drawH * splitY;
+        const srcSplit = ih * splitY, dstSplit = -drawH + 11 + drawH * splitY;
         // Draw legs first BEHIND upper pelvis so the hip never shows a gap!
         const lift0 = Math.pow(Math.max(0, Math.cos(phaseW)), 1.6) * (isBoss ? 4.6 : 2.8);
         const lift1 = Math.pow(Math.max(0, -Math.cos(phaseW)), 1.6) * (isBoss ? 4.6 : 2.8);
@@ -7726,7 +7755,7 @@
           -drawW / 2, -drawH * splitY, drawW, drawH * splitY + dstOverlap);
         ctx.restore();
       } else {
-        ctx.drawImage(img, -drawW / 2, -drawH + 6, drawW, drawH);
+        ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
       }
       ctx.restore();
     }
@@ -8147,6 +8176,14 @@
       document.getElementById('uiTickerText').textContent = TICKER_MESSAGES[state.tickerIdx];
     }
 
+    // Battle Stone: refill 24 jam dicek tiap frame; habis = standby total.
+    checkBattleStoneRefill();
+    if (isStoneStandby()) enterStoneStandby();
+    else if (state._stoneStandby && (state.battleStones || 0) > 0) {
+      state._stoneStandby = false;
+      if (state.gameStarted) toast('🪨 Battle Stone terisi — ketuk hexagon ⚔️ untuk maju melawan Orc lagi!');
+      updateBattleStoneBadge();
+    }
     // Scheduled skill hits (game-time, respects hitstop/speed/pause)
     for (let i = state.pendingHits.length - 1; i >= 0; i--) {
       const ph = state.pendingHits[i];
@@ -8190,7 +8227,7 @@
     // Companion Yuki rubah putih: follow-lag + spirit attack every 4s (60% ATK)
     const _actPet = getActivePet();
     if (_actPet) {
-      const targetCompX = Math.min(115, canvasWidth * 0.27) - 46;
+      const targetCompX = Math.max(24, (state.hero.x || Math.min(115, canvasWidth * 0.27)) - 42);
       state.compX += (targetCompX - state.compX) * (1 - Math.exp(-3.2 * dt));
       if (state.compLunge > 0) state.compLunge = Math.max(0, state.compLunge - dt * 2.6);
       if (state.compTimer2 === undefined) state.compTimer2 = _actPet.def.skills.a2.cd;
@@ -8222,9 +8259,12 @@
       }
     }
 
-    // Combat AI
-    const heroX = Math.min(115, canvasWidth * 0.27);
-    state.hero.x = heroX;
+    // Combat AI — STANDBY: hero balik ke area belakang (kiri), diam.
+    const _targetHeroX = isStoneStandby() ? Math.max(46, canvasWidth * 0.13) : Math.min(115, canvasWidth * 0.27);
+    if (!state.hero.x) state.hero.x = _targetHeroX;
+    state.hero.x += (_targetHeroX - state.hero.x) * (1 - Math.exp(-3.5 * dt));
+    if (Math.abs(_targetHeroX - state.hero.x) < 0.5) state.hero.x = _targetHeroX;
+    const heroX = state.hero.x;
     const alive = state.enemies.filter(e => e.hp > 0);
 
     if (state.pendingPortalMode && state.portal) {
@@ -8252,7 +8292,7 @@
               } else if ((state.battleStones || 0) <= 0) {
                 if (!state.battleStoneRefillAt) state.battleStoneRefillAt = Date.now() + 24 * 3600000;
                 const _rh = Math.ceil((state.battleStoneRefillAt - Date.now()) / 3600000);
-                toast(`🪨 Battle Stone habis — tidak bisa maju Lane. Beli di Adventure, check-in harian, atau tunggu refill 24 jam (sisa ~${_rh} jam). Farming Lane ${state.stageNum}.`);
+                toast(`🪨 Battle Stone habis — STANDBY di area belakang, tidak melawan Orc. Beli/check-in, atau tunggu refill 24 jam (sisa ~${_rh} jam).`);
                 saveGame();
               } else if (state.stageNum < MAX_LANES) {
                 state.battleStones -= 1; updateBattleStoneBadge(); toast('🪨 Battle Stone -1 (sisa ' + state.battleStones + ')');
@@ -9219,6 +9259,16 @@
 
     // Draw hero & enemies
     drawHero(heroX, groundY, t);
+    if (isStoneStandby() && state.gameStarted) {
+      ctx.save();
+      ctx.font = '900 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const _sbTxt = '🪨 STANDBY — Stone habis';
+      const _sbW = ctx.measureText(_sbTxt).width + 18;
+      ctx.fillStyle = 'rgba(69,10,10,0.88)'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(heroX - _sbW / 2, groundY - 132, _sbW, 20, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fecaca'; ctx.fillText(_sbTxt, heroX, groundY - 121.5);
+      ctx.restore();
+    }
     if (state.companion.active) drawCompanion(groundY, t);
     state.enemies.forEach(e => {
       if (e.hp > 0 || (e.deadTimer || 0) > 0) drawEnemy(e, groundY, t);
@@ -10299,6 +10349,7 @@
   }
   document.getElementById('btnBossTop').addEventListener('click', () => {
     ensureAudio();
+    if (isStoneStandby()) { enterStoneStandby(); toast('🪨 STANDBY — Battle Stone habis, tidak bisa melawan Boss/Orc. Isi Stone dulu.'); return; }
     if (state.bossActive) {
       toast('Boss sudah aktif!');
       return;
@@ -10483,8 +10534,7 @@
     const titleEl = document.getElementById('uiMissionTitle');
     const progEl = document.getElementById('uiMissionProg');
     const rewEl = document.getElementById('uiMissionReward');
-    const hexBadge = document.getElementById('uiHexCount');
-    if (hexBadge) { hexBadge.textContent = '🪨 ' + (state.battleStones || 0); hexBadge.title = 'Battle Stone — berkurang 1 tiap maju Lane dungeon'; }
+    updateBattleStoneBadge();
 
     // Live cooldown overlay on the Golden Hexagon button
     const hexBtnEl = document.getElementById('btnHexAction');
@@ -10633,8 +10683,14 @@
       if (gearView) gearView.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       const _wasMarching = state.isMarching;
+      if (isStoneStandby()) {
+        enterStoneStandby();
+        toast('🪨 STANDBY — Battle Stone habis, hero di area belakang dan tidak melawan Orc. Isi Stone: check-in / beli / refill 24 jam.');
+        return;
+      }
       if (!state.isMarching) {
         state.isMarching = true;
+        if (!state.enemies.some(e => e.hp > 0) && !state.pendingPortalMode && !isSpecialFight()) spawnWave(false);
         toast('Hero maju menyerang!');
       }
       try { if (typeof syncKagekiriOst === 'function') syncKagekiriOst(); } catch (e) {}
@@ -11330,7 +11386,8 @@
   ADV30_BOSSES.forEach(b=>{ const k='myth30_'+b.id; SPRITE_URIS[k]=ADV30_FULL_URIS[b.id]; const img=new Image(); img.onload=()=>{ try{const fc=document.createElement('canvas');fc.width=img.naturalWidth;fc.height=img.naturalHeight;const c=fc.getContext('2d');c.drawImage(img,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#fff';c.fillRect(0,0,fc.width,fc.height);FLASH_CANVASES[k]=fc;}catch(e){} }; img.src=ADV30_FULL_URIS[b.id]; SPRITES[k]=img; });
   let adv30Sel='zeus';
   function adv30Best(id){ return (state.bestMythPhase&&state.bestMythPhase[id])||0; }
-  function adv30Unlocked(idx){ return idx===0 || adv30Best(ADV30_BOSSES[idx-1].id)>=30; }
+  function adv30Unlocked(idx){ return idx===0 || adv30Best(ADV30_BOSSES[idx-1].id)>=30 || !!(state.advUnlocked&&state.advUnlocked[ADV30_BOSSES[idx].id]); }
+  function unlockAdvPath(idx){ const b=ADV30_BOSSES[idx]; if(!b||adv30Unlocked(idx)) return; ensureDailyState(); if((state.advKeys||0)>0){ state.advKeys--; } else if(state.gems>=500){ state.gems-=500; } else { toast('🔑 Butuh 1 Kunci / 500💎 untuk membuka jalur '+b.zone+'.'); return; } state.advUnlocked=state.advUnlocked||{}; state.advUnlocked[b.id]=true; toast('🔓 Jalur '+b.zone+' terbuka permanen!'); saveGame(); updateUI(); renderMythModal(); }
   function adv30Stats(b,phase){ const ms=Math.floor(phase/5); return {hp:Math.round(b.baseHp*Math.pow(1.28,phase-1)*Math.pow(1.20,ms)), atk:Math.round(b.baseAtk*Math.pow(1.18,phase-1)*Math.pow(1.10,ms))}; }
   function renderMythModal(){
     state.mythRelics=state.mythRelics||{kitsune:0,phoenix:0,dragon:0};
@@ -11347,10 +11404,12 @@
           <div class="adv30-sub">${b.myth} • ${b.element}<br>Skill: <b>${b.skill}</b><br>Drop: ${b.drop} • +1 Relic ${b.relicKey}<br>x1 HP ${fmt(st.hp)} ATK ${fmt(st.atk)} • Duel lanjut otomatis x1→x30<br>Hadiah tiap menang: 🪙 Gold + 💎 Diamond + 🎟️ Fight Token (punya: ${state.fightTokens||0}) ${best?'• Best x'+best:''}<br>Masuk hari ini: <b>${entryInfo('adv').used}/5 gratis</b> • 🔑 Kunci: <b>${state.advKeys||0}</b></div>
         </div></div>
         <button class="btn-sm gold" id="btnAdv30Fight" style="width:100%;margin-top:8px;padding:12px" ${un?'':'disabled'}>${un?'⚔️ LAWAN '+b.name.toUpperCase()+' — MULAI x1':'🔒 Menang x30 lawan '+ADV30_BOSSES[idx-1].name+' dulu (Best x'+adv30Best(ADV30_BOSSES[idx-1].id)+'/30)'}</button>
+        ${un?'':`<button class="btn-sm gold" id="btnUnlockAdv" style="width:100%;margin-top:6px;padding:11px">🔑 Buka Jalur ${b.zone} — 1 Kunci / 500💎</button>`}
         <button class="btn-sm" id="btnBuyKeyAdv" style="width:100%;margin-top:6px;padding:10px">🔑 Beli Kunci — 500💎 (punya ${state.advKeys||0})</button>`;
     wrap.querySelector('#btnCloseMyth').addEventListener('click',()=>document.getElementById('mythModal').classList.remove('open'));
     wrap.querySelectorAll('[data-adv30]').forEach(el=>el.addEventListener('click',()=>{ensureAudio();adv30Sel=el.dataset.adv30;renderMythModal();}));
     const fb=wrap.querySelector('#btnAdv30Fight'); if(fb) fb.addEventListener('click',()=>{ensureAudio();startMyth30Battle(b.id);});
+    const uk=wrap.querySelector('#btnUnlockAdv'); if(uk) uk.addEventListener('click',()=>{ensureAudio();unlockAdvPath(idx);});
     const bk=wrap.querySelector('#btnBuyKeyAdv'); if(bk) bk.addEventListener('click',()=>{ensureAudio();buyAdvKey(()=>renderMythModal());});
   }
   function spawnMyth30Phase(){
