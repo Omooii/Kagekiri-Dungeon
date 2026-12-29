@@ -4998,38 +4998,39 @@
             { id:'storm_aura', name:'⚡ Storm Aura', desc:'counter petir & regen', counterChance:0.24, regenPct:0.0032, thornsPct:0.014 },
           ]},
         myth30_zeus: { actives: [
-            { id:'storm_hammer', name:'🔨 Storm Hammer Drop', mult:3.6, pctHp:0.02, cd:5.0, cdLeft:2.0, telegraph:0.7, color:'#38bdf8', effect:'slam', stun:0.6 },
-            { id:'thunder_judgment', name:'⚡ Thunder Judgment', mult:4.6, pctHp:0.032, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#fde047', effect:'pierce', multi:3, stun:0.5 },
+            { id:'hammer', name:'🔨 Palu Besar Berlapis Petir', mult:3.6, pctHp:0.02, cd:5.0, cdLeft:2.0, telegraph:0.7, color:'#7ce7ff', effect:'lightning_hammer', stun:0.6 },
+            { id:'sbolt', name:'⚡ Thunder Judgment', mult:4.6, pctHp:0.032, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#e0f2fe', effect:'sky_bolt', multi:3, stun:0.5 },
             { id:'storm_aegis', name:'🛡️ Storm Aegis', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#bae6fd', effect:'bulwark', shieldPct:0.07, healPct:0.025, haste:true } ],
           passives: [ { id:'olympus', name:'⚡ Olympus Storm', desc:'counter petir & crit resist', counterChance:0.24, critResist:25 },
                       { id:'godking', name:'👑 God King', desc:'phase armor & regen', phaseDr:1.0, regenPct:0.0028 } ] },
         myth30_anubis: { actives: [
-            { id:'sand_slash', name:'🏜️ Sandstorm Slash', mult:3.2, pctHp:0.018, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#2dd4bf', effect:'heavy', bleed:true },
-            { id:'scales_doom', name:'⚖️ Scales of Doom', mult:4.4, pctHp:0.03, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#fbbf24', effect:'slam', mpDrain:30 },
+            { id:'tornado', name:'🌪 Angin Topan Pasir', mult:3.2, pctHp:0.018, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#fbbf24', effect:'sand_tornado', multi:3, slowDur:2.5 },
+            { id:'quicksand', name:'⏳ Pasir Hisap (STUN)', mult:4.4, pctHp:0.03, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#d97706', effect:'quicksand_stun', stun:1.0, slowDur:3.0, mpDrain:30 },
             { id:'soul_shackle', name:'⛓️ Soul Shackle', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#5eead4', effect:'bulwark', shieldPct:0.07, healPct:0.03 } ],
           passives: [ { id:'death_guard', name:'⚱️ Death Guardian', desc:'thorns jiwa & phase armor', thornsPct:0.016, phaseDr:0.9 },
                       { id:'soul_regen', name:'👻 Soul Harvest', desc:'regen & enrage', regenPct:0.003, enrage:0.35 } ] },
         myth30_orochi: { actives: [
-            { id:'venom_flame', name:'🐍 Eightfold Venom Flame', mult:3.4, pctHp:0.02, cd:5.0, cdLeft:2.0, telegraph:0.65, color:'#4ade80', effect:'pierce', multi:3, bleed:true },
-            { id:'spirit_thorn', name:'🌿 Spirit Thorn Field', mult:4.2, pctHp:0.03, cd:8.0, cdLeft:4.4, telegraph:0.9, color:'#22c55e', effect:'slam', slowDur:3.0, stun:0.6 },
-            { id:'coil_bind', name:'🌀 Venom Coil Bind', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#86efac', effect:'bulwark', shieldPct:0.065, healPct:0.03 } ],
+            { id:'vflame', name:'🔥 Eightfold Venom Flame', mult:3.4, pctHp:0.02, cd:5.0, cdLeft:2.0, telegraph:0.65, color:'#34d399', effect:'flame_fan', multi:3, bleed:true },
+            { id:'thorn', name:'🌵 Spirit Thorn Field', mult:4.2, pctHp:0.03, cd:8.0, cdLeft:4.4, telegraph:0.9, color:'#a855f7', effect:'thorn_ground', slowDur:3.0, stun:0.6 },
+            { id:'ult_heads', name:'🐉🔥 ULTIMATE: Semburan Api Semua Kepala', mult:4.8, pctHp:0.034, cd:12.0, cdLeft:7.0, telegraph:1.0, color:'#f97316', effect:'orochi_ult', multi:4, bleed:true } ],
           passives: [ { id:'eight_heads', name:'🐍 Eight Heads', desc:'regen deras & counter', regenPct:0.004, counterChance:0.18 },
                       { id:'venom_skin', name:'☠️ Venom Skin', desc:'thorns racun', thornsPct:0.018, critResist:20 } ] },
         myth30_cerberus: { actives: [
             { id:'hellfire_breath', name:'🔥 Triple Hellfire Breath', mult:3.5, pctHp:0.02, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#f97316', effect:'hellfire_breath', multi:3, bleed:true },
-            { id:'magma_howl', name:'🌋 Magma Howl', mult:4.5, pctHp:0.032, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#ef4444', effect:'slam', stun:0.7 },
-            { id:'inferno_fan', name:'🛡️ Inferno Guard', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#fdba74', effect:'bulwark', shieldPct:0.075, healPct:0.025, rage:true } ],
+            { id:'tribreath', name:'🔥☠️💨 Semburan 3 Kepala (Api/Gas/Angin)', mult:4.5, pctHp:0.032, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#4ade80', effect:'tri_breath', multi:3, bleed:true, slowDur:2.0 },
+            { id:'bite', name:'🦷 Menggigit Kuat', mult:3.8, pctHp:0.024, cd:6.5, cdLeft:3.2, telegraph:0.6, color:'#ef4444', effect:'jaw_bite', bleed:true },
+            { id:'roar', name:'📢 Meraung (STUN)', mult:2.6, pctHp:0.016, cd:10.0, cdLeft:5.5, telegraph:0.8, color:'#fb923c', effect:'roar_stun', stun:0.9 } ],
           passives: [ { id:'hell_hound', name:'🔥 Hell Hound', desc:'thorns api & enrage', thornsPct:0.02, enrage:0.4 },
                       { id:'three_heads', name:'🐺 Three Heads', desc:'phase armor & regen', phaseDr:0.9, regenPct:0.0028 } ] },
         myth30_fenrir: { actives: [
-            { id:'frost_claw', name:'❄️ Glacier Fang', mult:3.4, pctHp:0.02, cd:4.6, cdLeft:1.9, telegraph:0.55, color:'#7dd3fc', effect:'pierce', stun:0.5 },
-            { id:'ragnarok_howl', name:'🐺 Ragnarok Howl', mult:4.6, pctHp:0.033, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#38bdf8', effect:'slam', slowDur:3.5, freezeDur:1.6, stun:0.8 },
+            { id:'fbite', name:'🦷 Menggigit Taring Es', mult:3.4, pctHp:0.02, cd:4.6, cdLeft:1.9, telegraph:0.55, color:'#38bdf8', effect:'jaw_bite', stun:0.5, freezeDur:0.8 },
+            { id:'froar', name:'📢 Meraung (STUN)', mult:4.6, pctHp:0.033, cd:8.0, cdLeft:4.4, telegraph:0.95, color:'#67e8f9', effect:'roar_stun', slowDur:3.5, freezeDur:1.6, stun:0.9 },
             { id:'chain_lunge', name:'⛓️ Chain Guard', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.7, color:'#bae6fd', effect:'bulwark', shieldPct:0.07, healPct:0.025, haste:true } ],
           passives: [ { id:'frost_wolf', name:'❄️ Frost Wolf', desc:'dodge & counter es', dodgeBonus:12, counterChance:0.2 },
                       { id:'ragnarok', name:'🐺 Ragnarok', desc:'enrage & crit resist', enrage:0.45, critResist:22 } ] },
         myth30_medusa: { actives: [
-            { id:'jade_beam', name:'🐍 Venom Coil Bind', mult:3.3, pctHp:0.019, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#a3e635', effect:'pierce', bleed:true, slowDur:2.5 },
-            { id:'thorn_mire', name:'🌿 Thorn Mire Ground', mult:4.3, pctHp:0.031, cd:8.0, cdLeft:4.4, telegraph:0.9, color:'#65a30d', effect:'slam', slowDur:3.2, stun:0.7 },
+            { id:'coil', name:'🐍 Melilit Racun', mult:3.3, pctHp:0.019, cd:4.8, cdLeft:2.0, telegraph:0.6, color:'#4ade80', effect:'venom_coil', multi:3, bleed:true, slowDur:2.5 },
+            { id:'thorn', name:'🌵 Tanah Area Berduri', mult:4.3, pctHp:0.031, cd:8.0, cdLeft:4.4, telegraph:0.9, color:'#22c55e', effect:'thorn_ground', slowDur:3.2, stun:0.7 },
             { id:'petrify', name:'🗿 Petrifying Gaze', mult:0, pctHp:0, cd:11.5, cdLeft:7.0, telegraph:0.75, color:'#bef264', effect:'bulwark', shieldPct:0.07, healPct:0.03 } ],
           passives: [ { id:'snake_hair', name:'🐍 Snake Hair', desc:'counter & stun duri', counterChance:0.2, stunChance:0.18, stunDur:0.6 },
                       { id:'venom_queen', name:'☠️ Venom Queen', desc:'thorns racun & regen', thornsPct:0.018, regenPct:0.003 } ] },
@@ -7279,15 +7280,15 @@
       // Trot diagonal persis pet (kepala kiri, ekor kanan): kaki jauh
       // gelap di belakang badan, kaki dekat di depan, ekor lag fase.
       const G = id === 'fenrir'
-        ? { freq: 10.2, tailCut: 0.80, legTop: 0.62, front: [0.10, 0.34], rear: [0.60, 0.82], amp: 0.94 }
-        : { freq: 8.6, tailCut: 0.78, legTop: 0.60, front: [0.08, 0.36], rear: [0.56, 0.80], amp: 0.82 };
+        ? { freq: 9.4, tailCut: 0.80, legTop: 0.62, front: [0.10, 0.34], rear: [0.60, 0.82], amp: 0.94, lift: 6.2 }
+        : { freq: 8.2, tailCut: 0.78, legTop: 0.60, front: [0.08, 0.36], rear: [0.56, 0.80], amp: 0.82, lift: 5.5 };
       const phase = time * G.freq + e.phase;
       const bob = blend * (0.5 - 0.5 * Math.cos(phase * 2)) * 4.6 * G.amp + (1 - blend) * Math.sin(time * 2.6 + e.phase) * 0.9;
       ctx.save(); ctx.translate(0, -bob); ctx.rotate(blend * Math.sin(phase) * 0.026);
       ctx.scale(1 + blend * Math.cos(phase * 2) * 0.016, 1 - blend * Math.cos(phase * 2) * 0.016);
       const leg = (range, half, off, dark) => {
         const mid = (range[0] + range[1]) / 2, fx = half === 0 ? range[0] : mid, fw = (range[1] - range[0]) / 2 + 0.012;
-        const s = Math.sin(phase + off), lift = Math.max(0, s) * 5.2 * G.amp * blend;
+        const s = Math.sin(phase + off), lift = Math.pow(Math.max(0, s), 1.8) * G.lift * blend;
         ctx.save(); if (dark) ctx.globalAlpha = 0.88;
         ctx.translate(X(fx + fw / 2), Y(G.legTop - 0.02)); ctx.rotate(-s * 0.18 * G.amp * blend);
         ctx.translate(-X(fx + fw / 2), -Y(G.legTop - 0.02));
@@ -7317,36 +7318,37 @@
     if (id === 'medusa' || id === 'orochi') {
       // Ekor ular hidup: strip horizontal gelombang membesar ke bawah,
       // badan atas tetap tegak; idle gelombang pelan, jalan lebih besar.
-      const strips = 24, start = id === 'medusa' ? 0.46 : 0.52;
-      const amp = 2.5 + blend * 8.5, spd = 2.6 + blend * 2.6;
+      const strips = 24, start = id === 'medusa' ? 0.44 : 0.50;
+      const amp = (id === 'medusa' ? 3.0 + blend * 8.0 : 2.5 + blend * 6.5), spd = 2.6 + blend * 2.4;
       const sway = Math.sin(time * 2.2 + e.phase) * (1.2 + blend * 1.6);
       for (let i = 0; i < strips; i++) {
         const t = i / strips, sy = Math.floor(t * ih), sh = Math.ceil(ih / strips) + 1;
         const dy = Y(t), dh = drawH / strips + 1;
         const k = Math.max(0, (t - start) / (1 - start));
-        const dx = sway * (1 - k) + Math.sin(time * spd + e.phase - k * 4.4) * amp * k;
+        const dx = sway * (1 - k) + Math.sin(time * spd + e.phase - k * 4.4) * amp * Math.sin(k * Math.PI * 0.92);
         ctx.drawImage(img, 0, sy, iw, sh, -drawW / 2 + dx, dy, drawW, dh);
       }
       return;
     }
-    // Biped Zeus/Anubis: stride dua kaki berlawanan + torso sway,
-    // kaki menapak di lantai (grounded, tanpa zigzag).
-    const phase = e.walkPhase * 3.4 + e.phase;
-    const splitY = 0.62, overlap = ih * 0.08, dstOverlap = drawH * 0.08;
-    const srcSplit = ih * splitY, dstSplit = Y(splitY);
-    const swing = Math.sin(phase) * 0.17 * blend;
-    [[0, swing, Math.pow(Math.max(0, Math.cos(phase)), 1.6) * 4.6 * blend],
-     [1, -swing, Math.pow(Math.max(0, -Math.cos(phase)), 1.6) * 4.6 * blend]].forEach(([side, ang, lift]) => {
-      ctx.save(); const px = side === 0 ? -drawW * 0.13 : drawW * 0.13;
-      ctx.translate(px, dstSplit - lift); ctx.rotate(ang); ctx.translate(-px, 0);
-      ctx.drawImage(img, side * iw / 2, srcSplit - overlap * 0.4, iw / 2, ih - srcSplit + overlap * 0.4,
-        (side === 0 ? -drawW / 2 : 0), -dstOverlap * 0.4, drawW / 2, drawH * (1 - splitY) + dstOverlap * 0.4);
-      ctx.restore();
-    });
-    ctx.save(); ctx.translate(0, dstSplit);
-    ctx.rotate(Math.sin(phase) * 0.02 * blend + Math.sin(time * 2.4 + e.phase) * 0.008);
-    ctx.drawImage(img, 0, 0, iw, srcSplit + overlap, -drawW / 2, -drawH * splitY, drawW, drawH * splitY + dstOverlap);
-    ctx.restore();
+    // Biped Zeus/Anubis: jalan 3-kolom berbobot (file Animator v4) —
+    // kaki kiri/kanan angkat bergiliran pow1.8, kolom tengah utuh tanpa sobek.
+    const phase = time * 4.2 + e.phase;
+    const hip = 0.60, c1 = 0.40, c2 = 0.60, strips = 20;
+    const rawL = Math.sin(phase), rawR = Math.sin(phase + Math.PI);
+    const liftL = Math.pow(Math.max(0, rawL), 1.8) * 7.5 * blend;
+    const liftR = Math.pow(Math.max(0, rawR), 1.8) * 7.5 * blend;
+    const strideL = -Math.cos(phase) * 5.0 * blend, strideR = -Math.cos(phase + Math.PI) * 5.0 * blend;
+    const bodyBob = -Math.max(liftL, liftR) * 0.14 + Math.sin(time * 8.4 + e.phase) * 0.8 * blend + (1 - blend) * Math.sin(time * 2.6 + e.phase) * 1.4;
+    ctx.save(); ctx.translate(0, bodyBob); ctx.rotate(Math.sin(phase) * 0.012 * blend);
+    slice(0, 0, 1, hip + 0.03, 0, 0); ctx.restore();
+    for (let i = 0; i < strips; i++) {
+      const k0 = i / strips, km = (i + 0.5) / strips, w = km * km;
+      const fy = hip + k0 * (1 - hip), fh = (1 - hip) / strips + 0.012;
+      const midLift = Math.max(liftL, liftR) * 0.10, midDrift = (strideL + strideR) * 0.15;
+      slice(0, fy, c1 + 0.015, fh, strideL * w, -liftL * w + bodyBob * (1 - w));
+      slice(c2 - 0.015, fy, 1 - c2 + 0.015, fh, strideR * w, -liftR * w + bodyBob * (1 - w));
+      slice(c1 - 0.008, fy, c2 - c1 + 0.016, fh, midDrift * w, -midLift * w + bodyBob * (1 - w));
+    }
   }
   function drawEnemy(e, groundY, time) {
     const isBoss = e.kind === 'boss';
@@ -8661,6 +8663,15 @@
                     state.vfx.push({ type: 'impact_ring', x: heroX + 10, y: canvasHeight * 0.84 - 4, life: 0.65, maxLife: 0.65, color: '#ef4444' });
                     addBurst(heroX + 10, canvasHeight * 0.78, '#fb923c', isErupt ? 26 : 16);
                     addBurst(heroX + 10, canvasHeight * 0.82, '#fef08a', isErupt ? 14 : 8);
+                  } else if (['sand_tornado','quicksand_stun','tri_breath','jaw_bite','roar_stun','lightning_hammer','sky_bolt','venom_coil','thorn_ground','flame_fan','orochi_ult'].includes(sk.effect)) {
+                    // Skill 6 Boss Mitologi v4 (file Tatang): VFX khusus tiap boss
+                    const _life = sk.effect === 'orochi_ult' ? 1.15 : sk.effect === 'lightning_hammer' ? 1.0 : 0.88;
+                    state.skyFlash = { color: sk.color, alpha: 0.18, life: 0.24, maxLife: 0.24 };
+                    state.shake = Math.max(state.shake, sk.effect === 'orochi_ult' ? 11 : 8);
+                    e.atkDur = 0.62; e.atkAnim = 0.62;
+                    state.vfx.push({ type: sk.effect, x: heroX + 6, y: canvasHeight * 0.84, fromX: e.x - 30, life: _life, maxLife: _life, color: sk.color, seed: Math.random() * 100, radius: 84, dmg: 0, visualOnly: true });
+                    addBurst(heroX + 6, canvasHeight * 0.66, sk.color, 20);
+                    addBurst(e.x - 30, canvasHeight * 0.62, sk.color, 12);
                   } else {
                     state.vfx.push({ type: sk.effect === 'slam' || sk.effect === 'bash' ? 'impact_ring' : 'cross', x: heroX + 6, y: canvasHeight * 0.84 - (sk.effect === 'slam' ? 8 : 44), life: e.kind==='boss'?0.6:0.42, maxLife: e.kind==='boss'?0.6:0.42, color: sk.color });
                     if (e.kind==='boss') addBurst(heroX+6, canvasHeight*0.66, sk.color, 18);
@@ -9519,6 +9530,64 @@
         ctx.beginPath();
         ctx.arc(10, 0, 34, Math.PI * 0.78, Math.PI * 1.26);
         ctx.stroke();
+        ctx.restore();
+      } else if (['sand_tornado','quicksand_stun','tri_breath','jaw_bite','roar_stun','lightning_hammer','sky_bolt','venom_coil','flame_fan','orochi_ult'].includes(v.type)) {
+        // VFX skill 6 Boss Mitologi v4 (file Tatang)
+        const p = 1 - Math.max(0, v.life / v.maxLife), a = Math.sin(Math.min(1, p) * Math.PI);
+        const gy = v.y, tx = v.x, bx = v.fromX || v.x + 150, col = v.color || '#fbbf24';
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.max(0, a);
+        if (v.type === 'sand_tornado') {
+          const cx = bx + (tx - bx) * Math.min(1, p * 1.3);
+          for (let i = 0; i < 10; i++) { const w = 16 + i * 9, wob = Math.sin(t * 22 + i * 0.9) * 12;
+            ctx.strokeStyle = i % 2 ? '#fde68a' : '#f59e0b'; ctx.lineWidth = 6; ctx.beginPath();
+            ctx.ellipse(cx + wob, gy - i * 15, w, 6 + i * 1.6, 0, 0, Math.PI * 2); ctx.stroke(); }
+        } else if (v.type === 'quicksand_stun') {
+          for (let i = 0; i < 4; i++) { ctx.strokeStyle = i % 2 ? '#d97706' : '#fbbf24'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.ellipse(tx, gy - 2, 58 - i * 12, 15 - i * 3, 0, t * (3 + i) + i, t * (3 + i) + i + Math.PI * 1.5); ctx.stroke(); }
+          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('💫', tx + Math.sin(t * 9) * 22, gy - 108);
+        } else if (v.type === 'tri_breath' || v.type === 'flame_fan' || v.type === 'orochi_ult') {
+          const cols = v.type === 'tri_breath' ? ['#f97316', '#4ade80', '#e2e8f0'] : v.type === 'orochi_ult' ? ['#f97316', '#a855f7', '#34d399', '#ef4444'] : ['#34d399', '#f97316', '#a3e635'];
+          cols.forEach((c, i) => { const sy = gy - 86 + (i - (cols.length - 1) / 2) * 26, ey = gy - 58 + (i - (cols.length - 1) / 2) * 18;
+            const reach = Math.min(1, p * 1.6), ex = bx + (tx - bx) * reach;
+            const g = ctx.createLinearGradient(bx, sy, ex, ey); g.addColorStop(0, c); g.addColorStop(1, 'rgba(255,255,255,0.05)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx, sy);
+            ctx.lineTo(ex, ey - 20 - Math.sin(t * 30 + i) * 5); ctx.lineTo(ex, ey + 20 + Math.cos(t * 27 + i) * 5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fff7ed'; ctx.beginPath(); ctx.arc(ex, ey, 9 + Math.sin(t * 24 + i * 2) * 3, 0, Math.PI * 2); ctx.fill(); });
+        } else if (v.type === 'jaw_bite') {
+          const open = p < 0.35 ? (1 - p / 0.35) * 40 : Math.max(0, 1 - (p - 0.35) / 0.2) * 9, cy = gy - 66;
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = col; ctx.lineWidth = 3;
+          for (let i = -2; i <= 2; i++) { const x = tx + i * 18;
+            ctx.beginPath(); ctx.moveTo(x - 8, cy - open - 24); ctx.lineTo(x, cy - open + 12); ctx.lineTo(x + 8, cy - open - 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x - 8, cy + open + 24); ctx.lineTo(x, cy + open - 12); ctx.lineTo(x + 8, cy + open + 24); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        } else if (v.type === 'roar_stun') {
+          for (let i = 0; i < 4; i++) { const r = 22 + ((p * 190 + i * 42) % 168);
+            ctx.strokeStyle = col; ctx.lineWidth = 6 - i; ctx.globalAlpha = Math.max(0, a * (1 - r / 200));
+            ctx.beginPath(); ctx.arc(bx, gy - 82, r, Math.PI * 0.72, Math.PI * 1.28); ctx.stroke(); }
+          ctx.globalAlpha = a; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💫', tx, gy - 112);
+        } else if (v.type === 'lightning_hammer') {
+          const drop = Math.min(1, p * 1.7), hx = bx + (tx - bx) * drop, hy = gy - 190 + drop * 118;
+          ctx.translate(hx, hy); ctx.rotate(-0.7 + drop * 1.5);
+          ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 24;
+          ctx.fillStyle = '#92400e'; ctx.fillRect(-6, -96, 12, 78);
+          const hg = ctx.createLinearGradient(-58, 0, 58, 0); hg.addColorStop(0, '#1e293b'); hg.addColorStop(0.5, '#e0f2fe'); hg.addColorStop(1, '#0f172a');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.roundRect(-58, -24, 116, 56, 12); ctx.fill();
+          ctx.fillStyle = '#7ce7ff'; ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(14, 4); ctx.lineTo(0, 24); ctx.lineTo(-14, 4); ctx.closePath(); ctx.fill();
+          ctx.rotate(0.7 - drop * 1.5); ctx.translate(-hx, -hy);
+          ctx.strokeStyle = '#7ce7ff'; ctx.lineWidth = 4; ctx.beginPath();
+          let lx = hx - 40, ly = hy - 70; ctx.moveTo(lx, ly);
+          for (let i = 1; i <= 5; i++) { lx += 16; ly += 24; ctx.lineTo(lx + Math.sin(t * 60 + i * 4) * 10, ly); } ctx.stroke();
+        } else if (v.type === 'sky_bolt') {
+          for (let b = 0; b < 3; b++) { const ox = (b - 1) * 34;
+            ctx.strokeStyle = b === 1 ? '#fff' : '#7ce7ff'; ctx.lineWidth = b === 1 ? 6 : 4; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 18;
+            ctx.beginPath(); let x = tx + ox, y = -8; ctx.moveTo(x, y);
+            for (let i = 1; i <= 8; i++) { y = -8 + (gy + 2) * i / 8; x = tx + ox + (i === 8 ? 0 : Math.sin(t * 70 + i * 4.3 + b * 9) * 15); ctx.lineTo(x, y); } ctx.stroke(); }
+        } else if (v.type === 'venom_coil') {
+          for (let i = 0; i < 5; i++) { const yy = gy - 8 - i * 20, rr = 40 - i * 4 + Math.sin(t * 10 + i) * 4;
+            ctx.strokeStyle = i % 2 ? '#a3e635' : '#16a34a'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.ellipse(tx, yy, rr, 12, 0, Math.PI * 0.05, Math.PI * 1.75); ctx.stroke(); }
+          ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(tx - 38, gy - 104 + Math.sin(t * 8) * 5, 11, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.restore();
       } else if (v.type === 'tornado_whirl') {
         const p = 1 - Math.max(0, v.life / v.maxLife);
