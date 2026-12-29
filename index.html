@@ -6989,7 +6989,7 @@
       { lean: 0.17, dx: 14, dy: 5, arm: 0.88 },
       { lean: 0.05, dx: 6, dy: 3, arm: 0.34 },
     ][_atkFrameShared];
-    const _slashScale = _assassinSlash ? 112 / 98 : 1;
+    const _slashScale = 1; // ukuran badan sama saat lari/stance/tebas: tidak membesar tiba-tiba
     if (_assassinSlash) {
       armAngle = _pose.arm;
       skin.weapon = Object.assign({}, skin.weapon, { bladeOuter: '#7e22ce', bladeMid: '#9333ea', bladeInner: '#a855f7', bladeCore: '#f5d0fe' });
@@ -7024,14 +7024,18 @@
           const _sheet = h.hurtFlash > 0 && _perm.flash.atk ? _perm.flash.atk : _perm.atk;
           const _fw = (_sheet.naturalWidth || _sheet.width) / 4, _fh = _sheet.naturalHeight || _sheet.height;
           const _dh = 112;
-          if (_frame === 1) { ctx.save(); ctx.globalAlpha = 0.28; ctx.drawImage(_sheet, 0, 0, _fw, _fh, -_dh * 0.5 - 12, -_dh + 14, _dh, _dh); ctx.restore(); }
-          ctx.drawImage(_sheet, _frame * _fw, 0, _fw, _fh, -_dh * 0.5, -_dh + 14, _dh, _dh);
+          if (_frame === 1) { ctx.save(); ctx.globalAlpha = 0.28; ctx.drawImage(_sheet, 0, 0, _fw, _fh, -_dh * 0.5 - 12, -_dh + 8, _dh, _dh); ctx.restore(); }
+          ctx.drawImage(_sheet, _frame * _fw, 0, _fw, _fh, -_dh * 0.5, -_dh + 8, _dh, _dh);
         } else if (useRun) {
           const _rk = runFrameIdx === 0 ? 'run1' : 'run2';
           const _ri = h.hurtFlash > 0 && _perm.flash[_rk] ? _perm.flash[_rk] : _perm[_rk];
-          const _dh = 108, _dw = _dh * ((_ri.naturalWidth || _ri.width) / (_ri.naturalHeight || _ri.height));
-          ctx.save(); ctx.globalAlpha = 0.20; ctx.drawImage(_ri, -_dw * 0.5 - 12, -_dh + 10, _dw, _dh); ctx.restore();
-          ctx.drawImage(_ri, -_dw * 0.5, -_dh + 10, _dw, _dh);
+          // Sprite lari punya padding lebih besar: tinggi kanvas dinaikkan
+          // per skin agar badan visual sama dengan stance/atk, kaki tetap
+          // di jangkar tanah yang sama (tidak mengecil saat lari).
+          const _runSize = { assassin: [118, 11.5], celestial: [112, 11], voidborn: [112, 10.5] }[_perm.id] || [112, 11];
+          const _dh = _runSize[0], _dy = -_dh + _runSize[1], _dw = _dh * ((_ri.naturalWidth || _ri.width) / (_ri.naturalHeight || _ri.height));
+          ctx.save(); ctx.globalAlpha = 0.20; ctx.drawImage(_ri, -_dw * 0.5 - 12, _dy, _dw, _dh); ctx.restore();
+          ctx.drawImage(_ri, -_dw * 0.5, _dy, _dw, _dh);
         } else {
           const _si = h.hurtFlash > 0 && _perm.flash.stance ? _perm.flash.stance : _perm.stance;
           const _dh = 104, _dw = _dh * ((_si.naturalWidth || _si.width) / (_si.naturalHeight || _si.height));
