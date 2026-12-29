@@ -1211,6 +1211,12 @@
   .bless-btn.green{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:#14532d;box-shadow:0 3px 0 #14532d}
   .bless-btn.grey{background:linear-gradient(180deg,#a8a29e,#78716c);border-color:#44403c;box-shadow:0 3px 0 #44403c}
   .bless-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .bless-prog{position:relative;height:22px;background:#8a6d3b;border:2px solid #5b4326;border-radius:8px;overflow:hidden;margin:4px 0 2px}
+  .bless-prog-fill{height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width 1s linear}
+  .bless-prog-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+  .bless-delta{color:#15803d;font-weight:900;font-size:11px}
+  .bless-odds th{padding:2px 6px;text-align:right;font-size:10px;color:#7c5a2e}
+  .bless-odds th:first-child{text-align:left}
   .scroll-picker{background:#c9a86a;border:3px solid #5b4326;border-radius:12px;padding:10px;margin-top:8px;text-align:center}
   .scroll-picker h4{margin:0 0 6px;font-size:16px}
   .scroll-count{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:17px}
@@ -4763,7 +4769,7 @@
       if (p.gearUpgrade && typeof p.gearUpgrade.endsAt === 'number') state.gearUpgrade = { slot:p.gearUpgrade.slot, endsAt:p.gearUpgrade.endsAt, toLv:p.gearUpgrade.toLv|0 };
       if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
       if (typeof p.gulungan === 'number') state.gulungan = Math.max(0, p.gulungan|0);
-      if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0 };
+      if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0, totalSec: p.blessingUpgrade.totalSec|0 };
       if (Array.isArray(p.passiveEquipped)) state.passiveEquipped = p.passiveEquipped.map(x => ({passive_astral_edge:'rune_api',passive_void_fang:'rune_jiwa',passive_kagekiri_mastery:'rune_baja'}[x] || x)).filter(x => ['rune_api','rune_jiwa','rune_baja'].includes(x));
       if (p.wardrobe && typeof p.wardrobe === 'object') state.wardrobe = p.wardrobe;
       if (p.wardrobeUnlocked && typeof p.wardrobeUnlocked === 'object') state.wardrobeUnlocked = p.wardrobeUnlocked;
@@ -5805,7 +5811,9 @@
     // Single source of truth: blessing table displays exactly these numbers.
     const luck = (typeof luckLv === 'number' ? luckLv : state.training.luck) || 0;
     const band = rarityBand(levelOrLane);
-    const upper = Math.min(80, 35 + luck * 1.2); // luck shifts within the band only
+    // Cap lama 80% membuat odds BERHENTI total mulai Lv.38 (Lv.56->57 tetap 20/80).
+    // Sekarang rumus lama persis s.d. Lv.37, lalu naik terus mendekati 95% tanpa berhenti.
+    const upper = luck <= 37 ? 35 + luck * 1.2 : 95 - 15.6 * Math.exp(-(luck - 37) / 25); // luck shifts within the band only
     const odds = RARITIES.map(() => 0);
     odds[band.lo] = 100 - upper;
     odds[band.hi] = upper;
@@ -12016,6 +12024,8 @@
   function fmtHMS(sec) { sec = Math.max(0, Math.ceil(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
     return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
   function blessingRemainSec() { return state.blessingUpgrade ? Math.max(0, (state.blessingUpgrade.endsAt - Date.now()) / 1000) : 0; }
+  function blessingTotalSec() { const up = state.blessingUpgrade; if (!up) return 0; if (up.totalSec > 0) return up.totalSec; return blessingDurationSec(Math.max(0, (up.toLuck || state.training.luck + 1) - 1)); }
+  function blessingProgressPct() { const t = blessingTotalSec(); if (!t) return 0; return Math.max(0, Math.min(100, (1 - blessingRemainSec() / t) * 100)); }
   function checkBlessingDone() {
     if (!state.blessingUpgrade || Date.now() < state.blessingUpgrade.endsAt) return false;
     state.training.luck = Math.max(state.training.luck, state.blessingUpgrade.toLuck || state.training.luck + 1);
@@ -12030,7 +12040,7 @@
   }
   setInterval(() => { try {
     if (checkBlessingDone()) return;
-    if (state.blessingUpgrade) document.querySelectorAll('.bless-remain').forEach(el => { el.textContent = fmtHMS(blessingRemainSec()); });
+    if (state.blessingUpgrade) { const p = blessingProgressPct(); document.querySelectorAll('.bless-remain').forEach(el => { el.textContent = fmtHMS(blessingRemainSec()); }); document.querySelectorAll('.bless-prog-fill').forEach(el => { el.style.width = p.toFixed(1) + '%'; }); document.querySelectorAll('.bless-prog-pct').forEach(el => { el.textContent = p.toFixed(1) + '%'; }); }
   } catch (_) {} }, 1000);
   function renderBlessingCard() {
     const bc = document.getElementById('blessingCard');
@@ -12043,14 +12053,19 @@
     const remain = blessingRemainSec();
     const maxUse = Math.max(0, Math.min(state.gulungan || 0, Math.ceil(remain / 300)));
     blessingScrollUse = Math.max(1, Math.min(blessingScrollUse || 1, Math.max(1, maxUse)));
+    const prog = blessingProgressPct();
+    const finishNeed = Math.ceil(remain / 300);
+    const endClock = up ? new Date(up.endsAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
     bc.innerHTML = `<div class="bless-card">
       <div class="bless-head">✨ Blessing</div>
       <div class="bless-body">
       <div class="bless-wallet"><span>🪙 ${fmt(state.gold)}</span><span>📜 ${state.gulungan || 0} Gulungan</span></div>
       <div class="bless-lv"><span>Current Level: ${luck}</span><span class="next">Next Level: ${luck + 1}</span></div>
-      <table class="bless-odds">${RARITIES.map((r, i) => `<tr><td style="color:${r.color}">${r.label}</td><td>${cur[i].toFixed(2)}%</td><td>${nxt[i].toFixed(2)}%</td></tr>`).join('')}</table>
-      <div style="font-size:11px;font-weight:700">Band ${rarityBand().label} (${rarityBand().range}) — angka persis peluang roller tempa/drop. Boss & Rare+ Box: tier atas band pasti. Gulungan: +2 dari Boss tumbang, 1 gulungan = -5 menit.</div>
-      ${up ? `<div class="bless-cost">⏳ Upgrade berjalan — Remaining Time: <span class="bless-remain">${fmtHMS(remain)}</span></div>
+      <table class="bless-odds"><tr><th>Rarity</th><th>Sekarang Lv.${luck}</th><th>Target Lv.${luck + 1}</th></tr>${RARITIES.map((r, i) => { const d = nxt[i] - cur[i]; return `<tr><td style="color:${r.color}">${r.label}</td><td>${cur[i].toFixed(2)}%</td><td>${nxt[i].toFixed(2)}%${Math.abs(d) >= 0.005 ? ` <span class="bless-delta">${d > 0 ? '▲' : '▼'}${Math.abs(d).toFixed(2)}</span>` : ''}</td></tr>`; }).join('')}</table>
+      <div style="font-size:11px;font-weight:700">Band ${rarityBand().label} (${rarityBand().range}) — angka persis peluang roller tempa/drop. Boss & Rare+ Box: tier atas band pasti. Gulungan: +2 dari Boss tumbang, 1 gulungan = -5 menit. Peluang tier atas naik terus tiap level mendekati 95% — tidak berhenti di 80% lagi.</div>
+      ${up ? `<div class="bless-cost">⏳ Upgrade Lv.${luck} → Lv.${luck + 1} berjalan — sisa <span class="bless-remain">${fmtHMS(remain)}</span> (selesai ±${endClock})</div>
+        <div class="bless-prog"><div class="bless-prog-fill" style="width:${prog.toFixed(1)}%"></div><span class="bless-prog-pct">${prog.toFixed(1)}%</span></div>
+        <button type="button" class="bless-btn green" id="btnBlessFinish" style="margin-top:8px" ${(state.gulungan || 0) < finishNeed ? 'disabled' : ''}>⏩ Selesaikan sekarang — pakai ${finishNeed} gulungan${(state.gulungan || 0) < finishNeed ? ` (punya ${state.gulungan || 0})` : ''}</button>
         <div class="bless-row">
           <button type="button" class="bless-btn green" id="btnBlessReduce30" ${(state.gulungan || 0) < 1 ? 'disabled' : ''}>📜 Reduce 30 minutes</button>
           <button type="button" class="bless-btn grey" id="btnBlessReduce">Reduce Time</button>
@@ -12079,7 +12094,7 @@
     if (bb) bb.addEventListener('click', () => {
       if (state.gold < cost || state.blessingUpgrade) return;
       state.gold -= cost;
-      state.blessingUpgrade = { endsAt: Date.now() + blessingDurationSec(luck) * 1000, toLuck: luck + 1 };
+      state.blessingUpgrade = { endsAt: Date.now() + blessingDurationSec(luck) * 1000, toLuck: luck + 1, totalSec: blessingDurationSec(luck) };
       blessingScrollOpen = false;
       toast(`✨ Blessing Lv.${luck + 1} mulai upgrade — ${fmtHMS(blessingDurationSec(luck))}. Pakai gulungan untuk mempercepat.`);
       saveGame(); renderBlessingCard(); renderTraining(); updateUI();
@@ -12088,6 +12103,8 @@
     if (br) br.addEventListener('click', () => { blessingScrollOpen = !blessingScrollOpen; blessingScrollUse = Math.min(12, Math.max(1, maxUse)); renderBlessingCard(); });
     const br30 = document.getElementById('btnBlessReduce30');
     if (br30) br30.addEventListener('click', () => useScrolls(6));
+    const bf = document.getElementById('btnBlessFinish');
+    if (bf) bf.addEventListener('click', () => useScrolls(finishNeed));
     const bm = document.getElementById('btnScrollMinus');
     if (bm) bm.addEventListener('click', () => { blessingScrollUse = Math.max(1, blessingScrollUse - 1); renderBlessingCard(); });
     const bp = document.getElementById('btnScrollPlus');
