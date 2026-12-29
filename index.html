@@ -2463,6 +2463,36 @@
   .draft-wrap .dname{min-height:30px!important}
   .draft-wrap .dtag{position:static!important;display:inline-block;margin-top:2px}
 
+
+.nav-ico img{width:27px;height:27px;border-radius:8px;display:block;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.nav-btn.active .nav-ico img{outline:2px solid #facc15}
+/* TOP-RIGHT MENU: Mail / Notice / Sign-In / Tasks (logo 3D, Tatang 29 Des) */
+.starter-buy-under-boss,.hub-bar-top{display:none!important} /* Paket Pemula + Pass & Event pindah ke menu atas kanan, arena rapi */
+.top-menu-btn{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid #475569;background:linear-gradient(180deg,#334155,#1e293b);cursor:pointer;padding:7px}
+.top-menu-btn i{display:block;width:9px;height:9px;border-radius:3px;background:linear-gradient(180deg,#fde68a,#f59e0b);float:left;margin:1.5px;box-shadow:inset 0 1px 1px #fff8}
+.top-menu-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #0b0c10}
+.top-menu-drop{position:absolute;top:56px;right:8px;z-index:80;width:218px;max-height:82dvh;overflow:auto;background:linear-gradient(180deg,rgba(30,41,59,.98),rgba(15,23,42,.98));border:2px solid #b45309;border-radius:16px;padding:10px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+.top-menu-drop.open{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.top-menu-item{position:relative;border:1px solid #475569;background:#1e293b;border-radius:12px;padding:6px 4px 5px;cursor:pointer;color:#fff;font-weight:900;font-size:11px}
+.top-menu-item img{width:46px;height:46px;border-radius:12px;display:block;margin:0 auto 3px}
+.top-menu-item .top-menu-badge{top:-6px;right:-4px}
+.tm-card{width:min(94vw,430px);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#1e293b,#0f172a);border:2px solid #b45309;border-radius:18px;padding:14px;color:#fff}
+.tm-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tm-head img{width:54px;height:54px;border-radius:13px}
+.tm-title{font-size:19px;font-weight:950;color:#fde68a}
+.tm-sub{font-size:11px;color:#cbd5e1;line-height:1.45}
+.tm-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid #334155;border-radius:13px;padding:10px;margin:8px 0}
+.tm-row .grow{flex:1;min-width:0}
+.tm-row b{font-size:13px}.tm-row p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:2px 0 0}
+.tm-sign-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.tm-sign-day{border:1px solid #475569;border-radius:10px;padding:7px 2px;text-align:center;font-size:10px;font-weight:800;background:#1e293b}
+.tm-sign-day.done{border-color:#22c55e;background:#14532d}.tm-sign-day.today{border-color:#facc15;box-shadow:0 0 10px #facc1566}
+.pet-inherit{background:linear-gradient(180deg,#fef3c7,#fde68a);color:#451a03;border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:800;line-height:1.7;margin:10px 0}
+.pet-talent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
+.pet-talent{border:2px solid #475569;background:#1e293b;color:#fff;border-radius:12px;padding:8px 2px;font-size:10px;font-weight:900;cursor:pointer}
+.pet-talent.on{border-color:#c084fc;background:linear-gradient(180deg,#581c87,#3b0764)}
+.pet-talent.locked{opacity:.55}
+
 /* ADVENTURE30 fullscreen mythology menu (zip v2, adventure only) */
 #mythModal{padding:0!important;background:#05070d}
 #mythModal .myth-card-wrap{width:100%;max-width:440px;height:100dvh;max-height:none;border:0;border-radius:0;padding:0;overflow:hidden;position:relative;background:#0b1020}
@@ -2519,6 +2549,7 @@
       </div>
       <button class="icon-btn" id="btnBgm" title="OST Kagekiri" aria-label="OST Kagekiri" style="font-size:12px">🎵</button>
       <button class="icon-btn" id="btnMute" title="Toggle SFX" aria-label="Toggle SFX">🔊</button>
+      <button class="top-menu-btn" id="btnTopMenu" aria-label="Menu Mail Notice Sign-In Tasks" title="Mail • Notice • Sign-In • Tasks"><i></i><i></i><i></i><i></i><span class="top-menu-badge" id="badgeTopMenu" style="display:none">!</span></button>
       <button class="icon-btn" id="btnSettings" aria-label="Pengaturan" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
     </div>
   </header>
@@ -2642,6 +2673,7 @@
           <button class="ctrl-sq-btn" id="btnSpeedToggle" aria-label="Kecepatan" title="Kecepatan bertarung">x1</button>
           <button class="ctrl-sq-btn active" id="btnAutoCycle" aria-label="Auto Battle" title="Auto Battle">🤖</button>
           <button class="ctrl-sq-btn" id="btnBossCrown" aria-label="Honor Title" title="Honor Title">👑<span class="crown-badge" id="crownBadge">!</span></button>
+          <button class="ctrl-sq-btn" id="btnBlessingCrown" aria-label="Blessing" title="Blessing — upgrade peluang rarity">✨</button>
         </div>
       </div>
 
@@ -2713,8 +2745,8 @@
           <button class="castle-zone open-myth" id="castleMythBtn" style="left:20%;top:13%;width:60%;height:18%" aria-label="Buka Adventure Mitologi">
             <span class="cz-ribbon myth-open">🐉 Adventure Mitologi <span class="cz-badge">NEW</span></span>
           </button>
-          <button class="castle-zone" data-floor="God's Temple" style="left:18%;top:31%;width:64%;height:16%" aria-label="God's Temple terkunci">
-            <span class="cz-ribbon locked">⚔️ God's Temple <span class="cz-lock">🔒 Terkunci</span></span>
+          <button class="castle-zone open-dragon" id="castleDragonBtn" style="left:18%;top:31%;width:64%;height:16%" aria-label="Ujian Naga Langit Relic dan Pet">
+            <span class="cz-ribbon myth-open">🐉 Ujian Naga Langit — Relic &amp; Pet x1–x25</span>
           </button>
           <button class="castle-zone" data-floor="Gallery" style="left:4%;top:48%;width:44%;height:16%" aria-label="Gallery terkunci">
             <span class="cz-ribbon locked">🖼️ Gallery <span class="cz-lock">🔒 Terkunci</span></span>
@@ -2735,14 +2767,14 @@
 
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
-    <button class="nav-btn" data-tab="camp"><span class="nav-ico">⛺</span>Camp</button>
-    <button class="nav-btn" data-tab="skills"><span class="nav-ico">📜</span>Skills</button>
+    <button class="nav-btn" data-tab="camp"><span class="nav-ico"><img src="assets/img-569f6c3be860.webp" alt="Camp"></span>Camp</button>
+    <button class="nav-btn" data-tab="skills"><span class="nav-ico"><img src="assets/img-8b628e832e7a.webp" alt="Skills"></span>Skills</button>
     <div class="hex-center-wrap">
       <button class="hex-action-btn ready" id="btnHexAction" aria-label="Serang / Skill" title="Kembali ke Gear / Skill Cepat">⚔️<span class="hex-cd-overlay" id="uiHexCdFill"></span><span class="hex-cd-text" id="uiHexCdText"></span></button>
       <div class="hex-badge" id="uiHexCount">0</div>
     </div>
-    <button class="nav-btn" data-tab="adventure"><span class="nav-ico">🗺️</span>Adventure</button>
-    <button class="nav-btn" data-tab="castle"><span class="nav-ico">🏰</span>Castle</button>
+    <button class="nav-btn" data-tab="adventure"><span class="nav-ico"><img src="assets/img-b14d4ae95f95.webp" alt="Adventure"></span>Adventure</button>
+    <button class="nav-btn" data-tab="castle"><span class="nav-ico"><img src="assets/img-4a71cf147b0b.webp" alt="Castle"></span>Castle</button>
   </nav>
 
   <!-- GEAR COMPARISON MODAL -->
@@ -2848,6 +2880,15 @@
         <div class="ench-hint">Atribut bonus: CRIT, C.DMG, BLK, DODGE, STEAL, atau ASPD (ganti otomatis saat re-enchant).</div>
         <button class="btn-sm btn-ench-purple" id="btnDoEnchant">✨ Enchant (💎 12)</button>
       </div>
+
+      <div class="ench-section">
+        <div class="ench-section-title">
+          <span>📈 Upgrade Atribut <span id="ecAttrLv">Lv.1/200</span></span>
+          <span id="ecAttrRarity" style="color:#fde047;font-size:10px">Rarity</span>
+        </div>
+        <div class="ench-hint" id="ecAttrDesc">Naik sampai Lv.200. Makin tinggi rarity, makin lama waktunya tapi bonus atribut makin besar. Gulungan 📜 mengurangi waktu 5 menit per gulungan.</div>
+        <div id="ecAttrBody"></div>
+      </div>
     </div>
   </div>
 
@@ -2903,6 +2944,33 @@
     </div>
   </div>
   
+  
+  <!-- TOP-RIGHT MENU dropdown + modal (Mail/Notice/Sign-In/Tasks) -->
+  <div class="top-menu-drop" id="topMenuDrop">
+    <button class="top-menu-item" data-topmenu="notice"><img src="assets/img-7abb4096acd6.webp" alt="Notice">Notice<span class="top-menu-badge" id="badgeNotice" style="display:none">!</span></button>
+    <button class="top-menu-item" data-topmenu="mail"><img src="assets/img-5ccc3f5fbf7c.webp" alt="Mail">Mail<span class="top-menu-badge" id="badgeMail" style="display:none">!</span></button>
+    <button class="top-menu-item" data-topmenu="signin"><img src="assets/img-4dc52f2ef4c3.webp" alt="Sign-In">Sign-In<span class="top-menu-badge" id="badgeSignin" style="display:none">!</span></button>
+    <button class="top-menu-item" data-topmenu="tasks"><img src="assets/img-c8099910d91b.webp" alt="Tasks">Tasks<span class="top-menu-badge" id="badgeTasks" style="display:none">!</span></button>
+    <button class="top-menu-item" data-topmenu="starter"><img src="assets/img-3297aa76f5e8.webp" alt="Paket Pemula">Paket Pemula</button>
+    <button class="top-menu-item" data-topmenu="event"><img src="assets/img-5084df8a0814.webp" alt="Event">Event</button>
+    <button class="top-menu-item" data-topmenu="vip"><img src="assets/img-f1cf5666712d.webp" alt="VIP">VIP</button>
+    <button class="top-menu-item" data-topmenu="skin"><img src="assets/img-5bb153b1c26d.webp" alt="Skin Permanen">Skin Permanen</button>
+  </div>
+  <div class="modal-backdrop" id="topMenuModal" style="z-index:82">
+    <div class="tm-card">
+      <div class="tm-head"><img id="tmLogo" src="assets/img-c8099910d91b.webp" alt=""><div style="flex:1"><div class="tm-title" id="tmTitle">Tasks</div><div class="tm-sub" id="tmSub"></div></div>
+      <button class="btn-sm" id="btnCloseTopMenu" aria-label="Tutup">✕</button></div>
+      <div id="tmBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="blessingModal" style="z-index:81">
+    <div class="tm-card" style="max-width:400px">
+      <div class="tm-head"><div style="font-size:34px">✨</div><div style="flex:1"><div class="tm-title">Blessing</div><div class="tm-sub">Di samping mahkota 👑 — upgrade peluang rarity pakai waktu + gulungan</div></div>
+      <button class="btn-sm" id="btnCloseBlessingModal" aria-label="Tutup">✕</button></div>
+      <div id="blessingModalBody"></div>
+    </div>
+  </div>
   <!-- ADVENTURE MITOLOGI MODAL (CASTLE #1) -->
   <div class="modal-backdrop" id="mythModal" style="z-index:63">
     <div class="myth-card-wrap">
@@ -4117,7 +4185,7 @@
     passiveEquipped: ['rune_api', 'rune_jiwa', 'rune_baja'],
     autoBattle: { advance: true, hematMp: false, autoPotion: true },
     wardrobe: {}, wardrobeUnlocked: {}, profileAvatar: 'hero', // 'hero' | 'pet:fox|tiger|wolf'
-    battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, // Battle Stone: maju lane -1, check-in harian +20
+    battleStones: 20, battleStoneCheckin: '', battleStoneRefillAt: 0, advKeys: 0, petEssence: 0, advDaily: {date:'',used:0}, dragonDaily: {date:'',used:0}, mailClaimed: {}, noticeRead: {}, dailyTasks: null, signinDate: '', signinDays: 0, permSkins: {}, equippedPermSkin: null, gearUpgrade: null, // Battle Stone: maju lane -1, check-in harian +20
     gear: {},
     hero: {
       x: 110,
@@ -4435,6 +4503,14 @@
     }
     { const _fs = fullEquipTotals(); const _all=_fs.allStatsPct||0; atk=Math.round(atk*(1+((_fs.atkPct||0)+_all)/100)); def=Math.round(def*(1+((_fs.defPct||0)+_all)/100)); maxHp=Math.round(maxHp*(1+((_fs.hpPct||0)+_all)/100)); crit += _fs.critRatePct||0; critDmg += _fs.critDmgPct||0; dodge += _fs.dodgePct||0; lifesteal += _fs.lifestealPct||0; aspd += _fs.atkSpdPct||0; state._fullEquipStats=_fs; }
     { const _rb = passiveBonus(); atk = Math.round(atk * (1 + _rb.atk / 100)); maxHp = Math.round(maxHp * (1 + _rb.hp / 100)); def = Math.round(def * (1 + _rb.def / 100)); crit += _rb.crit||0; lifesteal += _rb.lifesteal||0; } // Rune Passive draft
+    { const _ps={assassin:{atk:12,crit:5},celestial:{def:12,hp:12},voidborn:{atk:18,crit:8}}[state.equippedPermSkin];
+      if(_ps && state.permSkins && state.permSkins[state.equippedPermSkin]){
+        if(_ps.atk)atk=Math.round(atk*(1+_ps.atk/100)); if(_ps.def)def=Math.round(def*(1+_ps.def/100));
+        if(_ps.hp)maxHp=Math.round(maxHp*(1+_ps.hp/100)); if(_ps.crit)crit+=_ps.crit; } } // Skin Permanen
+    { try{ const _cp=state.companion; const _pd=_cp&&_cp.activeId&&_cp.pets?_cp.pets[_cp.activeId]:null;
+        if(_pd&&_pd.owned){ const _tal=Array.isArray(_pd.talents)?_pd.talents.reduce((a,b)=>a+(b||0),0):2;
+          const _bonus=2.8+((_pd.level||1)-1)*0.35+(_pd.star||0)*1.5+_tal*0.4;
+          atk=Math.round(atk*(1+_bonus/100)); def=Math.round(def*(1+_bonus/100)); maxHp=Math.round(maxHp*(1+_bonus/100)); } }catch(e){} } // Pet Inheritance 70%
     crit = Math.min(80, Math.round(crit * 100) / 100);
     critDmg = Math.round(critDmg * 100) / 100;
     block = Math.min(55, Math.round(block * 100) / 100);
@@ -4481,7 +4557,7 @@
         autoSellWeak: state.autoSellWeak,
         mythRelics: state.mythRelics,
         bestMythPhase: state.bestMythPhase || {},
-        fightTokens: state.fightTokens || 0,
+        fightTokens: state.fightTokens || 0, advKeys: state.advKeys||0, petEssence: state.petEssence||0, advDaily: state.advDaily||{date:'',used:0}, dragonDaily: state.dragonDaily||{date:'',used:0}, mailClaimed: state.mailClaimed||{}, noticeRead: state.noticeRead||{}, dailyTasks: state.dailyTasks||null, signinDate: state.signinDate||'', signinDays: state.signinDays||0, permSkins: state.permSkins||{}, equippedPermSkin: state.equippedPermSkin||null, gearUpgrade: state.gearUpgrade||null,
         mythClears: state.mythClears,
         skillLevels: state.skillLevels,
         gulungan: state.gulungan || 0, blessingUpgrade: state.blessingUpgrade || null,
@@ -4571,7 +4647,7 @@
       if (typeof p.autoSkill === 'boolean') state.autoSkill = p.autoSkill;
       if (p.gameSpeed === 1 || p.gameSpeed === 2) state.gameSpeed = p.gameSpeed;
       if (typeof p.autoSellWeak === 'boolean') state.autoSellWeak = p.autoSellWeak;
-      if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const pets = {}; ['fox','tiger','wolf'].forEach(id => { const src = (p.companion.pets && typeof p.companion.pets[id] === 'object') ? p.companion.pets[id] : {}; const sk = (src.skills && typeof src.skills === 'object') ? src.skills : {}; pets[id] = { owned: !!src.owned, level: Math.max(1, Math.min(30, Math.floor(src.level) || 1)), skills: { a1: Math.max(1, Math.min(10, Math.floor(sk.a1) || 1)), a2: Math.max(1, Math.min(10, Math.floor(sk.a2) || 1)), p1: Math.max(1, Math.min(10, Math.floor(sk.p1) || 1)), p2: Math.max(1, Math.min(10, Math.floor(sk.p2) || 1)) } }; }); if (!!p.companion.owned || !!p.companion.active || cd.includes(1)) pets.fox.owned = true; let activeId = (typeof p.companion.activeId === 'string' && pets[p.companion.activeId] && pets[p.companion.activeId].owned) ? p.companion.activeId : null; if (!activeId && p.companion.active && pets.fox.owned) activeId = 'fox'; state.companion = { owned: Object.values(pets).some(x => x.owned), active: !!activeId, activeId, claimedDays: cd, pets }; }
+      if (p.companion && typeof p.companion === 'object') { const cd = Array.isArray(p.companion.claimedDays) ? p.companion.claimedDays.filter(x => [1,2,3].includes(x)) : []; const pets = {}; ['fox','tiger','wolf'].forEach(id => { const src = (p.companion.pets && typeof p.companion.pets[id] === 'object') ? p.companion.pets[id] : {}; const sk = (src.skills && typeof src.skills === 'object') ? src.skills : {}; pets[id] = { owned: !!src.owned, star: Math.max(0, Math.min(5, Math.floor(src.star)||0)), talents: Array.isArray(src.talents) ? src.talents.slice(0,8).map(x=>Math.max(0,Math.min(5,Math.floor(x)||0))) : [1,1,0,0,0,0,0,0], level: Math.max(1, Math.min(30, Math.floor(src.level) || 1)), skills: { a1: Math.max(1, Math.min(10, Math.floor(sk.a1) || 1)), a2: Math.max(1, Math.min(10, Math.floor(sk.a2) || 1)), p1: Math.max(1, Math.min(10, Math.floor(sk.p1) || 1)), p2: Math.max(1, Math.min(10, Math.floor(sk.p2) || 1)) } }; }); if (!!p.companion.owned || !!p.companion.active || cd.includes(1)) pets.fox.owned = true; let activeId = (typeof p.companion.activeId === 'string' && pets[p.companion.activeId] && pets[p.companion.activeId].owned) ? p.companion.activeId : null; if (!activeId && p.companion.active && pets.fox.owned) activeId = 'fox'; state.companion = { owned: Object.values(pets).some(x => x.owned), active: !!activeId, activeId, claimedDays: cd, pets }; }
       if (typeof p.cosmeticAura === 'string') state.cosmeticAura = p.cosmeticAura;
       if (typeof p.profileAvatar === 'string') state.profileAvatar = p.profileAvatar;
       if (typeof p.battleStones === 'number') state.battleStones = Math.max(0, p.battleStones|0);
@@ -4583,6 +4659,18 @@
       if (p.mythClears && typeof p.mythClears === 'object') state.mythClears = { kitsune: Math.max(0,p.mythClears.kitsune|0), phoenix: Math.max(0,p.mythClears.phoenix|0), dragon: Math.max(0,p.mythClears.dragon|0) };
       if (p.bestMythPhase && typeof p.bestMythPhase === 'object') state.bestMythPhase = p.bestMythPhase;
       if (typeof p.fightTokens === 'number') state.fightTokens = Math.max(0, p.fightTokens|0);
+      if (typeof p.advKeys === 'number') state.advKeys = Math.max(0, p.advKeys|0);
+      if (typeof p.petEssence === 'number') state.petEssence = Math.max(0, p.petEssence|0);
+      if (p.advDaily && typeof p.advDaily==='object') state.advDaily = {date:p.advDaily.date||'', used:Math.max(0,p.advDaily.used|0)};
+      if (p.dragonDaily && typeof p.dragonDaily==='object') state.dragonDaily = {date:p.dragonDaily.date||'', used:Math.max(0,p.dragonDaily.used|0)};
+      if (p.mailClaimed && typeof p.mailClaimed==='object') state.mailClaimed = p.mailClaimed;
+      if (p.noticeRead && typeof p.noticeRead==='object') state.noticeRead = p.noticeRead;
+      if (p.dailyTasks && typeof p.dailyTasks==='object') state.dailyTasks = p.dailyTasks;
+      if (typeof p.signinDate === 'string') state.signinDate = p.signinDate;
+      if (typeof p.signinDays === 'number') state.signinDays = Math.max(0,p.signinDays|0);
+      if (p.permSkins && typeof p.permSkins==='object') state.permSkins = p.permSkins;
+      if (typeof p.equippedPermSkin === 'string') state.equippedPermSkin = p.equippedPermSkin;
+      if (p.gearUpgrade && typeof p.gearUpgrade.endsAt === 'number') state.gearUpgrade = { slot:p.gearUpgrade.slot, endsAt:p.gearUpgrade.endsAt, toLv:p.gearUpgrade.toLv|0 };
       if (p.skillLevels && typeof p.skillLevels === 'object') state.skillLevels = p.skillLevels;
       if (typeof p.gulungan === 'number') state.gulungan = Math.max(0, p.gulungan|0);
       if (p.blessingUpgrade && typeof p.blessingUpgrade.endsAt === 'number') state.blessingUpgrade = { endsAt: p.blessingUpgrade.endsAt, toLuck: p.blessingUpgrade.toLuck|0 };
@@ -5804,6 +5892,7 @@
     }
     const btnEnch = document.getElementById('btnDoEnchant');
     btnEnch.textContent = g.enchStat ? `✨ Re-Enchant (💎 ${ENCHANT_GEM_COST})` : `✨ Enchant (💎 ${ENCHANT_GEM_COST})`;
+    if (typeof renderAttrUpgrade === 'function') renderAttrUpgrade(slotKey);
   }
 
   function doEnhanceGear() {
@@ -6107,15 +6196,7 @@
     const _dailyDone = state.dailyChallenge && state.dailyChallenge.date===_today && state.dailyChallenge.done;
     const _setBest = state._setBest||0;
     const _paths = [['seimbang','⚖️ Seimbang','tanpa bonus'],['api','🔥 Jalur Api','ATK +15% CRIT +5%'],['benteng','🛡️ Jalur Benteng','DEF/HP +20% BLOCK +5%'],['kilat','⚡ Jalur Kilat','ASPD +10% CRIT +8% DODGE +5%']];
-    const _panel = `<div class="chapter-card" style="border-color:#b45309"><div><div class="chapter-title">🗺️ Adventure Mitologi — Fullscreen</div><div class="chapter-meta">Peta 6 wilayah: Zeus, Orochi, Anubis, Cerberus, Fenrir, Medusa. Duel lanjut x1→x30.</div></div><button class="btn-sm gold" id="btnAdv30Open">🗺️ Buka</button></div>` + battleStoneCardHtml() + `
-      <div class="chapter-card"><div>
-        <div class="chapter-title">🏆 Tantangan Harian — Boss Relic</div>
-        <div class="chapter-meta">${_dailyDone?'Selesai hari ini. Kembali besok.':'Boss syarat hari ini (HP 1,5x boss lane tertinggimu). Menang: +1 Relic acak +50💎.'}</div>
-      </div><button class="btn-sm gold" id="btnDaily" ${_dailyDone?'disabled':''}>${_dailyDone?'✅ Selesai':'⚔️ Lawan'}</button></div>
-      <div class="chapter-card"><div>
-        <div class="chapter-title">🧩 Set Bonus Equipment — terbaik ${_setBest}/8</div>
-        <div class="chapter-meta">4 gear rarity sama: ATK/DEF/HP +10% • 6 sama: +20% CRIT +5% • 8 sama: +35% CRIT +10% ASPD +5%. Musuh elite baru tiap chapter muncul 30% (Oni Merah, Abyss Wraith, Magma Brute, Storm/Frost Revenant).</div>
-      </div></div>
+    const _panel = `<div class="chapter-card" style="border-color:#b45309"><div><div class="chapter-title">🗺️ Adventure Mitologi — Fullscreen</div><div class="chapter-meta">Peta 6 wilayah: Zeus x30 → Mesir Duat (Anubis) → Orochi → Cerberus → Fenrir → Medusa. Gratis 5x masuk/hari, lebihnya pakai 🔑 Kunci 500💎. Cadangan juga ada di Castle.</div></div><button class="btn-sm gold" id="btnAdv30Open">🗺️ Buka Peta</button></div>
       <div class="chapter-card"><div>
         <div class="chapter-title">🎯 Pilihan Build Skill</div>
         <div class="chapter-meta">${_paths.map(x=>`<button class="btn-sm ${state.buildPath===x[0]?'gold':''}" data-path="${x[0]}" style="margin:2px">${x[1]}<br><small>${x[2]}</small></button>`).join('')}</div>
@@ -8346,6 +8427,29 @@
               d.phase += 1; saveGame();
               setTimeout(() => { if (state.myth30 === d && state.hero.hp > 0) spawnMyth30Phase(); }, 450);
             }
+          } else if (state.bossStage === 'dragon25' && state.dragon25) {
+            const d = state.dragon25; const rMult = 1 + 0.3 * (d.phase - 1);
+            const gGold = Math.round(800 * rMult), gGems = 8 + d.phase, gEss = 20 + 5 * d.phase;
+            d.kills += 1; d.gold += gGold; d.gems += gGems; d.essence += gEss; d.relics += 1;
+            state.gold += gGold; state.gems += gGems; state.petEssence = (state.petEssence||0) + gEss;
+            state.mythRelics = state.mythRelics || { kitsune:0, phoenix:0, dragon:0 };
+            state.mythRelics.dragon = (state.mythRelics.dragon||0) + 1;
+            state.mythClears = state.mythClears || { kitsune:0, phoenix:0, dragon:0 };
+            state.mythClears.dragon = (state.mythClears.dragon||0) + 1;
+            if (d.phase >= 25) {
+              state.gems += 300; state.petEssence += 100;
+              state.bossActive = false; state.bossStage = 'none'; state.dragon25 = null;
+              document.getElementById('vrGold').textContent = `+${d.gold}`;
+              document.getElementById('vrGems').textContent = `+${d.gems + 300}💎 +${d.relics} Relic +${d.essence + 100}🔮 MAX x25!`;
+              document.getElementById('victoryOverlay').classList.add('show'); SFX.victory();
+              toast('🏆 UJIAN NAGA MAX CLEAR x25! Bonus +300💎 +100🔮');
+              saveGame(); clearTimeout(state._vicTimer);
+              state._vicTimer = setTimeout(() => { document.getElementById('victoryOverlay').classList.remove('show'); spawnWave(false); }, 2200);
+            } else {
+              toast(`🐉 Naga x${d.phase} tumbang! +1 Relic Naga +${gEss}🔮 Pet Essence +${gGold}G +${gGems}💎 — lanjut x${d.phase + 1}`);
+              d.phase += 1; saveGame();
+              setTimeout(() => { if (state.dragon25 === d && state.hero.hp > 0) spawnDragonPhase(); }, 450);
+            }
           } else if (state.bossStage === 'myth' && state.mythBossId) {
             const mb = MYTH_BOSSES.find(x => x.id === state.mythBossId) || MYTH_BOSSES[0];
             state.mythRelics = state.mythRelics || { kitsune: 0, phoenix: 0, dragon: 0 };
@@ -9688,6 +9792,12 @@
   document.getElementById('victoryOverlay').addEventListener('click', () => document.getElementById('victoryOverlay').classList.remove('show'));
 
   function triggerHeroDeath(reason) {
+    if (state.bossActive && (state.dragon25 || state.myth30)) {
+      const _d = state.dragon25, _m = state.myth30;
+      setTimeout(()=>toast(_d ? `🐉 Ujian Naga berhenti di x${_d.phase} — hadiah ${_d.kills} kemenangan tetap milikmu (+${_d.relics} Relic, +${_d.essence}🔮 Pet Essence)!`
+                               : `🗺️ Adventure berhenti di x${_m.phase} — hadiah ${_m.kills} kemenangan tetap milikmu!`), 600);
+      state.dragon25 = null; state.myth30 = null; saveGame();
+    }
     if (state.bossActive) {
       if (state.isDefeated) return;
       state.hero.hp = 0;
@@ -9781,7 +9891,7 @@
       document.querySelectorAll('.panel-view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
       if (tab === 'camp') { bindCampVillage(); renderCampExtras(); renderTraining(); showCampVillage(campVillageTab); const cb=document.getElementById('campCompBadge'); if(cb) cb.style.display = COMPANION_DAYS.some(d=>state.loginDays>=d.day && !state.companion.claimedDays.includes(d.day)) ? '' : 'none'; }
       if (tab === 'castle') renderCastle();
-      if (tab === 'adventure') renderChapters();
+      if (tab === 'adventure') { renderChapters(); openMythModal(); }
       if (tab === 'skills') renderSkills();
       try { if (typeof syncKagekiriOst === 'function') syncKagekiriOst(); } catch (e) {}
     });
@@ -10709,15 +10819,14 @@
       <div class="adv30-sheet">
         <div class="adv30-row"><img src="${ADV30_URIS[b.id]}" alt="${b.name}"><div style="flex:1;min-width:0">
           <div class="adv30-title">${b.name} <small style="color:#93c5fd">${b.zone}</small></div>
-          <div class="adv30-sub">${b.myth} • ${b.element}<br>Skill: <b>${b.skill}</b><br>Drop: ${b.drop} • +1 Relic ${b.relicKey}<br>x1 HP ${fmt(st.hp)} ATK ${fmt(st.atk)} • Duel lanjut otomatis x1→x30<br>Hadiah tiap menang: 🪙 Gold + 💎 Diamond + 🎟️ Fight Token (punya: ${state.fightTokens||0}) ${best?'• Best x'+best:''}</div>
+          <div class="adv30-sub">${b.myth} • ${b.element}<br>Skill: <b>${b.skill}</b><br>Drop: ${b.drop} • +1 Relic ${b.relicKey}<br>x1 HP ${fmt(st.hp)} ATK ${fmt(st.atk)} • Duel lanjut otomatis x1→x30<br>Hadiah tiap menang: 🪙 Gold + 💎 Diamond + 🎟️ Fight Token (punya: ${state.fightTokens||0}) ${best?'• Best x'+best:''}<br>Masuk hari ini: <b>${entryInfo('adv').used}/5 gratis</b> • 🔑 Kunci: <b>${state.advKeys||0}</b></div>
         </div></div>
         <button class="btn-sm gold" id="btnAdv30Fight" style="width:100%;margin-top:8px;padding:12px" ${un?'':'disabled'}>${un?'⚔️ LAWAN '+b.name.toUpperCase()+' — MULAI x1':'🔒 Menang x30 lawan '+ADV30_BOSSES[idx-1].name+' dulu (Best x'+adv30Best(ADV30_BOSSES[idx-1].id)+'/30)'}</button>
-        <div class="adv30-old">${MYTH_BOSSES.map(mb=>`<button class="btn-sm" data-myth-id="${mb.id}">Relic: ${mb.name.split(' ')[0]}</button>`).join('')}</div>
-      </div>`;
+        <button class="btn-sm" id="btnBuyKeyAdv" style="width:100%;margin-top:6px;padding:10px">🔑 Beli Kunci — 500💎 (punya ${state.advKeys||0})</button>`;
     wrap.querySelector('#btnCloseMyth').addEventListener('click',()=>document.getElementById('mythModal').classList.remove('open'));
     wrap.querySelectorAll('[data-adv30]').forEach(el=>el.addEventListener('click',()=>{ensureAudio();adv30Sel=el.dataset.adv30;renderMythModal();}));
     const fb=wrap.querySelector('#btnAdv30Fight'); if(fb) fb.addEventListener('click',()=>{ensureAudio();startMyth30Battle(b.id);});
-    wrap.querySelectorAll('[data-myth-id]').forEach(el=>el.addEventListener('click',()=>{ensureAudio();startMythBattle(el.dataset.mythId);}));
+    const bk=wrap.querySelector('#btnBuyKeyAdv'); if(bk) bk.addEventListener('click',()=>{ensureAudio();buyAdvKey(()=>renderMythModal());});
   }
   function spawnMyth30Phase(){
     const d=state.myth30; const b=ADV30_BOSSES.find(x=>x.id===d.id); if(!b) return;
@@ -10731,6 +10840,7 @@
   }
   function startMyth30Battle(id){
     const idx=ADV30_BOSSES.findIndex(b=>b.id===id); if(idx<0||!adv30Unlocked(idx)) return;
+    if(!consumeEntry('adv')){ renderMythModal(); return; }
     document.getElementById('mythModal').classList.remove('open');
     document.querySelectorAll('.panel-view').forEach(v=>{v.classList.remove('active');v.style.display='';});
     const gv=document.getElementById('view-gear'); if(gv) gv.classList.add('active');
@@ -10796,6 +10906,306 @@
     if (typeof syncKagekiriOst === 'function') syncKagekiriOst();
     updateUI();
   }
+  
+  // ===== TOP-RIGHT MENU + ENTRY LIMIT/KEY + DRAGON TRIAL (Tatang 29 Des) =====
+  const TOP_LOGOS = { mail:'assets/img-5ccc3f5fbf7c.webp', notice:'assets/img-7abb4096acd6.webp', signin:'assets/img-4dc52f2ef4c3.webp', tasks:'assets/img-c8099910d91b.webp', starter:'assets/img-3297aa76f5e8.webp', event:'assets/img-5084df8a0814.webp', vip:'assets/img-f1cf5666712d.webp', skin:'assets/img-5bb153b1c26d.webp' };
+  const ENTRY_FREE = 5, KEY_PRICE_GEMS = 500;
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function ensureDailyState(){
+    const t = todayStr();
+    if (!state.advDaily || state.advDaily.date !== t) state.advDaily = { date:t, used:0 };
+    if (!state.dragonDaily || state.dragonDaily.date !== t) state.dragonDaily = { date:t, used:0 };
+    if (typeof state.advKeys !== 'number') state.advKeys = 0;
+    if (typeof state.petEssence !== 'number') state.petEssence = 0;
+    if (!state.mailClaimed) state.mailClaimed = {};
+    if (!state.noticeRead) state.noticeRead = {};
+    if (!state.dailyTasks || state.dailyTasks.date !== t) state.dailyTasks = { date:t, baseKills:state.totalKills||0, baseSkills:state.totalSkillsCast||0, baseBoss:state.totalBossKills||0, adv:0, claimed:{} };
+    if (!state.dailyTasks.claimed) state.dailyTasks.claimed = {};
+  }
+  function entryInfo(kind){ ensureDailyState(); const d = kind==='dragon' ? state.dragonDaily : state.advDaily;
+    return { used:d.used, freeLeft:Math.max(0, ENTRY_FREE-d.used), keys:state.advKeys||0 }; }
+  function consumeEntry(kind){
+    ensureDailyState(); const d = kind==='dragon' ? state.dragonDaily : state.advDaily;
+    if (d.used < ENTRY_FREE) { d.used++; }
+    else if ((state.advKeys||0) > 0) { state.advKeys--; toast('🔑 1 Kunci dipakai (sisa '+state.advKeys+').'); }
+    else { toast('🔒 Limit harian '+ENTRY_FREE+'x habis! Beli Kunci '+KEY_PRICE_GEMS+'💎 untuk main lagi.'); return false; }
+    if (state.dailyTasks) state.dailyTasks.adv = (state.dailyTasks.adv||0) + 1;
+    saveGame(); refreshTopBadges(); return true;
+  }
+  function buyAdvKey(after){
+    ensureDailyState();
+    if (state.gems < KEY_PRICE_GEMS) { toast('💎 Diamond kurang — 1 Kunci = '+KEY_PRICE_GEMS+'💎 (punya '+state.gems+').'); return false; }
+    state.gems -= KEY_PRICE_GEMS; state.advKeys = (state.advKeys||0) + 1;
+    toast('🔑 +1 Kunci (total '+state.advKeys+')!'); saveGame(); updateUI(); if (after) after(); return true;
+  }
+  function dailyTaskDefs(){
+    ensureDailyState(); const d = state.dailyTasks;
+    return [
+      { id:'kill50', title:'Kalahkan 50 Orc', prog:Math.min(50,(state.totalKills||0)-d.baseKills), target:50, reward:'🪙 2.000 Gold', give:()=>{state.gold+=2000;} },
+      { id:'skill10', title:'Pakai 10 Skill', prog:Math.min(10,(state.totalSkillsCast||0)-d.baseSkills), target:10, reward:'💎 20 Diamond', give:()=>{state.gems+=20;} },
+      { id:'boss1', title:'Kalahkan 1 Boss', prog:Math.min(1,(state.totalBossKills||0)-d.baseBoss), target:1, reward:'🪨 +10 Battle Stone', give:()=>{state.battleStones=Math.min(99,(state.battleStones||0)+10);} },
+      { id:'adv1', title:'Masuk Adventure / Ujian Naga 1x', prog:Math.min(1,d.adv||0), target:1, reward:'🔮 +30 Pet Essence', give:()=>{state.petEssence=(state.petEssence||0)+30;} },
+    ];
+  }
+  function mailDefs(){
+    const t = todayStr();
+    return [
+      { id:'welcome', title:'Selamat datang di Kagekiri Dungeon!', body:'Adventure Mitologi: lawan Zeus x30 untuk membuka Mesir (Duat). Ujian Naga Langit ada di Castle — hadiah Relic upgrade skill + Pet Essence upgrade pet.', reward:'🪙 1.000 Gold', give:()=>{state.gold+=1000;} },
+      { id:'daily_'+t, title:'Hadiah Harian', body:'Terima kasih sudah login hari ini. Ambil hadiah hariannya!', reward:'🪙 1.500 Gold + 💎 15', give:()=>{state.gold+=1500; state.gems+=15;} },
+      { id:'keyinfo', title:'Limit Harian & Kunci', body:'Adventure dan Ujian Naga gratis 5x masuk per hari. Lebih dari itu pakai Kunci — 1 Kunci = 500💎. Hadiah yang sudah didapat tetap milikmu walau hero mati di tengah jalan.', reward:'🔑 Info', give:null },
+    ];
+  }
+  const NOTICE_DEFS = [
+    { id:'n_adv', title:'🗺️ Adventure Mitologi', body:'Peta 6 wilayah. Menang x30 lawan Zeus membuka Duat Pyramid (Mesir/Anubis), lalu Orochi, Cerberus, Fenrir, Medusa. Makin tinggi makin sakit — hadiah Gold, Diamond, Fight Token & Relic.' },
+    { id:'n_dragon', title:'🐉 Ujian Naga Langit di Castle', body:'Lawan Naga Langit x1–x25 terus ngulang. Hadiah tiap menang: Relic Naga (upgrade skill) + Pet Essence (upgrade pet). Hero mati di x10/x15 pun hadiah yang sudah didapat tetap diberikan.' },
+    { id:'n_limit', title:'🔑 Limit 5x & Kunci 500💎', body:'Adventure dan Ujian Naga masing-masing gratis 5x masuk per hari. Mau main lebih: beli Kunci 500💎.' },
+    { id:'n_pet', title:'🐾 Pet bisa di-Upgrade & Star Up', body:'Di Camp → Companions: Inheritance ATK/HP/DEF 70%, Talent, Upgrade dan Star Up pakai Pet Essence dari Ujian Naga.' },
+  ];
+  function topBadgeCounts(){
+    ensureDailyState();
+    return {
+      mail: mailDefs().filter(m=>m.give && !state.mailClaimed[m.id]).length,
+      notice: NOTICE_DEFS.filter(n=>!state.noticeRead[n.id]).length,
+      signin: state.signinDate === todayStr() ? 0 : 1,
+      tasks: dailyTaskDefs().filter(x=>x.prog>=x.target && !state.dailyTasks.claimed[x.id]).length
+             + state.missions.filter(m=>!m.claimed && getMissionProgress(m)>=m.target).length,
+    };
+  }
+  function refreshTopBadges(){
+    try{ const c = topBadgeCounts();
+      [['badgeMail',c.mail],['badgeNotice',c.notice],['badgeSignin',c.signin],['badgeTasks',c.tasks]].forEach(([id,n])=>{
+        const el=document.getElementById(id); if(el){ el.style.display=n?'flex':'none'; el.textContent=n; }});
+      const b=document.getElementById('badgeTopMenu'); const tot=c.mail+c.notice+c.signin+c.tasks;
+      if(b){ b.style.display=tot?'flex':'none'; b.textContent=tot; }
+    }catch(e){}
+  }
+  function openTopMenu(kind){
+    ensureDailyState();
+    if(kind==='starter'){ document.getElementById('topMenuDrop').classList.remove('open');
+        const b=document.getElementById('btnStarterPackUnderBoss'); if(b){ b.style.display='block'; b.click(); b.style.display=''; } return; }
+      if(kind==='event'||kind==='vip'){ document.getElementById('topMenuDrop').classList.remove('open');
+        if(window.__openHub) window.__openHub(kind==='vip'?'pass':'daily');
+        else { const b=document.getElementById('btnOpenHub'); if(b)b.click(); } return; }
+      const titles={mail:['Mail','Kotak surat & hadiah'],notice:['Notice','Pengumuman game'],signin:['Sign-In','Check-in harian — hadiah tiap hari'],tasks:['Tasks','Misi & tugas harian'],skin:['Skin Permanen','Sekali beli, permanen selamanya — bonus stat nyata']};
+    document.getElementById('tmLogo').src = TOP_LOGOS[kind];
+    document.getElementById('tmTitle').textContent = titles[kind][0];
+    document.getElementById('tmSub').textContent = titles[kind][1];
+    const body = document.getElementById('tmBody');
+    if (kind==='mail'){
+      body.innerHTML = mailDefs().map(m=>{ const done=!!state.mailClaimed[m.id];
+        return `<div class="tm-row"><div class="grow"><b>${m.title}</b><p>${m.body}</p><p><b style="color:#fde68a">${m.reward}</b></p></div>${m.give?`<button class="btn-sm ${done?'':'gold'}" data-mail="${m.id}" ${done?'disabled':''}>${done?'✅ Diambil':'Ambil'}</button>`:''}</div>`;}).join('');
+      body.querySelectorAll('[data-mail]').forEach(btn=>btn.addEventListener('click',()=>{
+        const m=mailDefs().find(x=>x.id===btn.dataset.mail); if(!m||!m.give||state.mailClaimed[m.id])return;
+        state.mailClaimed[m.id]=true; m.give(); SFX.victory(); toast('📬 '+m.reward+' diterima!'); saveGame(); updateUI(); openTopMenu('mail'); refreshTopBadges();
+      }));
+    } else if (kind==='notice'){
+      body.innerHTML = NOTICE_DEFS.map(n=>`<div class="tm-row"><div class="grow"><b>${n.title}</b><p>${n.body}</p></div>${state.noticeRead[n.id]?'':'<span class="top-menu-badge" style="position:static">!</span>'}</div>`).join('');
+      NOTICE_DEFS.forEach(n=>state.noticeRead[n.id]=true); saveGame(); refreshTopBadges();
+    } else if (kind==='signin'){
+      const rewards=['🪨 +20 Battle Stone','🪙 2.000 Gold','💎 25 Diamond','🔮 +50 Pet Essence','🪙 5.000 Gold','💎 50 Diamond','🔑 +1 Kunci'];
+      const dayIdx=((state.signinDays||0)%7); const claimed=state.signinDate===todayStr();
+      body.innerHTML = `<div class="tm-sign-grid">${rewards.map((r,i)=>`<div class="tm-sign-day ${i<dayIdx||(claimed&&i===dayIdx)?'done':i===dayIdx?'today':''}">Hari ${i+1}<br>${r}</div>`).join('')}</div>
+        <p class="tm-sub">Battle Stone kamu: <b>${state.battleStones||0}</b> — maju Lane memakai 1 Battle Stone. Sign-In hari ini: <b>${rewards[dayIdx]}</b></p>
+        <button class="btn-sm gold" id="btnSigninClaim" style="width:100%;padding:12px;margin-top:8px" ${claimed?'disabled':''}>${claimed?'✅ Sudah Sign-In Hari Ini':'📅 Sign-In — Ambil '+rewards[dayIdx]}</button>`;
+      const btn=document.getElementById('btnSigninClaim');
+      if(btn) btn.addEventListener('click',()=>{
+        if(state.signinDate===todayStr())return;
+        state.signinDate=todayStr(); state.battleStoneCheckin=todayStr();
+        if(dayIdx===0)state.battleStones=Math.min(99,(state.battleStones||0)+20);
+        else if(dayIdx===1)state.gold+=2000; else if(dayIdx===2)state.gems+=25;
+        else if(dayIdx===3)state.petEssence=(state.petEssence||0)+50;
+        else if(dayIdx===4)state.gold+=5000; else if(dayIdx===5)state.gems+=50;
+        else state.advKeys=(state.advKeys||0)+1;
+        state.signinDays=(state.signinDays||0)+1;
+        SFX.victory(); toast('📅 Sign-In: '+rewards[dayIdx]+'!'); saveGame(); updateUI(); openTopMenu('signin'); refreshTopBadges();
+      });
+    } else if (kind==='skin'){
+      const SKINS=[
+        {id:'assassin',name:'🌑 Assassin Kagekiri',desc:'Jubah assassin gelap + katana ungu. ATK +12%, CRIT +5%.',price:1500},
+        {id:'celestial',name:'🌟 Celestial Knight',desc:'Zirah putih-emas-cyan Celestial. DEF +12%, HP +12%.',price:2500},
+        {id:'voidborn',name:'🌌 Voidborn Assassin',desc:'Assassin kehampaan ungu gelap. ATK +18%, CRIT +8%.',price:4000},
+      ];
+      state.permSkins=state.permSkins||{};
+      body.innerHTML = `<img src="${TOP_LOGOS.skin}" style="width:100%;height:150px;object-fit:cover;border-radius:14px;border:2px solid #b45309">
+        <p class="tm-sub" style="margin:8px 0">Diamond kamu: <b>${state.gems}💎</b> • Skin terpasang: <b>${state.equippedPermSkin||'tidak ada'}</b>. Sekali beli permanen, bisa ganti/lepas kapan saja.</p>`
+        + SKINS.map(sk=>{ const owned=!!state.permSkins[sk.id]; const eq=state.equippedPermSkin===sk.id;
+          return `<div class="tm-row"><div class="grow"><b>${sk.name}</b><p>${sk.desc}</p><p><b style="color:#fde68a">${owned?'✅ Permanen milikmu':'💎 '+sk.price+' Diamond'}</b></p></div>
+          ${owned?`<button class="btn-sm ${eq?'':'gold'}" data-skin-eq="${sk.id}">${eq?'Lepas':'Pasang'}</button>`
+                 :`<button class="btn-sm gold" data-skin-buy="${sk.id}">Beli Permanen</button>`}</div>`;}).join('');
+      body.querySelectorAll('[data-skin-buy]').forEach(btn=>btn.addEventListener('click',()=>{
+        const sk=SKINS.find(x=>x.id===btn.dataset.skinBuy); if(!sk||state.permSkins[sk.id])return;
+        if(state.gems<sk.price){toast('💎 Diamond kurang — '+sk.name+' = '+sk.price+'💎 (punya '+state.gems+').');return;}
+        state.gems-=sk.price; state.permSkins[sk.id]=true; state.equippedPermSkin=sk.id;
+        SFX.victory(); toast('✨ Skin Permanen '+sk.name+' terpasang selamanya!');
+        saveGame(); updateUI(); openTopMenu('skin');
+      }));
+      body.querySelectorAll('[data-skin-eq]').forEach(btn=>btn.addEventListener('click',()=>{
+        const id=btn.dataset.skinEq;
+        state.equippedPermSkin = state.equippedPermSkin===id ? null : id;
+        toast(state.equippedPermSkin?'✨ Skin Permanen terpasang!':'Skin Permanen dilepas.');
+        saveGame(); updateUI(); openTopMenu('skin');
+      }));
+    } else {
+      const daily=dailyTaskDefs();
+      body.innerHTML = '<b style="color:#fde68a">Tugas Harian</b>' + daily.map(x=>{ const done=!!state.dailyTasks.claimed[x.id]; const ready=x.prog>=x.target;
+        return `<div class="tm-row"><div class="grow"><b>${x.title}</b><p>${x.prog}/${x.target} • Hadiah ${x.reward}</p></div><button class="btn-sm ${ready&&!done?'gold':''}" data-dtask="${x.id}" ${done||!ready?'disabled':''}>${done?'✅ Selesai':'Klaim'}</button></div>`;}).join('')
+        + '<b style="color:#fde68a">Misi</b>' + state.missions.map((m,i)=>{ const prog=getMissionProgress(m); const ready=!m.claimed&&prog>=m.target;
+          return `<div class="tm-row"><div class="grow"><b>${m.title}</b><p>${prog}/${m.target} • 🪙 ${m.gold} 💎 ${m.gems}</p></div><button class="btn-sm ${ready?'gold':''}" data-mission="${i}" ${m.claimed||!ready?'disabled':''}>${m.claimed?'✅ Selesai':'Klaim'}</button></div>`;}).join('');
+      body.querySelectorAll('[data-dtask]').forEach(btn=>btn.addEventListener('click',()=>{
+        const x=dailyTaskDefs().find(y=>y.id===btn.dataset.dtask); if(!x||x.prog<x.target||state.dailyTasks.claimed[x.id])return;
+        state.dailyTasks.claimed[x.id]=true; x.give(); SFX.victory(); toast('📜 Tugas selesai: '+x.reward+'!'); saveGame(); updateUI(); openTopMenu('tasks'); refreshTopBadges();
+      }));
+      body.querySelectorAll('[data-mission]').forEach(btn=>btn.addEventListener('click',()=>{
+        claimMission(state.missions[Number(btn.dataset.mission)]); openTopMenu('tasks'); refreshTopBadges();
+      }));
+    }
+    document.getElementById('topMenuDrop').classList.remove('open');
+    document.getElementById('topMenuModal').classList.add('open');
+    refreshTopBadges();
+  }
+  // Dragon Trial x1-x25 (Castle) — hadiah per menang langsung diberikan
+  function dragonStats(phase){
+    const baseHp=Math.max(12000,bossHpFor(Math.max(1,state.stageNum)))*1.65;
+    const baseAtk=enemyAtkFor('boss',Math.max(1,state.stageNum),state.maxWaves)*1.28;
+    return { hp:Math.round(baseHp*Math.pow(1.22,phase-1)), atk:Math.round(baseAtk*Math.pow(1.15,phase-1)) };
+  }
+  function spawnDragonPhase(){
+    const d=state.dragon25; if(!d)return; const st=dragonStats(d.phase); const w=canvasWidth||400;
+    state.bossActive=true; state.bossStage='dragon25'; state.isMarching=true; state.isDefeated=false;
+    state.enemies=[attachEnemySkills({kind:'boss',isMythBoss:true,name:'Naga Langit Penjaga Relic x'+d.phase,bossKey:'myth_dragon',bossGlow:'rgba(16,185,129,0.6)',x:w+42,hp:st.hp,maxHp:st.hp,atk:st.atk,def:Math.round(enemyDefFor('boss',Math.max(1,state.stageNum),state.maxWaves)*0.9),crit:24,critDmg:210,dodge:5,radius:36,speed:38,atkCd:1.05,skillCd:3.1,atkAnim:0,walkPhase:0,displayHp:st.hp,flash:0,phase:Math.random()*Math.PI*2,bossPhase:1,entranceTimer:1.3,phaseFlash:0})];
+    const bn=document.getElementById('bossWarningName'); if(bn)bn.textContent='🐉 UJIAN NAGA LANGIT x'+d.phase+(d.phase%5===0?' ⚠️ ENRAGE':'');
+    const bw=document.getElementById('bossWarning'); if(bw){bw.classList.add('show'); setTimeout(()=>bw.classList.remove('show'),1500);}
+    updateUI();
+  }
+  function startDragonTrial(){
+    if(!consumeEntry('dragon')){ renderDragonModal(); return; }
+    document.getElementById('mythModal').classList.remove('open');
+    document.querySelectorAll('.panel-view').forEach(v=>{v.classList.remove('active');v.style.display='';});
+    const gv=document.getElementById('view-gear'); if(gv)gv.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+    state.dragon25={phase:1,kills:0,gold:0,gems:0,essence:0,relics:0}; state.pendingPortalMode=null; state.portal=null;
+    toast('🐉 Ujian Naga Langit x1→x25 — hadiah tiap menang langsung masuk, mati pun tetap milikmu!');
+    spawnDragonPhase();
+  }
+  function renderDragonModal(){
+    ensureDailyState(); const info=entryInfo('dragon'); const st=dragonStats(1);
+    const wrap=document.querySelector('#mythModal .myth-card-wrap'); if(!wrap)return;
+    wrap.innerHTML=`
+      <div class="adv30-map" style="background-image:url('${ADV30_MAP_URI}')"></div><div class="adv30-shade"></div>
+      <button class="btn-sm" id="btnCloseMyth" aria-label="Tutup" style="position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;z-index:6">✕</button>
+      <div class="adv30-sheet">
+        <div class="adv30-title">🐉 Ujian Naga Langit — Relic &amp; Pet</div>
+        <div class="adv30-sub">Lawan Naga Langit <b>x1 → x25</b> terus ngulang, makin tinggi makin sakit.<br>
+        Hadiah tiap menang: <b>+1 Relic Naga</b> (upgrade skill) + <b>🔮 Pet Essence</b> (upgrade pet) + Gold + Diamond.<br>
+        Hero mati di x10/x15 pun hadiah yang sudah didapat <b>tetap diberikan</b>.<br>
+        x1 HP ${fmt(st.hp)} ATK ${fmt(st.atk)} • Masuk hari ini: <b>${info.used}/${ENTRY_FREE} gratis</b> • 🔑 Kunci: <b>${info.keys}</b> • 🔮 Pet Essence: <b>${state.petEssence||0}</b></div>
+        <button class="btn-sm gold" id="btnDragonFight" style="width:100%;margin-top:8px;padding:12px">⚔️ MULAI UJIAN NAGA x1 ${info.freeLeft?'('+info.freeLeft+' gratis tersisa)':info.keys?'(pakai 1 🔑)':'(limit habis)'}</button>
+        <button class="btn-sm" id="btnBuyKeyDragon" style="width:100%;margin-top:6px;padding:10px">🔑 Beli Kunci — ${KEY_PRICE_GEMS}💎 (punya ${info.keys})</button>
+      </div>`;
+    wrap.querySelector('#btnCloseMyth').addEventListener('click',()=>document.getElementById('mythModal').classList.remove('open'));
+    wrap.querySelector('#btnDragonFight').addEventListener('click',()=>{ensureAudio();startDragonTrial();});
+    wrap.querySelector('#btnBuyKeyDragon').addEventListener('click',()=>{ensureAudio();buyAdvKey(()=>renderDragonModal());});
+    document.getElementById('mythModal').classList.add('open');
+  }
+  (function wireTopMenu(){
+    const btn=document.getElementById('btnTopMenu'), drop=document.getElementById('topMenuDrop');
+    if(btn&&drop) btn.addEventListener('click',(e)=>{ e.stopPropagation(); ensureAudio(); refreshTopBadges(); drop.classList.toggle('open'); });
+    document.addEventListener('click',(e)=>{ if(drop&&drop.classList.contains('open')&&!drop.contains(e.target)) drop.classList.remove('open'); });
+    document.querySelectorAll('[data-topmenu]').forEach(el=>el.addEventListener('click',()=>{ensureAudio();openTopMenu(el.dataset.topmenu);}));
+    const close=document.getElementById('btnCloseTopMenu');
+    if(close) close.addEventListener('click',()=>document.getElementById('topMenuModal').classList.remove('open'));
+    const modal=document.getElementById('topMenuModal');
+    if(modal) modal.addEventListener('click',(e)=>{ if(e.target.id==='topMenuModal') modal.classList.remove('open'); });
+    const dragonBtn=document.getElementById('castleDragonBtn');
+    if(dragonBtn) dragonBtn.addEventListener('click',()=>{ensureAudio();renderDragonModal();});
+    setTimeout(refreshTopBadges,800);
+  })();
+
+  
+  // ===== UPGRADE ATRIBUT Lv.200 (scroll + waktu + rarity) & BLESSING DI SAMPING MAHKOTA =====
+  const ATTR_MAX_LV = 200;
+  function attrRarityIdx(g){ return Math.max(0, RARITIES.findIndex(r=>r.key===g.rarity)); }
+  function attrDurationSec(g){ const lv=g.attrLv||1; return Math.min(8*3600, Math.round(60*(1+lv*0.5)*(1+attrRarityIdx(g)*0.35))); }
+  function attrCostGold(g){ const lv=g.attrLv||1; return Math.round(100*Math.pow(lv,1.35)*(1+attrRarityIdx(g)*0.4)); }
+  function attrBonusPct(g){ return 1.5 + attrRarityIdx(g)*0.5; }
+  function fmtDur(sec){ sec=Math.max(0,Math.ceil(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+    return (h?h+'j ':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
+  function renderAttrUpgrade(slotKey){
+    const g=state.gear[slotKey]; const body=document.getElementById('ecAttrBody'); if(!g||!body)return;
+    g.attrLv=Math.max(1,Math.min(ATTR_MAX_LV,g.attrLv||1));
+    document.getElementById('ecAttrLv').textContent='Lv.'+g.attrLv+'/'+ATTR_MAX_LV;
+    document.getElementById('ecAttrRarity').textContent=(g.rarityLabel||g.rarity||'')+' • +'+attrBonusPct(g).toFixed(1)+'% atribut/level';
+    const up=state.gearUpgrade;
+    if(g.attrLv>=ATTR_MAX_LV){ body.innerHTML='<button class="btn-sm gold" disabled style="width:100%">🏆 Atribut MAX Lv.200</button>'; return; }
+    if(up && up.slot===slotKey){
+      const remain=Math.max(0,(up.endsAt-Date.now())/1000);
+      body.innerHTML = remain>0
+        ? `<div class="ench-hint">⏳ Upgrade ke Lv.${up.toLv} berjalan — sisa <b class="attr-remain">${fmtDur(remain)}</b><br>📜 Gulungan: ${state.gulungan||0} (1 gulungan = -5 menit)</div>
+           <div style="display:flex;gap:6px"><button class="btn-sm" id="btnAttrScroll30" style="flex:1" ${(state.gulungan||0)<1?'disabled':''}>📜 Reduce 30 menit (6)</button>
+           <button class="btn-sm gold" id="btnAttrScrollAll" style="flex:1" ${(state.gulungan||0)<1?'disabled':''}>📜 Selesaikan (${Math.min(state.gulungan||0,Math.ceil(remain/300))} gulungan)</button></div>`
+        : `<button class="btn-sm gold" id="btnAttrClaim" style="width:100%;padding:11px">✅ Klaim Atribut Lv.${up.toLv} (+${attrBonusPct(g).toFixed(1)}%)</button>`;
+      const useScrolls=(n)=>{ n=Math.max(0,Math.min(n,state.gulungan||0,Math.ceil(Math.max(0,(state.gearUpgrade.endsAt-Date.now())/1000)/300)));
+        if(n<1){toast('📜 Gulungan habis — kalahkan Boss untuk +2 gulungan.');return;}
+        state.gulungan-=n; state.gearUpgrade.endsAt-=n*300000;
+        toast(`📜 ${n} gulungan dipakai: -${n*5} menit.`); saveGame(); renderAttrUpgrade(slotKey); };
+      const b30=document.getElementById('btnAttrScroll30'); if(b30)b30.addEventListener('click',()=>useScrolls(6));
+      const bAll=document.getElementById('btnAttrScrollAll'); if(bAll)bAll.addEventListener('click',()=>useScrolls(9999));
+      const bClaim=document.getElementById('btnAttrClaim');
+      if(bClaim)bClaim.addEventListener('click',()=>{
+        const pct=attrBonusPct(g)/100;
+        g.attrLv=Math.min(ATTR_MAX_LV,up.toLv);
+        if(g.atk)g.atk+=Math.max(1,Math.round(g.atk*pct));
+        if(g.def)g.def+=Math.max(1,Math.round(g.def*pct));
+        if(g.hp)g.hp+=Math.max(5,Math.round(g.hp*pct));
+        state.gearUpgrade=null; SFX.victory();
+        toast(`📈 ${g.name} Atribut naik ke Lv.${g.attrLv}/200!`);
+        const st=calcStats(); state.hero.maxHp=st.maxHp; state.hero.hp=Math.min(st.maxHp,state.hero.hp);
+        saveGame(); renderGearGrid(); renderEnchantModal(slotKey); updateUI();
+      });
+    } else if(up){
+      body.innerHTML=`<div class="ench-hint">⏳ Upgrade atribut sedang berjalan di item lain (${up.slot} → Lv.${up.toLv}). Selesaikan dulu.</div>`;
+    } else {
+      const cost=attrCostGold(g), dur=attrDurationSec(g);
+      body.innerHTML=`<div class="ench-hint">Lv.${g.attrLv} → Lv.${g.attrLv+1} • Bonus +${attrBonusPct(g).toFixed(1)}% ATK/DEF/HP • Waktu ⏳ ${fmtDur(dur)} • 📜 Gulungan: ${state.gulungan||0}</div>
+        <button class="btn-sm gold" id="btnAttrStart" style="width:100%;padding:11px" ${state.gold<cost?'disabled':''}>📈 Start Upgrade Lv.${g.attrLv+1} (🪙 ${cost.toLocaleString()} • ⏳ ${fmtDur(dur)})</button>`;
+      const b=document.getElementById('btnAttrStart');
+      if(b)b.addEventListener('click',()=>{
+        if(state.gold<cost||state.gearUpgrade)return;
+        state.gold-=cost;
+        state.gearUpgrade={slot:slotKey,endsAt:Date.now()+dur*1000,toLv:g.attrLv+1};
+        toast(`📈 Upgrade Atribut ${g.name} ke Lv.${g.attrLv+1} mulai — ${fmtDur(dur)}. Pakai gulungan untuk mempercepat.`);
+        saveGame(); renderAttrUpgrade(slotKey); updateUI();
+      });
+    }
+  }
+  setInterval(()=>{ try{
+    if(state.gearUpgrade && document.getElementById('enchantModal').classList.contains('open') && _activeEnchantSlot===state.gearUpgrade.slot){
+      const remain=(state.gearUpgrade.endsAt-Date.now())/1000;
+      document.querySelectorAll('.attr-remain').forEach(el=>el.textContent=fmtDur(remain));
+      if(remain<=0) renderAttrUpgrade(_activeEnchantSlot);
+    } }catch(e){} },1000);
+  (function wireBlessingCrown(){
+    const btn=document.getElementById('btnBlessingCrown'); if(!btn)return;
+    btn.addEventListener('click',()=>{
+      ensureAudio();
+      const card=document.getElementById('blessingCard');
+      const body=document.getElementById('blessingModalBody');
+      if(card&&body) body.appendChild(card);
+      renderBlessingCard();
+      document.getElementById('blessingModal').classList.add('open');
+    });
+    const close=()=>{
+      document.getElementById('blessingModal').classList.remove('open');
+      const card=document.getElementById('blessingCard');
+      const train=document.getElementById('campDetailTraining');
+      const list=document.getElementById('trainList');
+      if(card&&train){ if(list) train.insertBefore(card,list); else train.appendChild(card); }
+    };
+    const cb=document.getElementById('btnCloseBlessingModal'); if(cb)cb.addEventListener('click',close);
+    const modal=document.getElementById('blessingModal');
+    if(modal)modal.addEventListener('click',(e)=>{ if(e.target.id==='blessingModal')close(); });
+  })();
+
   const castleMythBtn = document.getElementById('castleMythBtn');
   if (castleMythBtn) castleMythBtn.addEventListener('click', () => { ensureAudio(); openMythModal(); });
   const btnCloseMyth = document.getElementById('btnCloseMyth');
@@ -10898,9 +11308,10 @@
     if (!state.companion.pets) state.companion.pets = {};
     COMPANION_PETS.forEach(pet => {
       if (!state.companion.pets[pet.id]) {
-        state.companion.pets[pet.id] = { owned: false, level: 1, skills: { a1: 1, a2: 1, p1: 1, p2: 1 } };
+        state.companion.pets[pet.id] = { owned: false, level: 1, star: 0, talents: [1,1,0,0,0,0,0,0], skills: { a1: 1, a2: 1, p1: 1, p2: 1 } };
       }
     });
+    COMPANION_PETS.forEach(pet => { const d=state.companion.pets[pet.id]; if(typeof d.star!=='number')d.star=0; if(!Array.isArray(d.talents)||d.talents.length<8)d.talents=[1,1,0,0,0,0,0,0]; });
     if (state.companion.owned && !state.companion.pets.fox.owned) state.companion.pets.fox.owned = true;
     if (state.companion.active && !state.companion.activeId) state.companion.activeId = 'fox';
     if (state.companion.activeId && (!state.companion.pets[state.companion.activeId] || !state.companion.pets[state.companion.activeId].owned)) {
@@ -11234,6 +11645,17 @@
         </div>
       </div>
 
+      ${pd.owned ? (()=>{ const talSum=(pd.talents||[]).reduce((a,b)=>a+(b||0),0);
+        const bonus=(2.8+(pd.level-1)*0.35+(pd.star||0)*1.5+talSum*0.4).toFixed(2);
+        const upCost=40+pd.level*20, starCost=150*((pd.star||0)+1);
+        return `<div class="pet-inherit">Inheritance Ratio&nbsp; ATK 70%&nbsp; HP 70%&nbsp; DEF 70%<br>Bonus to Hero&nbsp; ATK+${bonus}%&nbsp; HP+${bonus}%&nbsp; DEF+${bonus}% &nbsp; ${'⭐'.repeat(pd.star||0)}${'☆'.repeat(5-(pd.star||0))}</div>
+        <div class="pet-sec-title">🌟 Talent (ketuk untuk upgrade pakai 🔮 Pet Essence)</div>
+        <div class="pet-talent-grid">${(pd.talents||[1,1,0,0,0,0,0,0]).map((lv,i)=>`<button class="pet-talent ${lv?'on':'locked'}" type="button" data-talent="${i}">${lv?'🌟':'🔒'}<br>${lv?'Lv.'+lv:'Terkunci'}<br><small>${30*(lv+1)}🔮</small></button>`).join('')}</div>
+        <div style="text-align:center;font-weight:900;color:${(state.petEssence||0)>=upCost?'#4ade80':'#f87171'}">🔮 Pet Essence ${state.petEssence||0} / ${upCost} <small style="color:#cbd5e1">(dari Ujian Naga di Castle)</small></div>
+        <div class="pet-actions">
+          <button class="btn-sm gold" type="button" id="btnPetEssenceUp" ${pd.level>=30?'disabled':''}>⬆️ Upgrade (${upCost}🔮)</button>
+          <button class="btn-sm gold" type="button" id="btnPetStarUp" ${(pd.star||0)>=5?'disabled':''}>⭐ Star Up (${starCost}🔮)</button>
+        </div>`; })() : ''}
       <div class="pet-actions">
         ${!pd.owned
           ? `<button class="btn-sm gold" type="button" id="btnBuyPetDirect">💎 Beli (${pet.price} Gem)</button>`
@@ -11338,6 +11760,25 @@
       saveGame(); renderCompanion(); renderCampExtras(); updateUI();
     }));
 
+    const essUp=document.getElementById('btnPetEssenceUp');
+    if(essUp) essUp.addEventListener('click',()=>{ const cost=40+pd.level*20;
+      if(pd.level>=30)return; if((state.petEssence||0)<cost){toast('🔮 Pet Essence kurang — lawan Ujian Naga di Castle!');return;}
+      state.petEssence-=cost; pd.level+=1; SFX.equip(); toast(`⬆️ ${pet.name} naik ke Lv.${pd.level}!`);
+      saveGame(); renderCompanion(); renderCampExtras(); updateUI(); });
+    const starUp=document.getElementById('btnPetStarUp');
+    if(starUp) starUp.addEventListener('click',()=>{ const cost=150*((pd.star||0)+1);
+      if((pd.star||0)>=5)return;
+      if(pd.level<((pd.star||0)+1)*5){toast(`⭐ Star Up butuh pet Lv.${((pd.star||0)+1)*5} dulu (sekarang Lv.${pd.level}).`);return;}
+      if((state.petEssence||0)<cost){toast('🔮 Pet Essence kurang — lawan Ujian Naga di Castle!');return;}
+      state.petEssence-=cost; pd.star=(pd.star||0)+1; SFX.victory(); toast(`⭐ ${pet.name} Star ${pd.star}! Bonus ke Hero naik.`);
+      saveGame(); renderCompanion(); renderCampExtras(); updateUI(); });
+    el.querySelectorAll('[data-talent]').forEach(btn=>btn.addEventListener('click',()=>{
+      const i=Number(btn.dataset.talent); pd.talents=pd.talents||[1,1,0,0,0,0,0,0];
+      const lv=pd.talents[i]||0; if(lv>=5){toast('🌟 Talent sudah MAX.');return;}
+      const cost=30*(lv+1);
+      if((state.petEssence||0)<cost){toast('🔮 Pet Essence kurang — lawan Ujian Naga di Castle!');return;}
+      state.petEssence-=cost; pd.talents[i]=lv+1; SFX.equip(); toast(`🌟 Talent ${i+1} naik ke Lv.${pd.talents[i]}!`);
+      saveGame(); renderCompanion(); renderCampExtras(); updateUI(); }));
     el.querySelectorAll('[data-comp-day]').forEach(card => card.addEventListener('click', () => {
       const day = Number(card.dataset.compDay);
       if (state.companion.claimedDays.includes(day)) { toast('Sudah diklaim.'); return; }
@@ -12225,6 +12666,7 @@
       if (m) m.classList.remove('open');
     }
 
+    window.__openHub = openHub;
     const btnOpen = document.getElementById('btnOpenHub');
     if (btnOpen) btnOpen.addEventListener('click', () => openHub());
     const btnClose = document.getElementById('btnCloseHub');
