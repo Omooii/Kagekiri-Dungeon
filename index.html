@@ -2207,7 +2207,8 @@
   body.boss-fight .world-ticker,
   body.boss-fight #btnBossTop,
   body.boss-fight .starter-buy-under-boss{display:none !important}
-  body.boss-fight .arena-wrap{flex:1 1 auto !important;min-height:0 !important;border-bottom:none !important}
+  body.boss-fight .arena-wrap{flex:0 0 84% !important;min-height:0 !important;border-bottom:none !important;margin:auto 0 !important} /* Tatang 29 Des 20:12: arena boss tidak terlalu lebar/tinggi, layar skill naik */
+  body.boss-fight .orb-strip{bottom:4px !important}
   body.boss-fight .boss-hud-bar{top:8px !important;left:16% !important;right:16% !important;padding:3px 8px 4px !important;border-radius:10px !important;opacity:.94}
   body.boss-fight #bhbName{font-size:11px !important}
   body.boss-fight .bhb-track{height:10px !important}
@@ -7377,11 +7378,12 @@
     const phase = e.walkPhase * 2.15 + e.phase; // langkah dari jarak gerak asli
     const hip = 0.60, c1 = 0.40, c2 = 0.60, strips = 24;
     const rawL = Math.sin(phase), rawR = Math.sin(phase + Math.PI);
-    const liftL = Math.pow(Math.max(0, rawL), 1.8) * 8.5 * blend;
-    const liftR = Math.pow(Math.max(0, rawR), 1.8) * 8.5 * blend;
+    const _liftAmp = id === 'zeus' ? 5.0 : 8.5; // Zeus berbobot: kaki tidak melayang
+    const liftL = Math.pow(Math.max(0, rawL), 1.8) * _liftAmp * blend;
+    const liftR = Math.pow(Math.max(0, rawR), 1.8) * _liftAmp * blend;
     const strideL = -Math.cos(phase) * 6.0 * blend, strideR = -Math.cos(phase + Math.PI) * 6.0 * blend;
     const contactB = 0.5 + 0.5 * Math.cos(phase * 2);
-    const bodyBob = blend * contactB * 1.7 - Math.max(liftL, liftR) * 0.10 + (1 - blend) * Math.sin(time * 2.6 + e.phase) * 1.4; // turun saat kaki menapak
+    const bodyBob = blend * contactB * 1.7 - Math.max(liftL, liftR) * 0.10 + (id === 'zeus' ? 0 : (1 - blend) * Math.sin(time * 2.6 + e.phase) * 1.4); // Zeus napak tanah, tanpa bob melayang idle
     ctx.save(); ctx.translate(Math.sin(phase) * 2.4 * blend, bodyBob); ctx.rotate(-Math.sin(phase) * 0.022 * blend); // bobot pindah ke kaki tumpu, bahu melawan pinggul
     slice(0, 0, 1, hip + 0.03, 0, 0); ctx.restore();
     for (let i = 0; i < strips; i++) {
@@ -7427,7 +7429,8 @@
     let lunge = spinLunge, atkTilt = 0, upperArmSwing = 0, weaponArmSwing = 0, legLean = 0, atkStretchX = 1, atkStretchY = 1;
     let showEnemySlash = false;
     const isClawBoss = isBoss && (e.bossKey === 'boss_spiky_lizard' || e.bossKey === 'boss_lava_lizard');
-    const isLightningBoss = isBoss && (e.bossKey === 'boss_electric_lizard' || e.bossKey === 'boss_lizard');
+    const isZeus = isBoss && e.bossKey === 'myth30_zeus';
+    const isLightningBoss = isBoss && (e.bossKey === 'boss_electric_lizard' || e.bossKey === 'boss_lizard' || isZeus); // serangan biasa Zeus = petir
     if (e.atkAnim > 0 && !isSpinning) {
       if (atkP < 0.22) {
         const u = atkP / 0.22;
@@ -7623,8 +7626,9 @@
       const ih = img.naturalHeight || img.height;
       const drawW = drawH * (iw / ih);
       ctx.save();
+      if (isZeus && !dying) ctx.translate(0, 14); // Zeus napak tanah: sepatu bot ke garis tanah (bawah sprite = jubah)
       ctx.scale(sx, sy);
-      ctx.rotate(eTilt);
+      ctx.rotate(isZeus ? eTilt * 0.35 : eTilt); // Zeus tidak miring melayang saat menyerang
       if (isBoss && String(e.bossKey||'').startsWith('myth30_') && !isSpinning && !(e.atkAnim > 0 && !dying)) {
         drawMythFullbody(e, img, drawW, drawH, time, eWalking && !dying);
       } else if (isSpinning && !dying) {
@@ -8816,6 +8820,14 @@
                 if (!isSkillCast) {
                   const bColor = e.kind === 'boss' ? (e.bossGlow || '#f59e0b').replace(/0\.\d+\)/, '0.95)') : e.kind === 'orc_brute' ? '#a3e635' : e.kind === 'knight' ? '#c084fc' : e.kind === 'goblin_shield' ? '#fbbf24' : '#f87171';
                   state.vfx.push({ type: 'enemy_slash', x: heroX + 18, y: canvasHeight * 0.84 - (e.kind === 'boss' ? 50 : 38), life: 0.16, maxLife: 0.16, color: bColor });
+                  if (e.bossKey === 'myth30_zeus') { // Serangan biasa Zeus: sambaran petir ke hero (Tatang 29 Des)
+                    SFX.lightning();
+                    state.vfx.push({ type: 'lightning', x: heroX + 14, y: canvasHeight * 0.84 - 6, life: 0.34, maxLife: 0.34, color: '#7ce7ff' });
+                    state.vfx.push({ type: 'enemy_slash', x: heroX + 18, y: canvasHeight * 0.84 - 56, life: 0.20, maxLife: 0.20, color: '#fde047' });
+                    addBurst(heroX + 14, canvasHeight * 0.84 - 44, '#7ce7ff', 10);
+                    state.skyFlash = { color: '#7ce7ff', alpha: 0.16, life: 0.20, maxLife: 0.20 };
+                    state.shake = Math.max(state.shake, 4);
+                  }
                 }
                 applyHeroHit(e, skMult, skColor);
               }
