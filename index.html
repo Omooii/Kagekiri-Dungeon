@@ -7471,9 +7471,10 @@
       // Ekor ular hidup: strip horizontal gelombang membesar ke bawah,
       // badan atas tetap tegak; idle gelombang pelan, jalan lebih besar.
       const strips = 28, start = id === 'medusa' ? 0.44 : 0.50;
-      const amp = (id === 'medusa' ? 3.0 + blend * 8.0 : 2.5 + blend * 6.5);
-      const sway = Math.sin(time * 2.2 + e.phase) * (1.2 + blend * 1.6);
-      const wavePhase = e.walkPhase * 2.2 + (1 - blend) * time * 2.6 + e.phase; // gelombang dari jarak gerak
+      const tailBlend = Math.max(blend, 0.62); // ekor kelok-kelok terus, termasuk diam menyerang (Tatang)
+      const amp = (id === 'medusa' ? 3.0 + tailBlend * 8.0 : 2.5 + tailBlend * 6.5);
+      const sway = Math.sin(time * 2.2 + e.phase) * (1.2 + tailBlend * 1.6);
+      const wavePhase = time * 2.6 + e.walkPhase * 0.6 + e.phase; // gelombang ekor hidup terus
       for (let i = 0; i < strips; i++) {
         const t = i / strips, sy = Math.floor(t * ih), sh = Math.ceil(ih / strips) + 1;
         const dy = Y(t), dh = drawH / strips + 1;
@@ -7505,6 +7506,82 @@
       slice(c2 - 0.015, fy, 1 - c2 + 0.015, fh, strideR * w, -liftR * w + bodyBob * (1 - w));
       slice(c1 - 0.008, fy, c2 - c1 + 0.016, fh, midDrift * w, -midLift * w + bodyBob * (1 - w));
     }
+  }
+
+  // Lengan senjata dua kaki (koreksi Tatang 30 Des 11:26): bukan hanya
+  // tubuh yang bergerak. Slice lengan+senjata dipisah dari sprite asli
+  // tiap Orc/bos, berputar sendiri pada titik genggaman/bahu — ayun
+  // berlawanan langkah saat jalan, ayun penuh saat serangan dasar.
+  // Metode frame file Preview Goblin/Orc/Boss Tatang: serangan frame
+  // 0.28/0.56/0.80, kena p>=0.30; kapak Orc genggaman ujung gagang.
+  const BIPED_ARM_DEFS = {
+    goblin:       { poly: [[0,0.30],[0.34,0.34],[0.36,0.62],[0,0.64]], pivot: [0.16,0.48] },
+    orc_archer:   { poly: [[0,0.02],[0.38,0.18],[0.38,0.70],[0,0.76]], pivot: [0.31,0.40] },
+    knight:       { poly: [[0,0.36],[0.40,0.42],[0.40,0.66],[0,0.68]], pivot: [0.28,0.52] },
+    goblin_shield:{ poly: [[0,0.28],[0.40,0.34],[0.40,0.76],[0,0.78]], pivot: [0.24,0.52] },
+    orc_brute:    { poly: [[0,0.44],[0.42,0.50],[0.42,0.80],[0,0.82]], pivot: [0.48,0.68] },
+    minotaur:     { poly: [[0,0.42],[0.40,0.48],[0.40,0.80],[0,0.82]], pivot: [0.30,0.58] },
+    boss:         { poly: [[0,0.20],[0.40,0.30],[0.42,0.66],[0,0.70]], pivot: [0.42,0.42] },
+    boss_goblin:  { poly: [[0,0.34],[0.42,0.40],[0.42,0.74],[0,0.76]], pivot: [0.34,0.58] },
+    boss_frost:   { poly: [[0,0.26],[0.42,0.36],[0.44,0.74],[0,0.76]], pivot: [0.38,0.62] },
+    boss_oni:     { poly: [[0,0.32],[0.44,0.40],[0.44,0.72],[0,0.74]], pivot: [0.40,0.58] },
+    myth30_medusa:{ poly: [[0,0.42],[0.38,0.46],[0.38,0.68],[0,0.70]], pivot: [0.34,0.50] }, // tangan+orb petrify
+    myth30_orochi:{ poly: [[0,0.18],[0.42,0.24],[0.42,0.58],[0,0.62]], pivot: [0.38,0.42] }, // kepala depan cast
+  };
+  function bipedArmParts(img, iw, ih, key) {
+    const cfg = BIPED_ARM_DEFS[key] || BIPED_ARM_DEFS.boss;
+    if (img._bipedArmKey === key && img._bipedArmParts) return img._bipedArmParts;
+    try {
+      const mk = (keep) => {
+        const c = document.createElement('canvas'); c.width = iw; c.height = ih;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        g.globalCompositeOperation = keep ? 'destination-in' : 'destination-out';
+        g.beginPath();
+        cfg.poly.forEach(([fx, fy], i) => { const x = fx * iw, y = fy * ih; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); });
+        g.closePath(); g.fill(); return c;
+      };
+      img._bipedArmParts = { cfg, body: mk(false), arm: mk(true) };
+      img._bipedArmKey = key;
+      return img._bipedArmParts;
+    } catch (err) { return null; }
+  }
+  // Gambar torso (tanpa lengan senjata) + slice lengan senjata berputar
+  // pada genggaman. Koordinat: origin tanah, dstSplit = garis pinggul.
+  function drawBipedWeaponUpper(e, img, iw, ih, drawW, drawH, splitY, overlapY, torsoAngle, armAngle, weightX, dstSplit, spriteKey) {
+    const parts = bipedArmParts(img, iw, ih, spriteKey);
+    if (!parts) return false;
+    const cfg = parts.cfg;
+    ctx.save();
+    ctx.translate(weightX, dstSplit);
+    ctx.rotate(torsoAngle);
+    ctx.drawImage(parts.body, 0, 0, iw, ih * (splitY + overlapY),
+      -drawW / 2, -drawH * splitY, drawW, drawH * (splitY + overlapY));
+    ctx.restore();
+    const pivotX = -drawW / 2 + cfg.pivot[0] * drawW + weightX;
+    const pivotY = dstSplit + (cfg.pivot[1] - splitY) * drawH;
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(torsoAngle + armAngle);
+    ctx.drawImage(parts.arm, -cfg.pivot[0] * drawW, -cfg.pivot[1] * drawH, drawW, drawH);
+    ctx.restore();
+    e._armAngle = armAngle; (window.__armAngles = window.__armAngles || {})[spriteKey] = armAngle;
+    return true;
+  }
+  // Slice tangan/orb saja di atas badan melata (Medusa/Orochi): ekor
+  // tetap digambar drawMythFullbody, tangan terangkat sendiri.
+  function drawCasterArm(e, img, iw, ih, drawW, drawH, armAngle, spriteKey) {
+    const parts = bipedArmParts(img, iw, ih, spriteKey);
+    if (!parts) return false;
+    const cfg = parts.cfg;
+    const pivotX = -drawW / 2 + cfg.pivot[0] * drawW;
+    const pivotY = -drawH + 11 + cfg.pivot[1] * drawH;
+    ctx.save();
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(armAngle);
+    ctx.drawImage(parts.arm, -cfg.pivot[0] * drawW, -cfg.pivot[1] * drawH, drawW, drawH);
+    ctx.restore();
+    e._armAngle = armAngle; (window.__armAngles = window.__armAngles || {})[spriteKey] = armAngle;
+    return parts;
   }
   function drawEnemy(e, groundY, time) {
     const isBoss = e.kind === 'boss';
@@ -7602,6 +7679,7 @@
       }
     }
 
+    if (e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi') lunge = 0; // diam di tempat serang jarak jauh, ekor saja kelok-kelok
     if ((e.bossKey === 'myth30_cerberus' || e.bossKey === 'myth30_fenrir') && e.atkAnim > 0 && e.hp > 0) {
       // Menerkam (lunge) 4 kaki spek Tatang: terkam ke depan saat serangan dasar
       lunge -= Math.sin(Math.max(0, Math.min(1, atkP)) * Math.PI) * 26;
@@ -7811,7 +7889,34 @@
       } else if (hoverDef && !isSpinning) {
         // Badan utuh hover: Zeus/Eclipse/Naga Terbang prajurit.
         ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
-      } else if (isBoss && String(e.bossKey||'').startsWith('myth30_') && !isSpinning && !(e.atkAnim > 0 && !dying)) {
+      } else if (isBoss && (e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi') && !isSpinning && !dying) {
+        // Medusa/Orochi: diam di tempat, ekor kelok-kelok terus, tangan
+        // + orb terangkat sendiri saat cast (video Tatang), proyektil
+        // keluar dari posisi orb. Badan melata tanpa slice tangan,
+        // lalu slice tangan/orb berputar pada bahu.
+        const _castParts = bipedArmParts(img, iw, ih, spriteKey);
+        drawMythFullbody(e, _castParts ? _castParts.body : img, drawW, drawH, time, eWalking);
+        const _castAngle = e.atkAnim > 0 ? weaponArmSwing * 0.72 : Math.sin(time * 2.6 + e.phase) * 0.06;
+        drawCasterArm(e, img, iw, ih, drawW, drawH, _castAngle, spriteKey);
+        if (e.atkAnim > 0 && atkP < 0.42) {
+          const _orbF = e.bossKey === 'myth30_medusa' ? [0.18, 0.58] : [0.16, 0.34];
+          const _pivF = BIPED_ARM_DEFS[spriteKey].pivot;
+          const _rx = (_orbF[0] - _pivF[0]) * drawW, _ry = (_orbF[1] - _pivF[1]) * drawH;
+          const _ca = Math.cos(_castAngle), _sa = Math.sin(_castAngle);
+          const _ox = -drawW / 2 + _pivF[0] * drawW + _rx * _ca - _ry * _sa;
+          const _oy = -drawH + 11 + _pivF[1] * drawH + _rx * _sa + _ry * _ca;
+          const _grow = atkP < 0.28 ? atkP / 0.28 : Math.max(0, 1 - (atkP - 0.28) / 0.14);
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          const _og = ctx.createRadialGradient(_ox, _oy, 2, _ox, _oy, 22);
+          const _oc = e.bossKey === 'myth30_medusa' ? '74,222,128' : '167,139,250';
+          _og.addColorStop(0, 'rgba(255,255,255,' + (0.85 * _grow) + ')');
+          _og.addColorStop(0.35, 'rgba(' + _oc + ',' + (0.75 * _grow) + ')');
+          _og.addColorStop(1, 'rgba(' + _oc + ',0)');
+          ctx.fillStyle = _og; ctx.beginPath(); ctx.arc(_ox, _oy, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          e._orbX = e.x + _ox; e._orbY = _oy;
+        }
+      } else if (isBoss && String(e.bossKey||'').startsWith('myth30_') && !animDef && !isSpinning && !(e.atkAnim > 0 && !dying)) {
         drawMythFullbody(e, img, drawW, drawH, time, eWalking && !dying);
       } else if (isSpinning && !dying) {
         const spinCol = e.spinColor || '#84cc16';
@@ -7903,27 +8008,29 @@
         ctx.drawImage(img, 0, srcSplit - ih * 0.04, iw, ih - srcSplit + ih * 0.04,
           -drawW / 2, dstSplit - drawH * 0.04 - 6, drawW, drawH * (1 - splitY) + drawH * 0.04);
         ctx.restore();
-        // 2. Main upper torso/head pivoting cleanly at spine center (zero gap!)
-        ctx.save();
-        ctx.translate(0, dstSplit);
-        ctx.rotate(upperArmSwing);
-        ctx.drawImage(img, iw * (armSplitX - 0.05), 0, iw * (1 - armSplitX + 0.05), srcSplit + ih * overlapY,
-          -drawW / 2 + drawW * (armSplitX - 0.05), -drawH * splitY,
-          drawW * (1 - armSplitX + 0.05), drawH * splitY + drawH * overlapY);
-        // 3. Lengan senjata + kapak: Orc berputar pada titik genggaman
-        // di UJUNG gagang kapak (seperti memegang stik bisbol, Tatang) —
-        // tangan tetap di ujung gagang tiap frame, mata kapak di ujung
-        // jauh menyapu busur lebar. Bos tetap pivot bahu.
-        const shX = isOrcAxe ? -drawW * 0.30 : -drawW * 0.08;
-        const shY = isOrcAxe ? -drawH * 0.18 : -drawH * 0.28;
-        ctx.save();
-        ctx.translate(shX, shY);
-        ctx.rotate(weaponArmSwing * (isOrcAxe ? 1.18 : 0.72)); // ayunan bisbol bertenaga dari ujung gagang
-        ctx.drawImage(img, 0, 0, iw * (armSplitX + 0.06), srcSplit + ih * overlapY,
-          -drawW / 2 - shX, -drawH * splitY - shY,
-          drawW * (armSplitX + 0.06), drawH * splitY + drawH * overlapY);
-        ctx.restore();
-        ctx.restore();
+        // 2+3. Torso + lengan senjata sendiri berayun pada genggaman
+        // (koreksi Tatang: bukan hanya tubuh yang bergerak). Orc kapak
+        // genggaman ujung gagang gaya stik bisbol; Goblin lempar pisau;
+        // Bos tebasan berat. Sprite asli tiap Orc/bos tidak diganti.
+        const _atkArmAngle = weaponArmSwing * (isOrcAxe ? 1.18 : 0.72);
+        if (!animDef || !drawBipedWeaponUpper(e, img, iw, ih, drawW, drawH, splitY, overlapY, upperArmSwing, _atkArmAngle, 0, dstSplit, spriteKey)) {
+          ctx.save();
+          ctx.translate(0, dstSplit);
+          ctx.rotate(upperArmSwing);
+          ctx.drawImage(img, iw * (armSplitX - 0.05), 0, iw * (1 - armSplitX + 0.05), srcSplit + ih * overlapY,
+            -drawW / 2 + drawW * (armSplitX - 0.05), -drawH * splitY,
+            drawW * (1 - armSplitX + 0.05), drawH * splitY + drawH * overlapY);
+          const shX = isOrcAxe ? -drawW * 0.30 : -drawW * 0.08;
+          const shY = isOrcAxe ? -drawH * 0.18 : -drawH * 0.28;
+          ctx.save();
+          ctx.translate(shX, shY);
+          ctx.rotate(_atkArmAngle);
+          ctx.drawImage(img, 0, 0, iw * (armSplitX + 0.06), srcSplit + ih * overlapY,
+            -drawW / 2 - shX, -drawH * splitY - shY,
+            drawW * (armSplitX + 0.06), drawH * splitY + drawH * overlapY);
+          ctx.restore();
+          ctx.restore();
+        }
       } else if ((eWalking || (isBoss && (e._walkBlend || 0) > 0.03)) && !dying) {
         // Jalan boss sempurnakan: fase dari jarak gerak asli (kaki tidak
         // meluncur), kaki jauh gelap di belakang, kaki dekat di depan,
@@ -7955,13 +8062,25 @@
             drawW / 2, drawH * (1 - splitY) + dstOverlap * 0.4);
           ctx.restore();
         });
-        // Torso atas overlap pinggul, sway melawan langkah + napas idle
-        ctx.save();
-        ctx.translate(weightX, dstSplit);
-        ctx.rotate(torsoSway);
-        ctx.drawImage(img, 0, 0, iw, srcSplit + overlap,
-          -drawW / 2, -drawH * splitY, drawW, drawH * splitY + dstOverlap);
-        ctx.restore();
+        // Torso atas + lengan senjata berayun sendiri berlawanan langkah
+        // kaki (koreksi Tatang 11:26 — bukan hanya tubuh yang bergerak):
+        // lengan maju saat kaki senada mundur, senjata ikut berayun.
+        const _walkArmAmp = animDef ? (animDef.isBoss ? 0.15 : animDef.ranged ? 0.22 : 0.18) : 0;
+        const _walkArmAngle = Math.sin(phaseW) * _walkArmAmp * wBlend;
+        if (!animDef || !drawBipedWeaponUpper(e, img, iw, ih, drawW, drawH, splitY, 0.08, torsoSway, _walkArmAngle, weightX, dstSplit, spriteKey)) {
+          ctx.save();
+          ctx.translate(weightX, dstSplit);
+          ctx.rotate(torsoSway);
+          ctx.drawImage(img, 0, 0, iw, srcSplit + overlap,
+            -drawW / 2, -drawH * splitY, drawW, drawH * splitY + dstOverlap);
+          ctx.restore();
+        }
+      } else if (animDef && !dying) {
+        // Siaga: lengan senjata tetap hidup, ayun pelan pada genggaman
+        const _idleArm = Math.sin(time * 2.6 + e.phase) * 0.07;
+        if (!drawBipedWeaponUpper(e, img, iw, ih, drawW, drawH, 0.60, 0.40, 0, _idleArm, 0, -drawH + 11 + drawH * 0.60, spriteKey)) {
+          ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
+        }
       } else {
         ctx.drawImage(img, -drawW / 2, -drawH + 11, drawW, drawH);
       }
@@ -8975,7 +9094,7 @@
             const minGap = (e.kind === 'boss' && prevEnemy.kind === 'boss') ? 102 : (e.kind === 'orc_brute' || prevEnemy.kind === 'orc_brute') ? 54 : 42;
             targetStop = Math.max(targetStop, prevEnemy.x + minGap);
           }
-          if (e.x > targetStop + 2) {
+          if (e.x > targetStop + 2 && !((e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi') && e.atkAnim > 0)) { // Medusa diam saat cast
             const moveStep = Math.min(e.speed * dt, e.x - targetStop);
             const prevStep = _anim ? Math.floor((e.animPhase || 0) * _anim.wpMul) : 0;
             e.x -= moveStep;
@@ -8990,10 +9109,10 @@
           } else {
             e._isMoving = false;
           }
-          if (!(e.kind==='boss' && e.entranceTimer > 0) && e.x <= heroX + (_anim ? _anim.stopDist + 60 : e.kind === 'naga_terbang' ? 282 : (e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi') ? 298 : e.isTwinBoss ? 235 : 155)) {
+          if (!(e.kind==='boss' && e.entranceTimer > 0) && e.x <= heroX + (_anim ? _anim.stopDist + 60 : e.kind === 'naga_terbang' ? 282 : (e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi') ? 246 : e.isTwinBoss ? 235 : 155)) {
             e.atkCd -= dt;
             if (e.atkCd <= 0) {
-              e.atkDur = (e.bossKey === 'myth30_cerberus' || e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_fenrir' || e.kind === 'naga_terbang') ? 0.42
+              e.atkDur = (e.bossKey === 'myth30_cerberus' || e.bossKey === 'myth30_medusa' || e.bossKey === 'myth30_orochi' || e.bossKey === 'myth30_fenrir' || e.kind === 'naga_terbang') ? 0.42
                 : _anim ? _anim.atkDur // semua Orc/bos dua kaki: ranged 0.48 / heavy 0.56 / boss 0.72 (file Tatang)
                 : e.kind === 'boss' ? 0.34 : 0.20;
               e.atkAnim = e.atkDur;
@@ -9043,7 +9162,7 @@
                     state.vfx.push({ type: 'boss_orb', x: e.x - 52, y: canvasHeight * 0.84 - 54, vx: -280, vy: 0, r: 16, life: 1.2, maxLife: 1.2, color: '#fb923c' });
                   }
                   if (e.bossKey === 'myth30_orochi') { // Orochi melata: proyektil jarak jauh (spek Tatang)
-                    state.vfx.push({ type: 'boss_orb', x: e.x - 40, y: canvasHeight * 0.84 - 60, vx: -260, vy: 0, r: 12, life: 1.6, maxLife: 1.6, color: '#a78bfa' });
+                    state.vfx.push({ type: 'boss_orb', x: e.x - 64, y: canvasHeight * 0.84 - 112, vx: -260, vy: 0, r: 12, life: 1.6, maxLife: 1.6, color: '#a78bfa' });
                   }
                   if (e.bossKey === 'myth_phoenix' || e.bossKey === 'myth_dragon') { // Boss Sayap: bola api dari hover (spek Tatang)
                     const _wdy = (canvasHeight * 0.84 - 52) - (canvasHeight * 0.84 - 118);
@@ -9051,7 +9170,7 @@
                     state.shake = Math.max(state.shake, 6);
                   }
                   if (e.bossKey === 'myth30_medusa') { // Medusa petrify orb (file Tatang 30 Des)
-                    state.vfx.push({ type: 'boss_orb', x: e.x - 36, y: canvasHeight * 0.84 - 66, vx: -250, vy: 0, r: 11, life: 1.6, maxLife: 1.6, color: '#4ade80' });
+                    state.vfx.push({ type: 'boss_orb', x: e.x - 63, y: canvasHeight * 0.84 - 76, vx: -250, vy: 0, r: 11, life: 1.6, maxLife: 1.6, color: '#4ade80' });
                   }
                   if (e.kind === 'naga_terbang') { // Naga Terbang prajurit fireball dari hover (file Tatang 30 Des)
                     const _dy = (canvasHeight * 0.84 - 52) - (canvasHeight * 0.84 - 135);
