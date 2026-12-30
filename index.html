@@ -3205,7 +3205,7 @@
   const HOVER_BOSS_DEFS = {
     myth30_zeus:    { spd: 36.42, wpMul: 1.6, hoverBase: 28, hoverAmp: 8,  hoverFreq: 2.3, hoverPhase: 1.5, col: '#7dd3fc',
                       f1: 'assets/img-zeus-hover-f1.webp', f2: 'assets/img-zeus-hover-f2.webp' },
-    boss_archfiend: { spd: 44,    wpMul: 2.0, // bersayap spek Tatang 44-56px/s wp2.0-2.4; hover tidak diubah hoverBase: 38, hoverAmp: 10, hoverFreq: 2.3, hoverPhase: 0,   col: '#c084fc',
+    boss_archfiend: { spd: 44,    wpMul: 2.0, hoverBase: 38, hoverAmp: 10, hoverFreq: 2.3, hoverPhase: 0, col: '#c084fc', // bersayap spek Tatang 44-56px/s wp2.0-2.4; hover tidak diubah
                       f1: 'assets/img-eclipse-hover-f1.webp', f2: 'assets/img-eclipse-hover-f2.webp' },
   };
   const HOVER_BOSS_IMGS = {};
@@ -7670,6 +7670,7 @@
     if (typeof e.displayHp !== 'number') e.displayHp = e.hp;
     e.displayHp += (Math.max(0, e.hp) - e.displayHp) * (1 - Math.exp(-9 * (state._frameDt || 0.016)));
 
+    if (!isFinite(bob)) bob = 0; if (!isFinite(eTilt)) eTilt = 0; if (!isFinite(sx)) sx = 1; if (!isFinite(sy)) sy = 1;
     const dying = e.hp <= 0;
     const deathP = dying ? Math.max(0, Math.min(1, 1 - (e.deadTimer || 0) / 0.45)) : 0;
     ctx.save();
