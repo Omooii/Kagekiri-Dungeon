@@ -7505,6 +7505,13 @@
     const isArchfiend = isBoss && e.bossKey === 'boss_archfiend';
     const hoverDef = isBoss ? HOVER_BOSS_DEFS[e.bossKey] : e.kind === 'naga_terbang' ? NAGA_PRAJURIT_DEF : null; // Zeus/Eclipse hover; Naga Terbang prajurit hover
     const animDef = hoverDef ? null : enemyAnimDef(e); // sistem dua kaki Tatang; sprite tetap miliknya sendiri
+    // Non-humanoid: hanya kode jalan kaki 4 / slither + serangan dasar,
+    // karakter asli tidak diubah (Cerberus seram tetap, Fenrir, Medusa).
+    const frameDef = (!hoverDef && isBoss && (e.bossKey === 'myth30_cerberus' || e.bossKey === 'myth30_fenrir'))
+      ? { wpMul: 2.3, bob: 3.6 }
+      : (!hoverDef && isBoss && e.bossKey === 'myth30_medusa')
+        ? { wpMul: 1.8, bob: 2.2 }
+        : null;
     const eWalking = !!e._isMoving;
     if (isBoss && !String(e.bossKey || '').startsWith('myth30_')) e._walkBlend = (e._walkBlend || 0) + ((eWalking ? 1 : 0) - (e._walkBlend || 0)) * (1 - Math.exp(-9 * (state._frameDt || 0.016)));
     const isHit = e.flash > 0;
